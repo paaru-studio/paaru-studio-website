@@ -33,13 +33,12 @@
     <link rel="dns-prefetch" href="https://www.youtube.com">
     <link rel="dns-prefetch" href="https://i.ytimg.com">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
-    <link rel="preload" href="fonts.css" as="style" onload="this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="fonts.css">
+    <link rel="preload" href="fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="fonts.min.css">
     </noscript>
     <link rel="preconnect" href="https://www.youtube.com">
     <link rel="preconnect" href="https://i.ytimg.com">
-    <link rel="preload" href="logo.png" as="image">
     <style id="critical-css">
         .portfolio-thumb {
             width: 100%;
@@ -878,10 +877,10 @@
     <noscript>
         <link rel="stylesheet" href="styles.min.css?v=20260707">
     </noscript>
-    <link rel="stylesheet" href="custom-overrides.css?v=20261013-nav-v3">
-    <link rel="preload" href="popup-form.css" as="style" onload="this.rel='stylesheet'">
+    <link rel="stylesheet" href="custom-overrides.min.css?v=20261201">
+    <link rel="preload" href="popup-form.min.css" as="style" onload="this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="popup-form.css">
+        <link rel="stylesheet" href="popup-form.min.css">
     </noscript>
     </noscript>
 
@@ -928,30 +927,6 @@
     <link rel="dns-prefetch" href="https://widget.clutch.co">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
-
-    <script>
-        (function () {
-            function syncNavbar() {
-                var nb = document.querySelector('.navbar');
-                if (!nb) return;
-                var y = window.pageYOffset || document.documentElement.scrollTop || window.scrollY || (document.body ? document.body.scrollTop : 0) || 0;
-                if (y > 40) {
-                    nb.classList.add('scrolled');
-                } else {
-                    nb.classList.remove('scrolled');
-                }
-            }
-            window.addEventListener('scroll', syncNavbar, { passive: true, capture: true });
-            document.addEventListener('scroll', syncNavbar, { passive: true, capture: true });
-            window.addEventListener('resize', syncNavbar, { passive: true });
-            window.addEventListener('load', syncNavbar);
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', syncNavbar);
-            } else {
-                syncNavbar();
-            }
-        })();
-    </script>
 </head>
 
 <body id="top" class="privacy-policy-page services-page">
@@ -961,8 +936,8 @@
         <div class="container">
             <div class="nav-content">
                 <a href="/" class="logo">
-                    <img loading="eager" fetchpriority="high" decoding="async" src="logo.png" alt="Paaru Studio Logo"
-                        class="logo-image" width="53" height="53">
+                    <img loading="eager" decoding="async" src="logo.webp" alt="Paaru Studio Logo"
+                        class="logo-image" width="53" height="53" srcset="logo-160w.webp 160w, logo.webp 955w" sizes="53px">
                     <span class="logo-text">
                         <span class="logo-text-static">PAARU</span>
                         <span class="logo-text-flip">
@@ -982,7 +957,7 @@
                             <div class="mega-menu-item mega-menu-item-cluster">
                                 <a href="/video-production" class="mega-item-head">
                                     <img loading="lazy" decoding="async" src="video_pro.webp" alt="Video Production"
-                                        width="120" height="80">
+                                        width="120" height="80" srcset="video_pro-480w.webp 480w, video_pro-800w.webp 800w, video_pro.webp 1920w" sizes="120px">
                                     <div class="mega-item-content">
                                         <h4>Video Production</h4>
                                         <p>TVCs, Digital Ads, Corporate films. End-to-end video solutions.</p>
@@ -1004,7 +979,7 @@
                             </a>
                             <a href="/performance-marketing" class="mega-menu-item">
                                 <img loading="lazy" decoding="async" src="pm_1.webp" alt="Digital Marketing" width="120"
-                                    height="68">
+                                    height="68" srcset="pm_1-480w.webp 480w, pm_1-800w.webp 800w, pm_1.webp 1920w" sizes="120px">
                                 <div class="mega-item-content">
                                     <h4>Digital Marketing</h4>
                                     <p>Data-driven performance and social media campaigns.</p>
@@ -1012,7 +987,7 @@
                             </a>
                             <a href="/media-offerings" class="mega-menu-item">
                                 <img loading="lazy" decoding="async" src="OOH_banner.webp"
-                                    alt="Offline Marketing (OOH/DOOH)" width="120" height="90">
+                                    alt="Offline Marketing (OOH/DOOH)" width="120" height="90" srcset="OOH_banner-480w.webp 480w, OOH_banner-800w.webp 800w, OOH_banner.webp 1170w" sizes="120px">
                                 <div class="mega-item-content">
                                     <h4>Offline Marketing</h4>
                                     <p>High-impact outdoor and digital out-of-home advertising.</p>
@@ -1291,7 +1266,7 @@
                                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                             </svg>
-                            <a href="mailto:info@paarustudio.com">info@paarustudio.com</a>
+                            <a href="/contact" class="js-email-link" data-u="info" data-d="paarustudio.com" data-display="1">Contact via Email</a>
                         </p>
                         <p>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -1347,7 +1322,7 @@
                             </svg>
                             Email
                         </h4>
-                        <p>info@paarustudio.com</p>
+                        <p><a href="/contact" class="js-email-link" data-u="info" data-d="paarustudio.com" data-display="1" style="color: inherit; text-decoration: none;">Contact via Email</a></p>
                     </div>
                     <div class="contact-item">
                         <h4>
@@ -1377,7 +1352,7 @@
                     </div>
                 </div>
 
-                <a href="mailto:info@paarustudio.com" class="cta-btn large">BOOK A CONSULTATION</a>
+                <a href="/contact" class="cta-btn large js-email-link" data-u="info" data-d="paarustudio.com">BOOK A CONSULTATION</a>
             </div>
         </div>
     </section>
@@ -1513,7 +1488,7 @@
     </a>
 
 
-    <script src="script.min.js?v=20261013-nav-v3" defer></script>
+    <script src="script.min.js?v=20261201" defer></script>
 
     <script>
         (function () {

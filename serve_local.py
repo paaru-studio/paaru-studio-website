@@ -102,15 +102,28 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
             self.path = path.rstrip("/") + ".html"
             return super().do_GET()
 
-        # 4. 404
+        # 4. 404 (serve custom 404.html with real HTTP 404 status)
+        not_found = os.path.join(ROOT, "404.html")
+        if os.path.isfile(not_found):
+            with open(not_found, "rb") as f:
+                body = f.read()
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
         return super().do_GET()
 
     def log_message(self, fmt, *args):
         # Cleaner log output
         print(f"  {self.address_string()} {fmt % args}")
 
-with socketserver.TCPServer(("", PORT), CleanURLHandler) as httpd:
-    httpd.allow_reuse_address = True
+class ReusableTCPServer(socketserver.TCPServer):
+    allow_reuse_address = True
+
+with ReusableTCPServer(("", PORT), CleanURLHandler) as httpd:
     print(f"\n  🚀  Local server running at  http://localhost:{PORT}")
     print(f"  📁  Serving:  {ROOT}")
     print(f"  ✅  Clean URLs, _redirects & index.html all supported\n")

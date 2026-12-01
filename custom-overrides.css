@@ -4216,3 +4216,64 @@ select {
         color: rgba(255, 255, 255, 0.9) !important;
     }
 }
+
+/* Click-to-load YouTube poster wrapper */
+.yt-lite {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    cursor: pointer;
+    overflow: hidden;
+    display: block;
+}
+.yt-lite--fill {
+    position: absolute;
+    inset: 0;
+}
+.yt-lite > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.yt-lite-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(15, 15, 15, 0.85);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.yt-lite:hover .yt-lite-play,
+.yt-lite-play:focus-visible {
+    background: #ffbf00;
+    transform: translate(-50%, -50%) scale(1.06);
+}
+.yt-lite-play::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 53%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent #ffffff;
+}
+.yt-lite:hover .yt-lite-play::after,
+.yt-lite-play:focus-visible::after {
+    border-color: transparent transparent transparent #0a0a0a;
+}
+.yt-lite > iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}

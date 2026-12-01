@@ -5,11 +5,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (heroFrame && poster) {
         const src = heroFrame.getAttribute('data-src');
         if (src) {
-            let hasLoaded = false;
             const loadHeroVideo = () => {
                 if (window.innerWidth <= 768) return;
-                if (hasLoaded) return;
-                hasLoaded = true;
+                if (window.__heroBgLoaded) return;
+                window.__heroBgLoaded = true;
                 heroFrame.setAttribute('src', src);
                 heroFrame.onload = () => {
                     heroFrame.style.opacity = '1';

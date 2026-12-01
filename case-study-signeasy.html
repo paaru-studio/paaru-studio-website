@@ -35,9 +35,9 @@
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="stylesheet" href="styles.min.css?v=20260707" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="styles.min.css?v=20260707"></noscript>
-    <link rel="stylesheet" href="custom-overrides.css?v=20261013-nav-v3">
-    <link rel="preload" href="popup-form.css" as="style" onload="this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="popup-form.css"></noscript>
+    <link rel="stylesheet" href="custom-overrides.min.css?v=20261201">
+    <link rel="preload" href="popup-form.min.css" as="style" onload="this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="popup-form.min.css"></noscript>
 
     <!-- Schema Structured Data -->
     <script type="application/ld+json">
@@ -82,30 +82,6 @@
       ]
     }
     </script>
-
-    <script>
-        (function () {
-            function syncNavbar() {
-                var nb = document.querySelector('.navbar');
-                if (!nb) return;
-                var y = window.pageYOffset || document.documentElement.scrollTop || window.scrollY || (document.body ? document.body.scrollTop : 0) || 0;
-                if (y > 40) {
-                    nb.classList.add('scrolled');
-                } else {
-                    nb.classList.remove('scrolled');
-                }
-            }
-            window.addEventListener('scroll', syncNavbar, { passive: true, capture: true });
-            document.addEventListener('scroll', syncNavbar, { passive: true, capture: true });
-            window.addEventListener('resize', syncNavbar, { passive: true });
-            window.addEventListener('load', syncNavbar);
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', syncNavbar);
-            } else {
-                syncNavbar();
-            }
-        })();
-    </script>
 </head>
 
 <body id="top" class="services-page">
@@ -115,8 +91,8 @@
         <div class="container">
             <div class="nav-content">
                 <a href="/" class="logo">
-                    <img loading="eager" fetchpriority="high" decoding="async" src="logo.png" alt="Paaru Studio Logo"
-                        class="logo-image" width="53" height="53">
+                    <img loading="eager" decoding="async" src="logo.webp" alt="Paaru Studio Logo"
+                        class="logo-image" width="53" height="53" srcset="logo-160w.webp 160w, logo.webp 955w" sizes="53px">
                     <span class="logo-text">
                         <span class="logo-text-static">PAARU</span>
                         <span class="logo-text-flip">
@@ -136,7 +112,7 @@
                             <div class="mega-menu-item mega-menu-item-cluster">
                                 <a href="/video-production" class="mega-item-head">
                                     <img loading="lazy" decoding="async" src="video_pro.webp" alt="Video Production"
-                                        width="120" height="80">
+                                        width="120" height="80" srcset="video_pro-480w.webp 480w, video_pro-800w.webp 800w, video_pro.webp 1920w" sizes="120px">
                                     <div class="mega-item-content">
                                         <h4>Video Production</h4>
                                         <p>TVCs, Digital Ads, Corporate films. End-to-end video solutions.</p>
@@ -158,7 +134,7 @@
                             </a>
                             <a href="/performance-marketing" class="mega-menu-item">
                                 <img loading="lazy" decoding="async" src="pm_1.webp" alt="Digital Marketing" width="120"
-                                    height="68">
+                                    height="68" srcset="pm_1-480w.webp 480w, pm_1-800w.webp 800w, pm_1.webp 1920w" sizes="120px">
                                 <div class="mega-item-content">
                                     <h4>Digital Marketing</h4>
                                     <p>Data-driven performance and social media campaigns.</p>
@@ -166,7 +142,7 @@
                             </a>
                             <a href="/media-offerings" class="mega-menu-item">
                                 <img loading="lazy" decoding="async" src="OOH_banner.webp"
-                                    alt="Offline Marketing (OOH/DOOH)" width="120" height="90">
+                                    alt="Offline Marketing (OOH/DOOH)" width="120" height="90" srcset="OOH_banner-480w.webp 480w, OOH_banner-800w.webp 800w, OOH_banner.webp 1170w" sizes="120px">
                                 <div class="mega-item-content">
                                     <h4>Offline Marketing</h4>
                                     <p>High-impact outdoor and digital out-of-home advertising.</p>
@@ -295,21 +271,21 @@
                 </h3>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px;">
                     <div style="background: #181818; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                        <img loading="lazy" decoding="async" src="ooh_signeasy_billboard.webp" alt="Signeasy OOH billboard creative" style="width: 100%; height: 260px; object-fit: cover; display: block;">
+                        <img loading="lazy" decoding="async" src="ooh_signeasy_billboard.webp" alt="Signeasy OOH billboard creative" style="width: 100%; height: 260px; object-fit: cover; display: block;" width="1024" height="768" srcset="ooh_signeasy_billboard-480w.webp 480w, ooh_signeasy_billboard-800w.webp 800w, ooh_signeasy_billboard.webp 1024w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 1024px">
                         <div style="padding: 20px;">
                             <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;">Split-Second Punchline</h4>
                             <p style="font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.5; margin: 0;">Designed for high-speed legibility and instant humor at 60 km/h traffic flow.</p>
                         </div>
                     </div>
                     <div style="background: #181818; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                        <img loading="lazy" decoding="async" src="ooh_signeasy_street.webp" alt="Signeasy street-level location view" style="width: 100%; height: 260px; object-fit: cover; display: block;">
+                        <img loading="lazy" decoding="async" src="ooh_signeasy_street.webp" alt="Signeasy street-level location view" style="width: 100%; height: 260px; object-fit: cover; display: block;" width="1024" height="707" srcset="ooh_signeasy_street-480w.webp 480w, ooh_signeasy_street-800w.webp 800w, ooh_signeasy_street.webp 1024w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 1024px">
                         <div style="padding: 20px;">
                             <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;">Peak Tech Corridor Reach</h4>
                             <p style="font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.5; margin: 0;">Sarjapur–Marathahalli Rd junction connecting HSR Layout, Bellandur, and Outer Ring Road.</p>
                         </div>
                     </div>
                     <div style="background: #181818; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                        <img loading="lazy" decoding="async" src="ooh_signeasy_wide.webp" alt="Signeasy billboard wide angle hoarding view" style="width: 100%; height: 260px; object-fit: cover; display: block;">
+                        <img loading="lazy" decoding="async" src="ooh_signeasy_wide.webp" alt="Signeasy billboard wide angle hoarding view" style="width: 100%; height: 260px; object-fit: cover; display: block;" width="1024" height="768" srcset="ooh_signeasy_wide-480w.webp 480w, ooh_signeasy_wide-800w.webp 800w, ooh_signeasy_wide.webp 1024w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 1024px">
                         <div style="padding: 20px;">
                             <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;">Unobstructed Sightlines</h4>
                             <p style="font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.5; margin: 0;">Optimal elevation capturing both elevated flyover and surface-road traffic patterns.</p>
@@ -492,8 +468,8 @@
         </div>
     </footer>
 
-    <script src="script.min.js?v=20261013-nav-v3" defer></script>
-    <script src="popup-form.js" defer></script>
+    <script src="script.min.js?v=20261201" defer></script>
+    <script src="popup-form.min.js" defer></script>
 </body>
 
 </html>
