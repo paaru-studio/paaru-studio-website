@@ -1,54 +1,48 @@
-/* Global Overrides for Navbar, Contact Us Button & Client Marquee Dark Mode */
+/* Apple Dark Liquid Glass Global Navbar (Shared across all pages) */
 
-/* --- High-Clarity, Stark-Contrast Navbar Logo --- */
+/* --- High-Clarity Navbar Brand Lockup --- */
 .navbar .logo,
 .logo {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 12px !important;
+    gap: 10px !important;
     text-decoration: none !important;
 }
 
-/* On desktop white navbar (unscrolled), PAARU STUDIO must be stark, bold, crisp black */
 .navbar .logo-text,
 .logo .logo-text,
-.logo-text {
-    color: #000000 !important;
+.logo-text,
+.navbar.scrolled .logo-text {
+    color: #ffffff !important;
     font-weight: 800 !important;
-    letter-spacing: -0.5px !important;
+    letter-spacing: -0.025em !important;
     -webkit-font-smoothing: antialiased !important;
     -moz-osx-font-smoothing: grayscale !important;
     text-rendering: optimizeLegibility !important;
 }
 
 .navbar .logo-text-static,
-.logo-text-static {
-    color: #ffbe0c !important;
+.logo-text-static,
+.navbar.scrolled .logo-text-static {
+    color: #ffbf00 !important;
 }
 
 .navbar .flip-word,
-.flip-word {
-    color: #000000 !important;
-}
-
-/* Scrolled golden navbar */
-.navbar.scrolled .logo-text,
-.navbar.scrolled .logo-text-static,
+.flip-word,
 .navbar.scrolled .flip-word {
-    color: #000000 !important;
+    color: #ffffff !important;
 }
 
-/* Crystal-clear, smooth original logo badge (increased by 20%) */
 .navbar .logo-image,
 .logo .logo-image,
 .logo-image {
-    width: 53px !important;
-    height: 53px !important;
+    width: 42px !important;
+    height: 42px !important;
     object-fit: contain !important;
     border-radius: 50% !important;
     image-rendering: auto !important;
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.10)) !important;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)) !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s ease, height 0.3s ease !important;
 }
 
 .navbar .logo:hover .logo-image,
@@ -57,8 +51,8 @@
 }
 
 .navbar.scrolled .logo-image {
-    width: 46px !important;
-    height: 46px !important;
+    width: 36px !important;
+    height: 36px !important;
 }
 
 /* Remove top announcement banners from all pages */
@@ -66,93 +60,84 @@
     display: none !important;
 }
 
-/* Mobile navbar contrast and logo sizing */
+/* Mobile logo adjustments */
 @media (max-width: 900px) {
-
     .navbar .logo-image,
     .logo .logo-image,
     .logo-image {
-        width: 46px !important;
-        height: 46px !important;
+        width: 38px !important;
+        height: 38px !important;
     }
 
     .navbar.scrolled .logo-image {
-        width: 42px !important;
-        height: 42px !important;
+        width: 34px !important;
+        height: 34px !important;
     }
 
-    .navbar:not(.scrolled) .logo-text,
-    .navbar:not(.scrolled) .logo-text-static,
-    .navbar:not(.scrolled) .flip-word {
+    .navbar .logo-text,
+    .navbar .flip-word,
+    .navbar.scrolled .logo-text,
+    .navbar.scrolled .flip-word {
         color: #ffffff !important;
     }
 
-    .navbar.scrolled .logo-text,
-    .navbar.scrolled .logo-text-static,
-    .navbar.scrolled .flip-word {
-        color: #000000 !important;
+    .navbar .logo-text-static,
+    .navbar.scrolled .logo-text-static {
+        color: #ffbf00 !important;
     }
 }
 
-/* 1. Universal Floating Pill Navbar Scroll Animation (Active across all pages) */
+/* 1. Apple Liquid Glass Navbar — Unscrolled & Floating Capsule Scrolled States */
 .navbar {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
-    height: 79px !important;
+    max-width: 100% !important;
+    height: 64px !important;
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
-    background: #ffffff !important;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08) !important;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+    background: rgba(10, 10, 14, 0.72) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 0 !important;
     z-index: 999998 !important;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    margin: 0 !important;
+    transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    margin: 0 auto !important;
 }
 
 .navbar .container {
-    max-width: none !important;
+    max-width: 1280px !important;
     width: 100% !important;
-    padding: 0 !important;
+    padding: 0 24px !important;
+    margin: 0 auto !important;
 }
 
 .navbar .nav-content {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    height: 79px !important;
+    height: 64px !important;
     width: 100% !important;
     max-width: 100% !important;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    padding: 0 100px 0 150px !important;
-    gap: 20px !important;
-}
-
-@media (max-width: 1600px) {
-    .navbar .nav-content {
-        padding: 0 50px 0 80px !important;
-    }
-}
-
-@media (max-width: 1200px) {
-    .navbar .nav-content {
-        padding: 0 30px 0 40px !important;
-        gap: 15px !important;
-    }
+    transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    padding: 0 !important;
+    gap: 18px !important;
 }
 
 @media (max-width: 900px) {
     .navbar {
         height: 60px !important;
         padding: 0 16px !important;
-        background: rgba(10, 10, 10, 0.95) !important;
-        backdrop-filter: blur(12px) saturate(140%) !important;
-        -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        background: rgba(10, 10, 14, 0.84) !important;
+    }
+
+    .navbar .container {
+        padding: 0 !important;
     }
 
     .navbar .nav-content {
@@ -164,68 +149,47 @@
 
 .navbar.scrolled {
     position: fixed !important;
-    top: 10px !important;
-    left: 75px !important;
-    right: 75px !important;
-    width: calc(100% - 150px) !important;
-    max-width: 1400px !important;
+    top: 12px !important;
+    left: 24px !important;
+    right: 24px !important;
+    width: calc(100% - 48px) !important;
+    max-width: 1240px !important;
     margin: 0 auto !important;
     height: 54px !important;
-    background: linear-gradient(180deg, rgba(255, 191, 0, 0.98), rgba(255, 180, 0, 0.95)) !important;
-    backdrop-filter: blur(12px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
-    box-shadow: 0 4px 20px rgba(255, 191, 0, 0.3), 0 6px 24px rgba(0, 0, 0, 0.35) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-    border-radius: 30px !important;
+    background: rgba(18, 18, 22, 0.82) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 48px rgba(0, 0, 0, 0.65) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 999px !important;
     z-index: 999998 !important;
+}
+
+.navbar.scrolled .container {
+    padding: 0 22px !important;
 }
 
 .navbar.scrolled .nav-content {
     height: 54px !important;
-    padding: 0 40px !important;
-    gap: 40px !important;
-}
-
-@media (max-width: 1280px) {
-    .navbar.scrolled {
-        left: 40px !important;
-        right: 40px !important;
-        width: calc(100% - 80px) !important;
-    }
-
-    .navbar.scrolled .nav-content {
-        padding: 0 24px !important;
-        gap: 30px !important;
-    }
-}
-
-@media (max-width: 1024px) {
-    .navbar.scrolled {
-        left: 20px !important;
-        right: 20px !important;
-        width: calc(100% - 40px) !important;
-    }
-
-    .navbar.scrolled .nav-content {
-        padding: 0 16px !important;
-        gap: 16px !important;
-    }
+    padding: 0 !important;
+    gap: 16px !important;
 }
 
 @media (max-width: 900px) {
     .navbar.scrolled {
-        width: calc(100% - 32px) !important;
-        left: 16px !important;
-        right: 16px !important;
+        width: calc(100% - 28px) !important;
+        left: 14px !important;
+        right: 14px !important;
         top: 10px !important;
         height: 54px !important;
-        border-radius: 20px !important;
-        padding: 0 16px !important;
-        background: linear-gradient(180deg, rgba(255, 191, 0, 0.98), rgba(255, 180, 0, 0.95)) !important;
-        backdrop-filter: blur(12px) saturate(140%) !important;
-        -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
-        box-shadow: 0 4px 20px rgba(255, 191, 0, 0.3) !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 999px !important;
+        padding: 0 18px !important;
+        background: rgba(18, 18, 22, 0.86) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    }
+
+    .navbar.scrolled .container {
+        padding: 0 !important;
     }
 
     .navbar.scrolled .nav-content {
@@ -235,106 +199,186 @@
     }
 }
 
-/* Target ONLY top-level nav items for black text on yellow navbar */
-.navbar.scrolled .nav-links>a,
-.navbar.scrolled .nav-links>li>a,
+/* Crisp Luminous White Nav Links Across Both Unscrolled & Scrolled Liquid Glass Bars */
+.navbar .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.navbar .nav-links > a:not(.cta-btn):not(.ai-explore-btn),
+.navbar .nav-links > li > a:not(.cta-btn):not(.ai-explore-btn),
+.navbar .nav-dropdown-toggle,
+.navbar.scrolled .nav-links > a:not(.cta-btn):not(.ai-explore-btn),
+.navbar.scrolled .nav-links > li > a:not(.cta-btn):not(.ai-explore-btn),
 .navbar.scrolled .nav-dropdown-toggle {
-    color: #000000 !important;
-    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    padding: 7px 12px !important;
+    border-radius: 999px !important;
+    transition: color 0.2s ease, background 0.2s ease !important;
+    white-space: nowrap !important;
 }
 
-.navbar.scrolled .logo-text {
-    color: #000000 !important;
+.navbar .nav-links > a:not(.cta-btn):not(.ai-explore-btn):hover,
+.navbar .nav-links > li > a:not(.cta-btn):not(.ai-explore-btn):hover,
+.navbar .nav-dropdown:hover > .nav-dropdown-toggle,
+.navbar.scrolled .nav-links > a:not(.cta-btn):not(.ai-explore-btn):hover,
+.navbar.scrolled .nav-dropdown:hover > .nav-dropdown-toggle {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.09) !important;
 }
 
+.navbar .dropdown-arrow,
 .navbar.scrolled .dropdown-arrow {
-    color: #000000 !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-size: 10px !important;
 }
 
+.navbar .mobile-menu-btn,
 .navbar.scrolled .mobile-menu-btn {
-    color: #000000 !important;
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 999px !important;
 }
 
+.navbar .mobile-menu-btn span,
 .navbar.scrolled .mobile-menu-btn span {
-    background-color: #000000 !important;
+    background-color: #ffffff !important;
 }
 
-/* Dropdown Menus (Services & Media) — Dark background with bright white/gold text */
+@media (max-width: 1120px) and (min-width: 901px) {
+    .navbar .nav-links {
+        gap: 3px !important;
+    }
+    .navbar .nav-links > a:not(.cta-btn):not(.ai-explore-btn),
+    .navbar .nav-dropdown-toggle {
+        padding: 6px 9px !important;
+        font-size: 12.5px !important;
+    }
+}
+
+/* Mobile Slide-Down Liquid Glass Drawer */
+@media (max-width: 900px) {
+    .navbar .nav-links {
+        display: none !important;
+    }
+    .navbar.open,
+    .navbar.scrolled.open {
+        z-index: 10000005 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(14, 14, 18, 0.96) !important;
+    }
+    .navbar.open + .mobile-nav-backdrop {
+        z-index: 9999990 !important;
+    }
+    .navbar.open .nav-links {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+        position: fixed !important;
+        top: 68px !important;
+        left: 14px !important;
+        right: 14px !important;
+        width: auto !important;
+        height: auto !important;
+        max-height: calc(100vh - 84px) !important;
+        overflow-y: auto !important;
+        padding: 16px !important;
+        background: rgba(14, 14, 18, 0.96) !important;
+        backdrop-filter: blur(24px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        border-radius: 24px !important;
+        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85) !important;
+        z-index: 10000006 !important;
+    }
+    .navbar.open .nav-links > a:not(.cta-btn):not(.ai-explore-btn),
+    .navbar.open .nav-dropdown-toggle {
+        padding: 12px 14px !important;
+        border-radius: 12px !important;
+        font-size: 15px !important;
+        justify-content: space-between !important;
+    }
+}
+
+/* Dropdown & Mega Menu — Apple Frosted Glass Popover */
 .nav-dropdown-menu,
 .dropdown-menu,
 .mega-menu {
-    background: #0d0d0d !important;
-    border: 1px solid rgba(255, 191, 0, 0.35) !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85) !important;
-    border-radius: 14px !important;
-    padding: 10px 0 !important;
+    background: rgba(14, 14, 18, 0.94) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 28px 70px rgba(0, 0, 0, 0.8) !important;
+    border-radius: 20px !important;
+    padding: 10px !important;
 }
 
-.nav-dropdown-menu a,
-.dropdown-menu a,
-.mega-menu a,
-.mega-menu-item,
-.navbar.scrolled .nav-dropdown-menu a,
-.navbar.scrolled .dropdown-menu a,
-.navbar.scrolled .mega-menu a,
-.navbar.scrolled .mega-menu-item {
-    color: #ffffff !important;
-    font-weight: 600 !important;
-    padding: 10px 18px !important;
+.nav-dropdown-menu.mega-menu {
+    padding: 20px !important;
+    border-radius: 24px !important;
+}
+
+.nav-dropdown-menu > a,
+.dropdown-menu > a,
+.navbar.scrolled .nav-dropdown-menu > a,
+.navbar.scrolled .dropdown-menu > a {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    border-bottom: none !important;
     display: block !important;
     transition: background 0.2s ease, color 0.2s ease !important;
 }
 
-.nav-dropdown-menu a:hover,
-.dropdown-menu a:hover,
-.mega-menu a:hover,
-.mega-menu-item:hover,
-.navbar.scrolled .nav-dropdown-menu a:hover,
-.navbar.scrolled .dropdown-menu a:hover,
-.navbar.scrolled .mega-menu a:hover,
-.navbar.scrolled .mega-menu-item:hover {
-    color: #ffbf00 !important;
-    background: rgba(255, 191, 0, 0.15) !important;
+.nav-dropdown-menu > a:hover,
+.dropdown-menu > a:hover,
+.navbar.scrolled .nav-dropdown-menu > a:hover,
+.navbar.scrolled .dropdown-menu > a:hover {
+    color: #ffd44d !important;
+    background: rgba(255, 191, 0, 0.12) !important;
+    padding-left: 14px !important;
 }
 
-/* 2. Contact Us & Hero CTA Buttons — matching live site golden gradient */
+/* 2. Contact Us & Hero CTA Buttons — High-Contrast Metallic Amber Apple Pill */
 .hero-cta,
 .about-cta,
 .contact-btn,
 .nav-links .cta-btn {
-    background: linear-gradient(135deg, #ffd033, #ffbf00) !important;
-    color: #ffffff !important;
+    background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%) !important;
+    color: #09090b !important;
     font-weight: 700 !important;
 }
 
-.nav-links .cta-btn {
-    color: #0a0a0a !important;
+.nav-links .cta-btn,
+.navbar.scrolled .nav-links .cta-btn {
     padding: 8px 18px !important;
+    font-size: 13px !important;
     border-radius: 999px !important;
     border: none !important;
-    display: inline-block !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 6px 18px rgba(255, 191, 0, 0.28) !important;
     opacity: 1 !important;
     visibility: visible !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
 }
 
-/* Scrolled golden navbar: black button so it's visible against yellow background */
-.navbar.scrolled .nav-links .cta-btn {
-    background: #000000 !important;
-    color: #ffffff !important;
-    font-weight: 800 !important;
-    padding: 6px 18px !important;
-    border-radius: 999px !important;
-    border: 2px solid #000000 !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35) !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
+.nav-links .cta-btn:hover,
 .navbar.scrolled .nav-links .cta-btn:hover {
-    background: #1a1a1a !important;
-    color: #ffbf00 !important;
-    transform: translateY(-2px) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+    background: linear-gradient(135deg, #ffe073 0%, #ffd033 55%, #ffbf00 100%) !important;
+    color: #09090b !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 10px 26px rgba(255, 191, 0, 0.42) !important;
 }
 
 /* 3. Client Bar & Marquee Dark Background */
@@ -555,31 +599,37 @@
     font-size: 19px;
 }
 
-/* 6. "Ai Services" Navbar Button — Original Dotted Texture Component */
+/* 6. "Ai Services" Navbar Button — Apple Frosted Obsidian Pill */
 .ai-explore-btn,
-.nav-links .ai-explore-btn {
+.nav-links .ai-explore-btn,
+.navbar.scrolled .nav-links > a.ai-explore-btn,
+.navbar.scrolled .nav-links .ai-explore-btn,
+.navbar.scrolled .ai-explore-btn {
     position: relative !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: #000000 !important;
+    background: rgba(255, 255, 255, 0.065) !important;
     color: #ffffff !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    font-size: 13.5px !important;
-    font-weight: 700 !important;
-    padding: 7px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 7px 16px !important;
     border-radius: 999px !important;
-    border: 1.5px solid #ffbf00 !important;
+    border: 1px solid rgba(255, 191, 0, 0.42) !important;
     text-decoration: none !important;
     white-space: nowrap !important;
-    box-shadow: 0 0 12px rgba(255, 191, 0, 0.25) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
     overflow: hidden !important;
     isolation: isolate !important;
     cursor: pointer !important;
     z-index: 2 !important;
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
 }
 
-/* Original dotted texture pattern overlay on left side */
+/* Subtle dot shimmer preserved softly */
 .ai-explore-btn::before,
 .nav-links .ai-explore-btn::before {
     content: "" !important;
@@ -587,66 +637,42 @@
     top: 0 !important;
     left: 0 !important;
     bottom: 0 !important;
-    width: 45% !important;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px) !important;
+    width: 42% !important;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px) !important;
     background-size: 4px 4px !important;
-    opacity: 0.65 !important;
+    opacity: 0.35 !important;
     pointer-events: none !important;
     z-index: 1 !important;
     border-radius: 999px 0 0 999px !important;
 }
 
-/* Label text — MUST stay 100% white in all states */
 .ai-explore-btn span,
 .nav-links .ai-explore-btn span,
-.navbar.scrolled .nav-links>a.ai-explore-btn,
-.navbar.scrolled .nav-links>a.ai-explore-btn span {
+.navbar.scrolled .nav-links > a.ai-explore-btn span,
+.navbar.scrolled .nav-links .ai-explore-btn span,
+.navbar.scrolled .ai-explore-btn span {
     color: #ffffff !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     position: relative !important;
     z-index: 2 !important;
 }
 
 .ai-explore-btn:hover,
-.nav-links .ai-explore-btn:hover {
-    background: #111111 !important;
-    color: #ffffff !important;
-    border-color: #ffd033 !important;
-    box-shadow: 0 0 18px rgba(255, 191, 0, 0.45) !important;
+.nav-links .ai-explore-btn:hover,
+.navbar.scrolled .nav-links > a.ai-explore-btn:hover,
+.navbar.scrolled .nav-links .ai-explore-btn:hover,
+.navbar.scrolled .ai-explore-btn:hover {
+    background: rgba(255, 191, 0, 0.16) !important;
+    border-color: rgba(255, 191, 0, 0.72) !important;
+    box-shadow: 0 8px 22px rgba(255, 191, 0, 0.24) !important;
     transform: translateY(-1px) !important;
 }
 
-/* Scrolled Navbar (Yellow Header) — Black dotted pill button with crisp white text */
-.navbar.scrolled .nav-links>a.ai-explore-btn,
-.navbar.scrolled .nav-links .ai-explore-btn,
-.navbar.scrolled .ai-explore-btn {
-    background: #000000 !important;
-    color: #ffffff !important;
-    border: 1.5px solid #000000 !important;
-    padding: 6px 18px !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
-}
-
-.navbar.scrolled .nav-links>a.ai-explore-btn span,
-.navbar.scrolled .nav-links .ai-explore-btn span,
-.navbar.scrolled .ai-explore-btn span {
-    color: #ffffff !important;
-    font-weight: 700 !important;
-}
-
-.navbar.scrolled .nav-links>a.ai-explore-btn:hover,
-.navbar.scrolled .nav-links .ai-explore-btn:hover,
-.navbar.scrolled .ai-explore-btn:hover {
-    background: #1a1a1a !important;
-    border-color: #000000 !important;
-}
-
-.navbar.scrolled .nav-links>a.ai-explore-btn:hover span,
+.ai-explore-btn:hover span,
+.navbar.scrolled .nav-links > a.ai-explore-btn:hover span,
 .navbar.scrolled .nav-links .ai-explore-btn:hover span,
 .navbar.scrolled .ai-explore-btn:hover span {
-    color: #ffbf00 !important;
+    color: #ffd44d !important;
 }
 
 /* 6b. Hero Breadcrumbs Theme Fix — eliminates decimal numbers, left offset & blue links */
@@ -733,56 +759,60 @@ nav[aria-label="Breadcrumb"] li[aria-current="page"] {
     }
 }
 
-/* 8. Ask AI Section in Footer */
+/* 8. Ask AI Section in Footer (Apple Dark Liquid Glass) */
 .ask-ai-section {
-    background: linear-gradient(180deg, rgba(26, 26, 26, 0.75), rgba(15, 23, 42, 0.95));
-    border: 1px solid rgba(255, 191, 0, 0.25);
-    border-radius: 20px;
-    padding: 36px 32px;
-    margin-bottom: 50px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 26px;
+    padding: 38px 32px;
+    margin-bottom: 52px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
 .ask-ai-header {
     text-align: center;
-    max-width: 720px;
-    margin: 0 auto 28px;
+    max-width: 700px;
+    margin: 0 auto 26px;
 }
 
 .ask-ai-pill-label {
-    display: inline-block;
-    padding: 4px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
     border-radius: 999px;
-    background: rgba(255, 191, 0, 0.12);
-    border: 1px solid rgba(255, 191, 0, 0.3);
-    color: #ffbf00;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    color: #ffd44d;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .ask-ai-title {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: clamp(24px, 2.8vw, 30px);
+    font-weight: 800;
     color: #ffffff;
     margin: 0 0 10px 0;
-    letter-spacing: -0.5px;
-    line-height: 1.25;
+    letter-spacing: -0.028em;
+    line-height: 1.18;
 }
 
 .ask-ai-subtitle {
-    font-size: 14px;
-    line-height: 1.5;
-    color: #94a3b8;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.62);
     margin: 0;
 }
 
 .ask-ai-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
     justify-content: center;
     align-items: center;
 }
@@ -791,24 +821,26 @@ nav[aria-label="Breadcrumb"] li[aria-current="page"] {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    background: #000000;
+    background: rgba(255, 255, 255, 0.05);
     color: #ffffff !important;
-    padding: 10px 22px;
+    padding: 11px 22px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
-    border: 1.5px solid rgba(255, 191, 0, 0.45);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .ask-ai-btn:hover {
     background: #ffbf00;
-    color: #000000 !important;
+    color: #09090b !important;
     border-color: #ffbf00;
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(255, 191, 0, 0.35);
+    box-shadow: 0 12px 30px rgba(255, 191, 0, 0.32);
 }
 
 .ask-ai-btn .ai-btn-icon {
@@ -816,17 +848,17 @@ nav[aria-label="Breadcrumb"] li[aria-current="page"] {
     height: 17px;
     flex-shrink: 0;
     color: #ffbf00;
-    transition: color 0.3s ease;
+    transition: color 0.25s ease;
 }
 
 .ask-ai-btn:hover .ai-btn-icon {
-    color: #000000;
+    color: #09090b;
 }
 
 .ask-ai-btn .ai-btn-arrow {
     font-size: 13px;
     opacity: 0.7;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .ask-ai-btn:hover .ai-btn-arrow {
@@ -1904,126 +1936,186 @@ body {
     display: block;
 }
 
+/* Apple Pro Studio Footer Redesign (Global across all pages) */
+.footer,
+.footer.full-bleed {
+    background: #050507 !important;
+    color: #f5f5f7;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .footer-cta {
-    background: #ffffff;
-    padding: 50px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background:
+        radial-gradient(ellipse 68% 95% at 50% 0%, rgba(255, 191, 0, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, transparent 78%),
+        #050507 !important;
+    padding: 58px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-cta .container,
+.footer-main .container {
+    max-width: 1240px !important;
+    margin: 0 auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
 }
 
 .footer-cta h2 {
-    font-size: 42px;
-    font-weight: 800;
-    color: #000000;
-    letter-spacing: -1px;
-    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: clamp(28px, 3.8vw, 46px) !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.032em !important;
+    line-height: 1.12 !important;
+    margin: 0 !important;
 }
 
 .footer-cta-link {
-    color: #ffbf00;
-    text-decoration: none;
-    transition: opacity 0.2s ease;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%);
+    color: #09090b !important;
+    -webkit-text-fill-color: #09090b !important;
+    font-size: 16px;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    text-decoration: none !important;
+    box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
 }
 
 .footer-cta-link:hover {
-    opacity: 0.8;
+    opacity: 1 !important;
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 14px 36px rgba(255, 191, 0, 0.4);
 }
 
 .footer-main {
-    padding: 60px 0 40px;
+    background: #050507 !important;
+    padding: 64px 0 40px !important;
 }
 
 .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 2fr;
-    gap: 60px;
-    margin-bottom: 50px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: grid !important;
+    grid-template-columns: minmax(260px, 1.3fr) 2.2fr !important;
+    gap: 56px !important;
+    margin-bottom: 42px !important;
+    padding-bottom: 42px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
     .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+
+    .footer-cta {
+        padding: 46px 0 !important;
     }
 
     .footer-cta h2 {
-        font-size: 28px;
+        font-size: 28px !important;
     }
 }
 
 .footer-brand h3 {
-    font-size: 18px;
-    font-weight: 800;
-    color: hsl(49, 100%, 50%);
-    letter-spacing: 1px;
-    margin-bottom: 12px;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 62%, #e5a900 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.015em !important;
+    margin: 0 0 12px !important;
 }
 
 .footer-brand p {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.55);
-    line-height: 1.7;
-    margin-bottom: 24px;
+    font-size: 14px !important;
+    color: rgba(255, 255, 255, 0.62) !important;
+    line-height: 1.7 !important;
+    max-width: 340px;
+    margin: 0 0 24px !important;
 }
 
 .footer-social {
     display: flex;
-    gap: 16px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
 .footer-social a {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px !important;
+    color: rgba(255, 255, 255, 0.78) !important;
     text-decoration: none;
-    font-weight: 600;
-    transition: color 0.2s ease;
-    padding: 6px 14px;
+    font-weight: 600 !important;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 999px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
 .footer-social a:hover {
-    color: #ffbf00;
-    border-color: rgba(255, 191, 0, 0.4);
+    color: #ffbf00 !important;
+    background: rgba(255, 191, 0, 0.12);
+    border-color: rgba(255, 191, 0, 0.45);
+    transform: translateY(-1px);
 }
 
 .footer-nav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 28px !important;
 }
 
 @media (max-width: 768px) {
     .footer-nav {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 28px !important;
     }
 }
 
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+}
+
 .footer-col h4 {
-    font-size: 11px;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.44) !important;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 14px;
+    letter-spacing: 0.12em !important;
+    margin: 0 0 8px !important;
 }
 
 .footer-col a {
-    display: block;
-    font-size: 13.5px;
-    color: rgba(255, 255, 255, 0.65);
+    display: inline-block !important;
+    font-size: 13.5px !important;
+    color: rgba(255, 255, 255, 0.72) !important;
     text-decoration: none;
-    margin-bottom: 10px;
-    transition: color 0.2s ease, padding-left 0.2s ease;
-    font-weight: 500;
+    margin: 0 !important;
+    line-height: 1.45;
+    transition: color 0.2s ease !important;
+    font-weight: 500 !important;
 }
 
 .footer-col a:hover {
-    color: #ffbf00;
-    padding-left: 4px;
+    color: #ffbf00 !important;
+    padding-left: 0 !important;
 }
 
 .footer-bottom {
@@ -2032,34 +2124,38 @@ body {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 16px;
-    padding-top: 20px;
+    padding: 8px 0 0 !important;
+    border-top: none !important;
 }
 
 .footer-bottom p {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.35);
+    font-size: 13px !important;
+    color: rgba(255, 255, 255, 0.48) !important;
     margin: 0;
 }
 
 .back-to-top {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 40px;
     height: 40px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 50%;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.78);
     text-decoration: none;
-    font-size: 18px;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    font-size: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .back-to-top:hover {
-    background: rgba(255, 191, 0, 0.12);
-    border-color: rgba(255, 191, 0, 0.35);
+    background: rgba(255, 191, 0, 0.16);
+    border-color: rgba(255, 191, 0, 0.5);
     color: #ffbf00;
+    transform: translateY(-2px);
 }
 
 /* 13. WhatsApp Float Button Enhancement */
@@ -4276,4 +4372,77 @@ select {
     width: 100%;
     height: 100%;
     border: 0;
+}
+.campaign-reel-video-wrapper > .yt-lite,
+.campaign-video-frame > .yt-lite {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Related Services section on service pages */
+.related-services-section {
+    padding: 70px 0;
+    background: #050505;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.related-services-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.related-services-header {
+    text-align: center;
+    margin-bottom: 34px;
+}
+.related-services-header h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 8px;
+}
+.related-services-header p {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.72);
+    margin: 0;
+}
+.related-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+.related-service-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 191, 0, 0.18);
+    text-decoration: none;
+    color: #ffffff;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+.related-service-card:hover {
+    border-color: #ffbf00;
+    background: rgba(255, 191, 0, 0.06);
+    transform: translateY(-2px);
+}
+.related-service-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffbf00;
+    margin: 0 0 8px;
+}
+.related-service-card p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0 0 12px;
+}
+.related-service-card span {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
 }

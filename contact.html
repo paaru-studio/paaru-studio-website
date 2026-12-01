@@ -877,210 +877,253 @@
     <link rel="stylesheet" href="custom-overrides.min.css?v=20261201">
 
     <style>
-        /* Ultra Premium Contact Page Styles */
+        /* Apple Pro Studio Contact Page Redesign */
         body.contact-page {
-            background-color: var(--primary-bg, #0a0a0a);
-            /* Deep modern navy/black */
-            color: #f8fafc;
+            background-color: #050507 !important;
+            color: #f5f5f7;
         }
 
         .contact-page-hero {
             position: relative;
-            padding: 160px 0 100px 0;
+            padding: 132px 0 88px 0;
             min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             align-items: center;
             overflow: hidden;
-            background: var(--primary-bg, #0a0a0a);
+            background: #050507;
             z-index: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* Generated 3D Glossy Background */
+        /* Toned Atmospheric Glossy Backdrop */
         .contact-bg-graphic {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background-image: url('contact_bg_glossy.webp');
             background-size: cover;
             background-position: center;
-            opacity: 0.45;
-            /* Blend it to not overpower text */
+            opacity: 0.16;
+            filter: saturate(0.8) blur(2px);
             z-index: -2;
             mix-blend-mode: screen;
-            animation: pulseBg 10s infinite alternate ease-in-out;
+            pointer-events: none;
         }
 
-        /* Subtle radial gradients for extra depth */
         .contact-page-hero::before {
             content: '';
             position: absolute;
-            top: -30%;
-            left: -10%;
-            width: 70vw;
-            height: 70vw;
-            background: radial-gradient(circle, rgba(255, 191, 0, 0.15) 0%, rgba(10, 10, 10, 0) 60%);
+            inset: 0;
+            background:
+                radial-gradient(ellipse 65% 58% at 72% 38%, rgba(255, 191, 0, 0.14) 0%, transparent 62%),
+                radial-gradient(ellipse 52% 48% at 18% 22%, rgba(255, 255, 255, 0.04) 0%, transparent 65%),
+                linear-gradient(180deg, rgba(5, 5, 7, 0.52) 0%, rgba(5, 5, 7, 0.78) 55%, #050507 100%);
             z-index: -1;
             pointer-events: none;
         }
 
         .contact-page-hero::after {
-            content: '';
-            position: absolute;
-            bottom: -20%;
-            right: -20%;
-            width: 60vw;
-            height: 60vw;
-            background: radial-gradient(circle, rgba(255, 208, 51, 0.08) 0%, rgba(10, 10, 10, 0) 60%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        @keyframes pulseBg {
-            0% {
-                transform: scale(1);
-                filter: brightness(1) contrast(1.1);
-            }
-
-            100% {
-                transform: scale(1.05);
-                filter: brightness(1.2) contrast(1.2);
-            }
+            display: none;
         }
 
         .contact-hero-container {
             display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            gap: 60px;
+            grid-template-columns: minmax(0, 1fr) minmax(380px, 500px);
+            gap: 56px;
             z-index: 2;
             position: relative;
-            max-width: 1280px;
+            max-width: 1240px;
             margin: 0 auto;
             padding: 0 24px;
             width: 100%;
+            align-items: center;
         }
 
         .contact-hero-left {
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: flex-start;
+        }
+
+        .apple-contact-eyebrow {
+            display: inline-flex !important;
+            width: fit-content !important;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: rgba(255, 255, 255, 0.78);
+            margin-bottom: 22px;
+        }
+
+        .apple-contact-eyebrow::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffbf00;
+            box-shadow: 0 0 10px rgba(255, 191, 0, 0.85);
+        }
+
+        .apple-contact-eyebrow a {
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .apple-contact-eyebrow a:hover {
+            color: #ffffff;
+        }
+
+        .apple-contact-eyebrow .sep {
+            opacity: 0.35;
+        }
+
+        .apple-contact-eyebrow .curr {
+            color: #ffbf00;
         }
 
         .contact-hero-left h1 {
-            font-family: var(--font-heading, "Inter", sans-serif);
-            font-size: 3.8rem;
-            line-height: 1.1;
-            margin-bottom: 24px;
+            font-family: var(--font-heading, "Inter", -apple-system, BlinkMacSystemFont, sans-serif);
+            font-size: clamp(36px, 4.3vw, 54px);
+            line-height: 1.07;
+            margin: 0 0 18px;
             font-weight: 800;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            letter-spacing: -0.036em;
+            color: #ffffff;
+        }
+
+        .contact-hero-left h1 .apple-accent {
+            background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 58%, #e5a900 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .contact-hero-left p.lead {
-            font-size: 1.25rem;
-            color: #94a3b8;
-            margin-bottom: 48px;
-            line-height: 1.7;
-            max-width: 90%;
-            font-weight: 300;
+            font-size: clamp(15.5px, 1.25vw, 17.5px);
+            color: rgba(255, 255, 255, 0.68);
+            margin: 0 0 28px;
+            line-height: 1.68;
+            max-width: 540px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .apple-process-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 560px;
         }
 
         .feature-block {
             display: flex;
-            margin-bottom: 32px;
             align-items: flex-start;
-            transition: transform 0.3s ease;
+            gap: 16px;
+            margin: 0;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, border-color 0.28s ease;
         }
 
         .feature-block:hover {
-            transform: translateX(10px);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.055);
+            border-color: rgba(255, 191, 0, 0.35);
         }
 
         .feature-icon {
-            width: 56px;
-            height: 56px;
-            background: linear-gradient(135deg, rgba(255, 191, 0, 0.2) 0%, rgba(255, 208, 51, 0.1) 100%);
-            border: 1px solid rgba(255, 191, 0, 0.3);
-            border-radius: 16px;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 191, 0, 0.14);
+            border: 1px solid rgba(255, 191, 0, 0.32);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 24px;
+            margin-right: 0;
             flex-shrink: 0;
-            color: var(--accent-color, #ffbf00);
-            font-size: 1.6rem;
-            box-shadow: 0 0 20px rgba(255, 191, 0, 0.15);
+            color: #ffbf00;
+            box-shadow: none;
+        }
+
+        .feature-icon svg {
+            width: 20px;
+            height: 20px;
         }
 
         .feature-content h4 {
-            font-size: 1.35rem;
-            margin-bottom: 10px;
-            font-weight: 600;
-            color: #f1f5f9;
+            font-size: 15.5px;
+            margin: 0 0 4px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: #ffffff;
         }
 
         .feature-content p {
-            color: #94a3b8;
-            font-size: 1rem;
-            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin: 0;
         }
 
-        /* High-End Glassmorphism Form Card */
+        /* Apple Dark Liquid Glass Inquiry Sheet */
         .contact-hero-right {
-            background: rgba(17, 17, 17, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 32px;
-            padding: 48px;
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            background: rgba(14, 14, 18, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 28px;
+            padding: 32px 34px;
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 32px 80px rgba(0, 0, 0, 0.72);
             position: relative;
         }
 
-        /* Subtle glow border for form card */
         .contact-hero-right::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 33px;
-            padding: 1px;
-            background: linear-gradient(180deg, rgba(255, 191, 0, 0.5), rgba(255, 255, 255, 0.05));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
+            display: none;
         }
 
         .contact-hero-right h3 {
-            font-family: var(--font-heading, "Inter", sans-serif);
-            font-size: 2rem;
-            margin-bottom: 12px;
-            font-weight: 700;
+            font-family: var(--font-heading, "Inter", -apple-system, BlinkMacSystemFont, sans-serif);
+            font-size: 24px;
+            margin: 0 0 6px;
+            font-weight: 800;
             color: #ffffff;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.025em;
         }
 
         .contact-hero-right p.sub-heading {
-            color: #94a3b8;
-            margin-bottom: 36px;
-            font-size: 1.05rem;
-            font-weight: 300;
+            color: rgba(255, 255, 255, 0.62);
+            margin: 0 0 22px;
+            font-size: 14px;
+            font-weight: 400;
         }
 
         .contact-form-v2 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
         }
 
         .form-group-full {
             grid-column: 1 / -1;
         }
 
-        /* Floating Label CSS */
+        /* Floating Label Controls */
         .floating-input-group {
             position: relative;
             width: 100%;
@@ -1090,81 +1133,85 @@
         .floating-input-group textarea,
         .contact-form-v2 select {
             width: 100%;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            padding: 18px 20px;
-            color: #fff;
-
-            font-size: 1.05rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 20px 15px 8px;
+            color: #ffffff;
+            font-size: 14px;
+            font-family: var(--font-body, 'Inter', sans-serif);
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
             outline: none;
             box-sizing: border-box;
         }
 
+        .contact-form-v2 select {
+            padding: 13px 38px 13px 15px;
+        }
+
         .floating-input-group textarea {
-            min-height: 140px;
+            min-height: 92px;
+            padding-top: 22px;
             resize: vertical;
         }
 
         .floating-input-group label {
             position: absolute;
-            left: 20px;
-            top: 20px;
-            color: #94a3b8;
-            font-size: 1.05rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            left: 15px;
+            top: 15px;
+            color: rgba(255, 255, 255, 0.56);
+            font-size: 14px;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
             background: transparent;
+            transform-origin: left top;
         }
 
-        /* Floating label active states */
         .floating-input-group input:focus,
         .floating-input-group textarea:focus,
         .contact-form-v2 select:focus {
-            border-color: var(--accent-color, #ffbf00);
-            background: rgba(255, 191, 0, 0.05);
-            box-shadow: 0 0 0 4px rgba(255, 191, 0, 0.15);
+            border-color: rgba(255, 191, 0, 0.8);
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 0 0 3px rgba(255, 191, 0, 0.16);
         }
 
         .floating-input-group input:focus~label,
         .floating-input-group input:not(:placeholder-shown)~label,
         .floating-input-group textarea:focus~label,
         .floating-input-group textarea:not(:placeholder-shown)~label {
-            transform: translateY(-28px) scale(0.85);
-            color: var(--accent-color, #ffbf00);
-            background: var(--primary-bg, #0a0a0a);
-            /* Match background so line doesn't strike through */
-            padding: 0 6px;
-            border-radius: 4px;
-            left: 14px;
+            top: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #ffbf00;
+            background: transparent;
+            padding: 0;
+            transform: none;
         }
 
-        /* Select styling */
         .contact-form-v2 select {
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a1a1aa' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: calc(100% - 20px) center;
-            color: #94a3b8;
+            background-position: calc(100% - 14px) center;
+            color: rgba(255, 255, 255, 0.65);
             cursor: pointer;
         }
 
         .contact-form-v2 select:focus {
-            color: #fff;
+            color: #ffffff;
         }
 
         .contact-form-v2 select option {
-            background: var(--card-bg, #1a1a1a);
-            color: #fff;
-            padding: 12px;
+            background: #141418;
+            color: #ffffff;
         }
 
         /* File Input */
         .file-input-wrapper {
             position: relative;
             overflow: hidden;
-            display: inline-block;
+            display: block;
             width: 100%;
         }
 
@@ -1179,206 +1226,309 @@
 
         .file-input-btn {
             width: 100%;
-            border: 1px dashed rgba(255, 255, 255, 0.2);
-            background: rgba(255, 255, 255, 0.02);
-            color: #cbd5e1;
-            border-radius: 16px;
-            padding: 18px;
+            border: 1px dashed rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.82);
+            border-radius: 14px;
+            padding: 12px 16px;
             text-align: center;
-            font-size: 1.05rem;
-            transition: all 0.3s;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
             cursor: pointer;
             box-sizing: border-box;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        .file-input-btn svg {
+            width: 18px;
+            height: 18px;
+            color: #ffbf00;
         }
 
         .file-input-wrapper:hover .file-input-btn {
-            border-color: var(--accent-color, #ffbf00);
+            border-color: rgba(255, 191, 0, 0.6);
             background: rgba(255, 191, 0, 0.1);
-            color: var(--gradient-start, #ffd033);
+            color: #ffffff;
         }
 
         .checkbox-group {
             display: flex;
-            align-items: flex-start;
-            margin-top: 5px;
-            gap: 12px;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
         }
 
         .checkbox-group input {
-            width: 20px;
-            height: 20px;
-            margin-top: 2px;
-            accent-color: var(--accent-color, #ffbf00);
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            width: 18px !important;
+            min-width: 18px !important;
+            height: 18px !important;
+            min-height: 18px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 6px !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+            background: rgba(255, 255, 255, 0.06) !important;
             cursor: pointer;
-            border-radius: 4px;
+            flex-shrink: 0;
+            position: relative;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .checkbox-group input:checked {
+            background: #ffbf00 !important;
+            border-color: #ffbf00 !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2309090b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5'/%3E%3C/svg%3E") !important;
+            background-size: 13px 13px !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
         }
 
         .checkbox-group label {
-            color: #94a3b8;
-            font-size: 0.95rem;
-            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 13px;
+            line-height: 1.4;
             cursor: pointer;
         }
 
         .submit-btn-full {
-            background: linear-gradient(90deg, var(--gradient-start, #ffd033) 0%, var(--gradient-end, #ffbf00) 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%);
+            color: #09090b;
             border: none;
-            border-radius: 16px;
-            padding: 20px;
-            font-size: 1.15rem;
-            font-weight: 600;
+            border-radius: 999px;
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
             width: 100%;
-            margin-top: 10px;
-            box-shadow: 0 10px 25px rgba(255, 191, 0, 0.4);
-            letter-spacing: 0.5px;
+            margin-top: 2px;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28);
         }
 
         .submit-btn-full:hover {
-            background: linear-gradient(90deg, var(--accent-color, #ffbf00) 0%, var(--accent-hover, #d49f00) 100%);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255, 191, 0, 0.5);
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+            box-shadow: 0 14px 36px rgba(255, 191, 0, 0.38);
         }
 
-        /* Offices Section */
+        .apple-form-legal {
+            text-align: center;
+            margin-top: 2px;
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.56);
+        }
+
+        .apple-form-legal a {
+            color: rgba(255, 255, 255, 0.88);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 191, 0, 0.5);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .apple-form-legal a:hover {
+            color: #ffbf00;
+            border-bottom-color: #ffbf00;
+        }
+
+        /* Apple Studio Offices Bento Section */
         .offices-section {
-            background: var(--primary-bg, #0a0a0a);
-            padding: 80px 0 120px;
-            color: #fff;
+            background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 191, 0, 0.07), transparent 65%), #050507;
+            padding: 96px 0 112px;
+            color: #ffffff;
             position: relative;
             z-index: 2;
         }
 
         .offices-header {
             text-align: center;
-            margin-bottom: 70px;
+            max-width: 720px;
+            margin: 0 auto 52px;
+            padding: 0 24px;
+        }
+
+        .offices-header .apple-offices-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .offices-header .apple-offices-eyebrow::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffbf00;
         }
 
         .offices-header h2 {
-            font-family: var(--font-heading, "Inter", sans-serif);
-            font-size: 2.8rem;
+            font-family: var(--font-heading, "Inter", -apple-system, BlinkMacSystemFont, sans-serif);
+            font-size: clamp(30px, 3.6vw, 44px);
             font-weight: 800;
-            margin-bottom: 15px;
-            color: #fff;
-            letter-spacing: -0.01em;
+            margin: 0 0 12px;
+            color: #ffffff;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
         }
 
         .offices-header p {
-            color: #94a3b8;
-            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16.5px;
+            margin: 0;
         }
 
         .offices-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-            max-width: 1280px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1160px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
         .office-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 24px;
-            padding: 40px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 26px;
+            padding: 36px;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
             position: relative;
             overflow: hidden;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .office-card:hover {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(255, 191, 0, 0.3);
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 191, 0, 0.4);
+            transform: translateY(-6px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 70px rgba(0, 0, 0, 0.62);
         }
 
         .office-location {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 24px;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
+            gap: 14px;
         }
 
         .office-location span {
             display: inline-flex;
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, rgba(255, 191, 0, 0.2) 0%, rgba(255, 208, 51, 0.1) 100%);
-            color: var(--accent-color, #ffbf00);
-            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 191, 0, 0.14);
+            color: #ffbf00;
+            border-radius: 14px;
             align-items: center;
             justify-content: center;
-            margin-right: 16px;
-            font-size: 1.2rem;
-            border: 1px solid rgba(255, 191, 0, 0.2);
+            border: 1px solid rgba(255, 191, 0, 0.3);
+            flex-shrink: 0;
         }
 
         .office-details p {
-            color: #94a3b8;
+            color: rgba(255, 255, 255, 0.7);
             line-height: 1.7;
-            margin-bottom: 20px;
-            font-size: 1.05rem;
+            margin: 0 0 24px;
+            font-size: 15.5px;
+        }
+
+        .office-contact-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .office-contact {
-            color: var(--accent-color, #ffbf00);
+            color: #ffffff;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
-            margin-top: 12px;
-            font-size: 1.05rem;
-            transition: color 0.3s;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 14px;
+            transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+            margin: 0;
         }
 
         .office-contact:hover {
-            color: var(--gradient-start, #ffd033);
-            text-decoration: underline;
+            background: rgba(255, 191, 0, 0.14);
+            border-color: rgba(255, 191, 0, 0.45);
+            color: #ffbf00;
+            text-decoration: none;
+        }
+
+        .apple-global-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .apple-global-tag {
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
         }
 
         @media (max-width: 1024px) {
             .contact-hero-container {
                 grid-template-columns: 1fr;
-                gap: 60px;
+                gap: 40px;
             }
-
-            .contact-hero-left h1 {
-                font-family: var(--font-heading, "Inter", sans-serif);
-                font-size: 3.2rem;
-            }
-
-            .contact-hero-right {
-                padding: 40px 30px;
+            .offices-grid {
+                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 768px) {
+            .contact-page-hero {
+                padding: 108px 0 60px;
+                min-height: auto;
+            }
             .contact-form-v2 {
                 grid-template-columns: 1fr;
             }
-
-            .contact-hero-left h1 {
-                font-family: var(--font-heading, "Inter", sans-serif);
-                font-size: 2.5rem;
-            }
-
-            .contact-page-hero {
-                padding: 130px 0 60px 0;
-            }
-
             .contact-hero-right {
-                padding: 30px 20px;
+                padding: 26px 20px;
+                border-radius: 22px;
+            }
+            .offices-section {
+                padding: 64px 0 80px;
+            }
+            .office-card {
+                padding: 26px 22px;
             }
         }
     </style>
@@ -1566,63 +1716,62 @@
         <div class="contact-hero-container">
             <!-- Left Info Column -->
             <div class="contact-hero-left">
-                <nav aria-label="Breadcrumb"
-                    style="margin-bottom: 20px; font-size: 14px; color: var(--text-secondary, #9ca3af);">
-                    <a href="/" style="color: var(--text-secondary, #9ca3af); text-decoration: none;">Home</a> &gt;
-                    <span style="color: var(--accent-color, #ffbf00);">Contact Us</span>
+                <nav aria-label="Breadcrumb" class="apple-contact-eyebrow">
+                    <a href="/">Home</a>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span class="curr">Contact Us</span>
                 </nav>
-                <h1>We're Your One-Stop<br>Digital Partner</h1>
+                <h1>We’re Your One-Stop<br><span class="apple-accent">Digital Partner</span></h1>
                 <p class="lead">From cinematic brand films to cutting-edge digital marketing, we transform your vision
                     into measurable business value. Tell us about your project.</p>
 
-                <div class="feature-block">
-                    <div class="feature-icon">
-                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
+                <div class="apple-process-stack">
+                    <div class="feature-block">
+                        <div class="feature-icon">
+                            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h4>01 · Tell Us Your Vision</h4>
+                            <p>Share your requirements safely—every inquiry is treated with strict confidentiality.</p>
+                        </div>
                     </div>
-                    <div class="feature-content">
-                        <h4>Tell Us Your Vision</h4>
-                        <p>Fill out our form with your requirements. Your ideas are safe with us—100% confidentiality
-                            guaranteed.</p>
-                    </div>
-                </div>
 
-                <div class="feature-block">
-                    <div class="feature-icon">
-                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
-                            </path>
-                        </svg>
+                    <div class="feature-block">
+                        <div class="feature-icon">
+                            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h4>02 · Get a Free Consultation</h4>
+                            <p>Our creative leads get back within 24 hours to align on your goals and creative direction.</p>
+                        </div>
                     </div>
-                    <div class="feature-content">
-                        <h4>Get a Free Consultation</h4>
-                        <p>Our experts will get back to you within 24 hours to dive deep into your project needs and
-                            goals.</p>
-                    </div>
-                </div>
 
-                <div class="feature-block">
-                    <div class="feature-icon">
-                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h4>Receive a Detailed Proposal</h4>
-                        <p>Get a comprehensive project plan, clear timelines, and a transparent cost breakdown tailored
-                            for you.</p>
+                    <div class="feature-block">
+                        <div class="feature-icon">
+                            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h4>03 · Receive a Detailed Proposal</h4>
+                            <p>Get a structured production plan, clear timelines, and transparent cost breakdown.</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Right Form Column -->
             <div class="contact-hero-right">
-                <h3>Share Your Project's Vision</h3>
-                <p class="sub-heading">Drop your details below and let's create something extraordinary.</p>
+                <h3>Share Your Project’s Vision</h3>
+                <p class="sub-heading">Drop your details below and let’s create something extraordinary.</p>
 
                 <form class="contact-form-v2" action="https://formspree.io/f/mblzqbjr" method="POST"
                     enctype="multipart/form-data">
@@ -1641,8 +1790,8 @@
                         <label for="phone">Contact Number *</label>
                     </div>
 
-                    <div class="form-group-full">
-                        <select id="service" name="service_type" required onchange="this.style.color='#f8fafc'">
+                    <div>
+                        <select id="service" name="service_type" required onchange="this.style.color='#ffffff'">
                             <option value="" disabled selected hidden>What do you need? *</option>
                             <option value="video">Video Production</option>
                             <option value="photography">Photography</option>
@@ -1653,9 +1802,9 @@
                         </select>
                     </div>
 
-                    <div class="form-group-full">
-                        <select name="budget" onchange="this.style.color='#f8fafc'">
-                            <option value="" disabled selected hidden>Project Budget Range (Optional)</option>
+                    <div>
+                        <select name="budget" onchange="this.style.color='#ffffff'">
+                            <option value="" disabled selected hidden>Budget Range</option>
                             <option value="under-1l">Under ₹1 Lakh</option>
                             <option value="1-3l">₹1.00L - ₹3.00L</option>
                             <option value="3-5l">₹3.00L - ₹5.00L</option>
@@ -1672,7 +1821,7 @@
                     <div class="form-group-full">
                         <div class="file-input-wrapper">
                             <button type="button" class="file-input-btn">
-                                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13">
                                     </path>
@@ -1691,8 +1840,8 @@
                     <div class="form-group-full">
                         <button type="submit" class="submit-btn-full">Submit Inquiry →</button>
                     </div>
-                    <div class="form-group-full" style="text-align: center; margin-top: 12px; font-size: 13px; color: #94a3b8;">
-                        By submitting, you agree to our <a href="/privacy-policy" style="color: var(--accent-color, #ffbf00); text-decoration: underline;">Privacy Policy</a>. Looking for careers? <a href="/join-team" style="color: var(--accent-color, #ffbf00); text-decoration: underline;">Join our creative team</a> or learn more <a href="/about" style="color: var(--accent-color, #ffbf00); text-decoration: underline;">about our agency</a>.
+                    <div class="form-group-full apple-form-legal">
+                        By submitting, you agree to our <a href="/privacy-policy">Privacy Policy</a>. Looking for careers? <a href="/join-team">Join our creative team</a> or learn more <a href="/about">about our agency</a>.
                     </div>
                 </form>
             </div>
@@ -1703,28 +1852,57 @@
     <section class="offices-section">
         <div class="container">
             <div class="offices-header">
+                <span class="apple-offices-eyebrow">Studio &amp; Delivery</span>
                 <h2>Our Experts Are Around the Corner</h2>
-                <p>We're headquartered in Bangalore but deliver projects globally.</p>
+                <p>We’re headquartered in Bangalore and deliver creative production globally.</p>
             </div>
 
             <div class="offices-grid">
                 <!-- HQ Bangalore -->
                 <div class="office-card">
-                    <div class="office-location"><span>📍</span> Bangalore (HQ)</div>
-                    <div class="office-details">
-                        <p>48B, 100 Feet Road, Nagarabhavi<br>Bengaluru, Karnataka 560072<br>India</p>
-                        <a href="/contact" class="office-contact js-email-link" data-u="info" data-d="paarustudio.com" data-display="1" data-prefix="✉️ ">✉️ Contact via Email</a><br>
-                        <a href="tel:+917619413241" class="office-contact">📞 +91 761 941 3241</a>
+                    <div>
+                        <div class="office-location">
+                            <span>
+                                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </span>
+                            Bangalore (HQ)
+                        </div>
+                        <div class="office-details">
+                            <p>48B, 100 Feet Road, Nagarabhavi<br>Bengaluru, Karnataka 560072<br>India</p>
+                        </div>
+                    </div>
+                    <div class="office-contact-pills">
+                        <a href="/contact" class="office-contact js-email-link" data-u="info" data-d="paarustudio.com" data-display="1">Contact via Email</a>
+                        <a href="tel:+917619413241" class="office-contact">+91 761 941 3241</a>
                     </div>
                 </div>
 
-                <!-- Global Placeholder -->
-                <div class="office-card"
-                    style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px dashed rgba(255,255,255,0.1); background: rgba(255,255,255,0.01);">
-                    <div style="font-size: 2.5rem; margin-bottom: 20px;">🌍</div>
-                    <h3 style="font-size: 1.4rem; margin-bottom: 12px; color: #fff;">Global Reach</h3>
-                    <p style="color: #94a3b8; font-size: 1.05rem; padding: 0 15px;">No matter where you are, our digital
-                        services and international production teams can cater to your brand's unique needs.</p>
+                <!-- Global Reach Bento -->
+                <div class="office-card">
+                    <div>
+                        <div class="office-location">
+                            <span>
+                                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                                </svg>
+                            </span>
+                            Global Delivery
+                        </div>
+                        <div class="office-details">
+                            <p>Seamless remote creative direction, shoots across India, and agile digital campaign execution tailored for ambitious brands worldwide.</p>
+                        </div>
+                    </div>
+                    <div class="apple-global-list">
+                        <span class="apple-global-tag">Bengaluru Studio</span>
+                        <span class="apple-global-tag">Pan-India Shoots</span>
+                        <span class="apple-global-tag">24h Estimate SLA</span>
+                    </div>
                 </div>
             </div>
         </div>

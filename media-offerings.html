@@ -1087,18 +1087,309 @@
             /* 75% opacity as requested */
         }
 
-        /* Additional dark gradient overlay for premium look and text readability */
+        /* Apple Cinema directional gradient overlay + seamless fade into #ooh-showcase */
         .media-hero-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.7) 100%);
+            background:
+                radial-gradient(ellipse 68% 60% at 72% 45%, rgba(255, 191, 0, 0.14) 0%, transparent 62%),
+                linear-gradient(105deg, rgba(5, 5, 7, 0.92) 0%, rgba(5, 5, 7, 0.78) 52%, rgba(5, 5, 7, 0.62) 100%),
+                linear-gradient(180deg, rgba(5, 5, 7, 0.45) 0%, transparent 25%, #000000 100%);
             z-index: 1;
         }
 
-        .media-page-hero .container {
+        .media-page-hero {
+            min-height: 100vh !important;
+            min-height: 100svh !important;
+            display: flex !important;
+            align-items: center !important;
+            padding: 132px 0 72px !important;
+            background: #000000 !important;
+        }
+
+        .media-page-hero .container.hero-split-container {
             position: relative;
             z-index: 2;
-            /* Move container above overlay */
+            max-width: 1240px !important;
+            margin: 0 auto !important;
+            padding: 0 24px !important;
+            display: grid !important;
+            grid-template-columns: minmax(0, 1.25fr) minmax(360px, 440px) !important;
+            gap: 56px !important;
+            align-items: center !important;
+        }
+
+        .media-page-hero .hero-content.left-align {
+            max-width: 680px !important;
+            padding: 0 !important;
+            align-items: flex-start !important;
+            text-align: left !important;
+        }
+
+        .media-page-hero .apple-media-eyebrow {
+            display: inline-flex !important;
+            width: fit-content !important;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 22px;
+        }
+
+        .media-page-hero .apple-media-eyebrow::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffbf00;
+            box-shadow: 0 0 10px rgba(255, 191, 0, 0.85);
+        }
+
+        .media-page-hero .apple-media-eyebrow ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .media-page-hero .apple-media-eyebrow a {
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .media-page-hero .apple-media-eyebrow a:hover {
+            color: #ffffff;
+        }
+
+        .media-page-hero .apple-media-eyebrow li::before,
+        .media-page-hero .apple-media-eyebrow li::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        .media-page-hero .apple-media-eyebrow .sep {
+            opacity: 0.35;
+        }
+
+        .media-page-hero .apple-media-eyebrow .curr {
+            color: #ffbf00;
+        }
+
+        .media-page-hero .hero-title.ref-title {
+            font-size: clamp(36px, 4.3vw, 54px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.036em !important;
+            line-height: 1.07 !important;
+            color: #ffffff !important;
+            margin: 0 0 20px !important;
+            text-align: left !important;
+        }
+
+        .media-page-hero .hero-title.ref-title .apple-accent {
+            background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 58%, #e5a900 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .media-page-hero .hero-subtitle.ref-subtitle {
+            font-size: clamp(15.5px, 1.22vw, 17px) !important;
+            line-height: 1.68 !important;
+            color: rgba(255, 255, 255, 0.76) !important;
+            max-width: 600px !important;
+            margin: 0 0 28px !important;
+            text-align: left !important;
+        }
+
+        .media-page-hero .hero-subtitle.ref-subtitle a {
+            color: rgba(255, 255, 255, 0.95) !important;
+            text-decoration: none !important;
+            font-weight: 600 !important;
+            border-bottom: 1px solid rgba(255, 191, 0, 0.55);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .media-page-hero .hero-subtitle.ref-subtitle a:hover {
+            color: #ffbf00 !important;
+            border-bottom-color: #ffbf00;
+        }
+
+        .media-page-hero .apple-media-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 !important;
+        }
+
+        .media-page-hero .apple-media-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.065);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            text-decoration: none;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .media-page-hero .apple-media-pill::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--pill-dot, #ffbf00);
+        }
+
+        .media-page-hero .apple-media-pill:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 191, 0, 0.16);
+            border-color: rgba(255, 191, 0, 0.5);
+            color: #ffffff;
+        }
+
+        /* Apple Dark Liquid Glass Brief Card */
+        .media-page-hero .hero-visual.right-form {
+            width: 100% !important;
+            flex: none !important;
+            transform: none !important;
+            margin: 0 !important;
+        }
+
+        .media-page-hero .hero-form-card {
+            background: rgba(14, 14, 18, 0.78) !important;
+            backdrop-filter: blur(28px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-radius: 26px !important;
+            padding: 28px !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 32px 80px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        .media-page-hero .hero-form-card h3 {
+            color: #ffffff !important;
+            font-size: 22px !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.025em !important;
+            margin: 0 0 4px !important;
+        }
+
+        .media-page-hero .hero-form-card p.form-subtitle {
+            color: #ffbf00 !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            margin: 0 0 18px !important;
+        }
+
+        .media-page-hero .compact-hero-form .apple-form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .media-page-hero .compact-hero-form input,
+        .media-page-hero .compact-hero-form select,
+        .media-page-hero .compact-hero-form textarea,
+        .media-page-hero .compact-hero-form input:-webkit-autofill,
+        .media-page-hero .compact-hero-form select:-webkit-autofill,
+        .media-page-hero .compact-hero-form textarea:-webkit-autofill {
+            width: 100% !important;
+            padding: 11px 14px !important;
+            border-radius: 12px !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            font-size: 13.5px !important;
+            margin-bottom: 10px !important;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+        }
+
+        .media-page-hero .compact-hero-form input::placeholder,
+        .media-page-hero .compact-hero-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.52) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.52) !important;
+            opacity: 1;
+        }
+
+        .media-page-hero .compact-hero-form option {
+            background: #141418 !important;
+            color: #ffffff !important;
+        }
+
+        .media-page-hero .compact-hero-form input:focus,
+        .media-page-hero .compact-hero-form select:focus,
+        .media-page-hero .compact-hero-form textarea:focus {
+            outline: none !important;
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 191, 0, 0.8) !important;
+            box-shadow: 0 0 0 3px rgba(255, 191, 0, 0.16) !important;
+        }
+
+        .media-page-hero .compact-hero-form textarea {
+            min-height: 68px !important;
+            resize: vertical;
+        }
+
+        .media-page-hero .compact-hero-form .cta-btn.submit-btn {
+            width: 100% !important;
+            padding: 13px 20px !important;
+            border-radius: 999px !important;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%) !important;
+            color: #09090b !important;
+            -webkit-text-fill-color: #09090b !important;
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.01em !important;
+            border: none !important;
+            margin-top: 4px !important;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28) !important;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
+        }
+
+        .media-page-hero .compact-hero-form .cta-btn.submit-btn:hover {
+            transform: translateY(-2px) !important;
+            filter: brightness(1.04);
+            box-shadow: 0 14px 36px rgba(255, 191, 0, 0.38) !important;
+        }
+
+        @media (max-width: 992px) {
+            .media-page-hero {
+                padding: 108px 0 56px !important;
+                min-height: auto !important;
+            }
+            .media-page-hero .container.hero-split-container {
+                grid-template-columns: 1fr !important;
+                gap: 32px !important;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .media-page-hero .compact-hero-form .apple-form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .media-page-hero .hero-form-card {
+                padding: 22px 18px !important;
+                border-radius: 22px !important;
+            }
         }
     </style>
     <section class="hero media-page-hero">
@@ -1111,38 +1402,25 @@
         </div>
         <div class="container hero-split-container">
             <div class="hero-content left-align">
-                <nav aria-label="Breadcrumb"
-                    style="margin-bottom: 16px; font-size: 14px; color: rgba(255,255,255,0.6);">
-                    <ol style="list-style:none;padding:0;margin:0;display:flex;align-items:center;gap:8px;">
-                        <li><a href="/" style="color:rgba(255,255,255,0.6);text-decoration:none;">Home</a></li>
-                        <li style="opacity:0.5;">›</li>
-                        <li style="color:#fff;" aria-current="page">Offline &amp; OOH Marketing</li>
+                <nav aria-label="Breadcrumb" class="apple-media-eyebrow">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li class="sep" aria-hidden="true">/</li>
+                        <li class="curr" aria-current="page">Offline &amp; OOH Marketing</li>
                     </ol>
                 </nav>
                 <h1 class="hero-title ref-title">
-                    Outdoor Marketing &<br>
-                    BTL Activation Services in Bangalore
+                    Outdoor Marketing &amp;<br>
+                    <span class="apple-accent">BTL Activation Services in Bangalore</span>
                 </h1>
                 <p class="hero-subtitle ref-subtitle">
-                    Strategic OOH & DOOH advertising that captures attention across the city, integrated with our
-                    leading <a href="/video-production"
-                        style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">video
-                        production agency in Bengaluru</a>, broadcast <a href="/films"
-                        style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">TVCs, DVCs &amp; UGC</a>, high-impact <a href="/corporate-video-production"
-                        style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">corporate films and company profiles</a>, eye-catching <a href="/motion-graphics-animation"
-                        style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">motion graphics for DOOH screens</a>, and data-driven <a href="/performance-marketing"
-                        style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">performance
-                        marketing campaigns</a>.
+                    Strategic OOH &amp; DOOH advertising that captures attention across the city, integrated with our
+                    leading <a href="/video-production">video production agency in Bengaluru</a>, broadcast <a href="/films">TVCs, DVCs &amp; UGC</a>, high-impact <a href="/corporate-video-production">corporate films and company profiles</a>, eye-catching <a href="/motion-graphics-animation">motion graphics for DOOH screens</a>, and data-driven <a href="/performance-marketing">performance marketing campaigns</a>.
                 </p>
-                <div class="hero-btn-group"
-                    style="margin-top:32px; display:flex; gap:18px; justify-content:flex-start;">
-                    <a href="#ooh-section" class="cta-btn"
-                        style="background:linear-gradient(90deg,#ffd033,#ffbf00);color:#fff;font-weight:700;padding:12px 28px;border-radius:999px;text-decoration:none;">OOH</a>
-                    <a href="#dooh-section" class="cta-btn"
-                        style="background:linear-gradient(90deg,#6366f1,#60a5fa);color:#fff;font-weight:700;padding:12px 28px;border-radius:999px;text-decoration:none;">DOOH</a>
-                    <a href="#btl-section" class="cta-btn"
-                        style="background:linear-gradient(90deg,#10b981,#34d399);color:#fff;font-weight:700;padding:12px 28px;border-radius:999px;text-decoration:none;">BTL
-                        Activation</a>
+                <div class="hero-btn-group apple-media-pills">
+                    <a href="#ooh-section" class="apple-media-pill" style="--pill-dot: #ffbf00;">OOH</a>
+                    <a href="#dooh-section" class="apple-media-pill" style="--pill-dot: #60a5fa;">DOOH</a>
+                    <a href="#btl-section" class="apple-media-pill" style="--pill-dot: #34d399;">BTL Activation</a>
                 </div>
             </div>
             <div class="hero-visual right-form">
@@ -1151,23 +1429,27 @@
                     <p class="form-subtitle">Get an estimate within 24-hours</p>
                     <form class="project-form compact-hero-form" action="https://formspree.io/f/mblzqbjr" method="POST">
                         <input type="text" name="name" placeholder="Full Name *" required autocomplete="name">
-                        <input type="email" name="email" placeholder="Business Email *" required autocomplete="email">
-                        <input type="tel" name="phone" placeholder="Phone *" required autocomplete="tel">
-                        <select name="service_type" required>
-                            <option value="other" selected>Offline Marketing</option>
-                            <option value="video">Video Production</option>
-                            <option value="photography">Photography</option>
-                            <option value="ecommerce">E-commerce Solutions</option>
-                            <option value="digital">Digital Marketing</option>
-                        </select>
-                        <select name="budget">
-                            <option value="">Project Budget Range</option>
-                            <option value="under-1l">Under ₹1 Lakh</option>
-                            <option value="1-3l">₹1.00L - ₹3.00L</option>
-                            <option value="3-5l">₹3.00L - ₹5.00L</option>
-                            <option value="5-10l">₹5.00L - ₹10.00L</option>
-                            <option value="10l-plus">₹10.00L+</option>
-                        </select>
+                        <div class="apple-form-row">
+                            <input type="email" name="email" placeholder="Business Email *" required autocomplete="email">
+                            <input type="tel" name="phone" placeholder="Phone *" required autocomplete="tel">
+                        </div>
+                        <div class="apple-form-row">
+                            <select name="service_type" required>
+                                <option value="other" selected>Offline Marketing</option>
+                                <option value="video">Video Production</option>
+                                <option value="photography">Photography</option>
+                                <option value="ecommerce">E-commerce Solutions</option>
+                                <option value="digital">Digital Marketing</option>
+                            </select>
+                            <select name="budget">
+                                <option value="">Budget Range</option>
+                                <option value="under-1l">Under ₹1 Lakh</option>
+                                <option value="1-3l">₹1.00L - ₹3.00L</option>
+                                <option value="3-5l">₹3.00L - ₹5.00L</option>
+                                <option value="5-10l">₹5.00L - ₹10.00L</option>
+                                <option value="10l-plus">₹10.00L+</option>
+                            </select>
+                        </div>
                         <textarea name="notes" placeholder="Notes"></textarea>
                         <button type="submit" class="cta-btn submit-btn">Get An Estimate</button>
                     </form>
@@ -3521,7 +3803,47 @@
         </div>
     </section>
 
-        <!-- Footer -->
+            <!-- Related Services -->
+    <section id="related-services" class="related-services-section">
+        <div class="related-services-inner">
+            <div class="related-services-header">
+                <h2>Related Services</h2>
+                <p>Pair your campaign with our integrated in-house production, creative, and growth capabilities.</p>
+            </div>
+            <div class="related-services-grid">
+                <a href="/video-production" class="related-service-card">
+                    <div>
+                        <h3>Video Production in Bangalore</h3>
+                        <p>Ad films, corporate videos, product shoots, reels, and AI-assisted production from brief to delivery.</p>
+                    </div>
+                    <span>Explore Video Production →</span>
+                </a>
+                <a href="/performance-marketing" class="related-service-card">
+                    <div>
+                        <h3>Performance Marketing</h3>
+                        <p>ROI-focused Meta and Google ad campaigns built around high-converting video and static creative.</p>
+                    </div>
+                    <span>Explore Performance Marketing →</span>
+                </a>
+                <a href="/influencer-marketing" class="related-service-card">
+                    <div>
+                        <h3>Influencer Marketing</h3>
+                        <p>End-to-end creator sourcing, barter and paid collaborations, content approvals, and campaign tracking.</p>
+                    </div>
+                    <span>Explore Influencer Marketing →</span>
+                </a>
+                <a href="/corporate-video-production" class="related-service-card">
+                    <div>
+                        <h3>Corporate Video Production</h3>
+                        <p>Executive company profiles, client testimonial films, employer branding, and B2B case study videos.</p>
+                    </div>
+                    <span>Explore Corporate Videos →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="footer full-bleed">
         <div class="footer-cta">
             <div class="container">

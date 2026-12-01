@@ -87,13 +87,13 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 79px;
-            background: #fff;
+            height: 64px;
+            background: rgba(10, 10, 14, 0.72);
             z-index: 999998;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08)
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08)
         }
 
         body {
@@ -570,7 +570,281 @@
     <!-- Mobile nav overlay: toggled via .navbar.open on small screens -->
     <div class="mobile-nav-backdrop" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
+    <!-- Hero Section (Apple Pro Studio Redesign - Index Only) -->
+    <style>
+        .index-page .hero {
+            position: relative !important;
+            min-height: 100vh !important;
+            min-height: 100svh !important;
+            display: flex !important;
+            align-items: center !important;
+            padding: 132px 0 72px !important;
+            background: #050507 !important;
+            overflow: hidden !important;
+            isolation: isolate;
+        }
+        .index-page .hero::after {
+            content: '' !important;
+            position: absolute !important;
+            inset: 0 !important;
+            background:
+                radial-gradient(ellipse 68% 60% at 72% 44%, rgba(255, 191, 0, 0.14) 0%, transparent 62%),
+                linear-gradient(105deg, rgba(5, 5, 7, 0.94) 0%, rgba(5, 5, 7, 0.84) 48%, rgba(5, 5, 7, 0.68) 100%),
+                linear-gradient(180deg, rgba(5, 5, 7, 0.45) 0%, transparent 25%, rgba(5, 5, 7, 0.96) 100%) !important;
+            z-index: 0 !important;
+            pointer-events: none;
+        }
+        .index-page .hero .container.hero-split-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1240px !important;
+            margin: 0 auto !important;
+            display: grid !important;
+            grid-template-columns: minmax(0, 1.25fr) minmax(360px, 440px) !important;
+            gap: 56px !important;
+            align-items: center !important;
+            padding: 0 24px !important;
+        }
+        .index-page .hero-content.left-align {
+            max-width: 680px !important;
+            padding: 0 !important;
+            align-items: flex-start !important;
+            text-align: left !important;
+        }
+        .index-page .hero .apple-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+        .index-page .hero .apple-hero-badge::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffbf00;
+            box-shadow: 0 0 10px rgba(255, 191, 0, 0.85);
+        }
+        .index-page .hero-title.ref-title {
+            font-size: clamp(38px, 4.4vw, 60px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.036em !important;
+            line-height: 1.05 !important;
+            color: #ffffff !important;
+            margin: 0 0 20px !important;
+            text-align: left !important;
+        }
+        .index-page .hero-title.ref-title .apple-accent-city {
+            background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 58%, #e5a900 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .index-page .hero-tagline-subheadline {
+            font-size: clamp(17px, 1.55vw, 21px) !important;
+            line-height: 1.48 !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.015em !important;
+            color: rgba(255, 255, 255, 0.92) !important;
+            margin: 0 0 18px !important;
+        }
+        .index-page .hero-tagline-subheadline .red-underline {
+            display: inline-block;
+            margin-top: 4px;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+            color: #ffbf00 !important;
+            font-weight: 700 !important;
+        }
+        .index-page .hero-subtitle.ref-subtitle {
+            font-size: clamp(15px, 1.15vw, 16.5px) !important;
+            line-height: 1.68 !important;
+            color: rgba(255, 255, 255, 0.68) !important;
+            max-width: 580px !important;
+            margin: 0 0 28px !important;
+            text-align: left !important;
+        }
+        .index-page .apple-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .index-page .apple-hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+        .index-page .apple-hero-cta:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 191, 0, 0.55);
+        }
+        .index-page .apple-hero-cta.primary {
+            background: #ffffff;
+            color: #09090b;
+            border-color: #ffffff;
+        }
+        .index-page .apple-hero-cta.primary:hover {
+            background: #ffbf00;
+            border-color: #ffbf00;
+            color: #09090b;
+        }
+
+        /* Apple Liquid Glass Brief Card */
+        .index-page .hero-visual.right-form {
+            width: 100% !important;
+            flex: none !important;
+            transform: none !important;
+            margin: 0 !important;
+        }
+        .index-page .hero-form-card {
+            background: rgba(16, 16, 20, 0.72) !important;
+            backdrop-filter: blur(28px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-radius: 26px !important;
+            padding: 28px !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 32px 80px rgba(0, 0, 0, 0.72) !important;
+        }
+        .index-page .hero-form-card .apple-form-head {
+            margin-bottom: 18px;
+        }
+        .index-page .hero-form-card h3 {
+            color: #ffffff !important;
+            font-size: 22px !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.025em !important;
+            margin: 0 0 4px !important;
+        }
+        .index-page .hero-form-card p.form-subtitle {
+            color: #ffbf00 !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            margin: 0 !important;
+        }
+        .index-page .compact-hero-form .apple-form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .index-page .compact-hero-form input,
+        .index-page .compact-hero-form select,
+        .index-page .compact-hero-form textarea,
+        .index-page .compact-hero-form input:-webkit-autofill,
+        .index-page .compact-hero-form select:-webkit-autofill,
+        .index-page .compact-hero-form textarea:-webkit-autofill {
+            width: 100% !important;
+            padding: 11px 14px !important;
+            border-radius: 12px !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            font-size: 13.5px !important;
+            margin-bottom: 10px !important;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        .index-page .compact-hero-form input::placeholder,
+        .index-page .compact-hero-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.52) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.52) !important;
+            opacity: 1;
+        }
+        .index-page .compact-hero-form select {
+            color: rgba(255, 255, 255, 0.72) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.72) !important;
+        }
+        .index-page .compact-hero-form select.has-value {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
+        .index-page .compact-hero-form option {
+            background: #141418 !important;
+            color: #ffffff !important;
+        }
+        .index-page .compact-hero-form input:focus,
+        .index-page .compact-hero-form select:focus,
+        .index-page .compact-hero-form textarea:focus {
+            outline: none !important;
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 191, 0, 0.8) !important;
+            box-shadow: 0 0 0 3px rgba(255, 191, 0, 0.16) !important;
+        }
+        .index-page .compact-hero-form textarea {
+            min-height: 68px !important;
+            resize: vertical;
+        }
+        .index-page .compact-hero-form .cta-btn.submit-btn {
+            width: 100% !important;
+            padding: 13px 20px !important;
+            border-radius: 999px !important;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%) !important;
+            color: #09090b !important;
+            -webkit-text-fill-color: #09090b !important;
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.01em !important;
+            border: none !important;
+            margin-top: 4px !important;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28) !important;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
+        }
+        .index-page .compact-hero-form .cta-btn.submit-btn:hover {
+            transform: translateY(-2px) !important;
+            filter: brightness(1.04);
+            box-shadow: 0 14px 36px rgba(255, 191, 0, 0.38) !important;
+        }
+        @media (max-width: 992px) {
+            .index-page .hero {
+                padding: 108px 0 56px !important;
+                min-height: auto !important;
+            }
+            .index-page .hero .container.hero-split-container {
+                grid-template-columns: 1fr !important;
+                gap: 32px !important;
+            }
+            .index-page .hero-content.left-align,
+            .index-page .hero-visual.right-form {
+                max-width: 100% !important;
+            }
+        }
+        @media (max-width: 560px) {
+            .index-page .compact-hero-form .apple-form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .index-page .hero-tagline-subheadline span {
+                white-space: normal !important;
+            }
+            .index-page .hero-form-card {
+                padding: 22px 18px !important;
+                border-radius: 22px !important;
+            }
+        }
+    </style>
     <section class="hero">
         <picture>
             <source srcset="hero_poster-480w.webp 480w, hero_poster-800w.webp 800w, hero_poster.webp 1280w" type="image/webp" sizes="100vw">
@@ -587,43 +861,54 @@
             style="opacity: 0; transition: opacity 1s ease;" loading="lazy"></iframe>
         <div class="container hero-split-container">
             <div class="hero-content left-align">
-                <h1 class="hero-title ref-title">Creative Ad Agency in Bengaluru</h1>
+                <div class="apple-hero-badge">Bengaluru Creative Ad Studio</div>
+                <h1 class="hero-title ref-title">Creative Ad Agency in <span class="apple-accent-city">Bengaluru</span></h1>
                 <div class="hero-tagline-subheadline">
-                    <span style="white-space: nowrap;">Stories That Scale.</span><br>
-                    <span style="white-space: nowrap;">Digital Campaigns, Films, Influencers &amp; OOH/DOOH.</span><br>
-                    <span class="red-underline" style="white-space: nowrap;">Zero Clutter. Pure Impact.</span>
+                    <span>Stories That Scale.</span><br>
+                    <span>Digital Campaigns, Films, Influencers &amp; OOH/DOOH.</span><br>
+                    <span class="red-underline">Zero Clutter. Pure Impact.</span>
                 </div>
                 <p class="hero-subtitle ref-subtitle">
                     As a creative ad agency in Bengaluru, we engineer high-impact digital campaign, branding, creatives,
                     ad films, video production, social media marketing, influencer marketing, e-commerce solutions,
-                    outdoor marketing (OOH & DOOH) and performance marketing for high-growth brands.
+                    outdoor marketing (OOH &amp; DOOH) and performance marketing for high-growth brands.
                 </p>
+                <div class="apple-hero-actions">
+                    <a href="/portfolio" class="apple-hero-cta primary">Explore Portfolio &rarr;</a>
+                    <a href="/video-production" class="apple-hero-cta">Video Production</a>
+                </div>
             </div>
             <div class="hero-visual right-form">
                 <div class="hero-form-card">
-                    <h3>Have a project brief?</h3>
-                    <p class="form-subtitle">Get an estimate within 24-hours</p>
+                    <div class="apple-form-head">
+                        <h3>Have a project brief?</h3>
+                        <p class="form-subtitle">Get an estimate within 24-hours</p>
+                    </div>
                     <form class="project-form compact-hero-form" action="https://formspree.io/f/mblzqbjr" method="POST">
                         <input type="text" name="name" placeholder="Full Name *" required autocomplete="name">
-                        <input type="email" name="email" placeholder="Business Email *" required autocomplete="email">
-                        <input type="tel" name="phone" placeholder="Phone *" required autocomplete="tel">
-                        <select name="service_type" required onchange="this.style.color='#111111'">
-                            <option value="" disabled selected hidden>Looking for? *</option>
-                            <option value="video">Video Production</option>
-                            <option value="photography">Photography</option>
-                            <option value="ecommerce">E-commerce Solutions</option>
-                            <option value="digital">Digital Marketing</option>
-                            <option value="ooh">OOH / DOOH Media</option>
-                            <option value="other">Other</option>
-                        </select>
-                        <select name="budget">
-                            <option value="">Project Budget Range</option>
-                            <option value="under-1l">Under ₹1 Lakh</option>
-                            <option value="1-3l">₹1.00L - ₹3.00L</option>
-                            <option value="3-5l">₹3.00L - ₹5.00L</option>
-                            <option value="5-10l">₹5.00L - ₹10.00L</option>
-                            <option value="10l-plus">₹10.00L+</option>
-                        </select>
+                        <div class="apple-form-row">
+                            <input type="email" name="email" placeholder="Business Email *" required autocomplete="email">
+                            <input type="tel" name="phone" placeholder="Phone *" required autocomplete="tel">
+                        </div>
+                        <div class="apple-form-row">
+                            <select name="service_type" required onchange="this.classList.add('has-value')">
+                                <option value="" disabled selected hidden>Looking for? *</option>
+                                <option value="video">Video Production</option>
+                                <option value="photography">Photography</option>
+                                <option value="ecommerce">E-commerce Solutions</option>
+                                <option value="digital">Digital Marketing</option>
+                                <option value="ooh">OOH / DOOH Media</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <select name="budget" onchange="this.classList.add('has-value')">
+                                <option value="">Budget Range</option>
+                                <option value="under-1l">Under ₹1 Lakh</option>
+                                <option value="1-3l">₹1.00L - ₹3.00L</option>
+                                <option value="3-5l">₹3.00L - ₹5.00L</option>
+                                <option value="5-10l">₹5.00L - ₹10.00L</option>
+                                <option value="10l-plus">₹10.00L+</option>
+                            </select>
+                        </div>
                         <textarea name="notes" placeholder="Notes"></textarea>
                         <!-- Added standard reCAPTCHA mock text below or let formspree handle it -->
                         <button type="submit" class="cta-btn submit-btn">Get An Estimate</button>
@@ -635,19 +920,417 @@
 
     <div class="section-divider"></div>
 
-    <!-- About Section -->
+    <!-- About Section (Apple Design Bento Redesign - Index Only) -->
+    <style>
+        .index-page #about.about-section {
+            position: relative !important;
+            top: 0 !important;
+            margin: 0 !important;
+            padding: 108px 0 96px !important;
+            flex: 0 0 auto !important;
+            background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 191, 0, 0.08), transparent 65%), #050507 !important;
+        }
+        .index-page #video-production-summary {
+            flex: 0 0 auto !important;
+        }
+        .index-page .campaign-reel-video-wrapper {
+            padding-bottom: 0 !important;
+            height: auto !important;
+            aspect-ratio: 9 / 16 !important;
+        }
+        .index-page #about.about-section::before,
+        .index-page #about.about-section::after {
+            display: none !important;
+        }
+        .index-page #about .container {
+            max-width: 1240px !important;
+        }
+        .index-page .apple-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            backdrop-filter: blur(12px);
+        }
+        .index-page .apple-eyebrow .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffbf00;
+            box-shadow: 0 0 10px rgba(255, 191, 0, 0.8);
+        }
+        .index-page #about .section-header {
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto 36px !important;
+        }
+        .index-page #about .about-tagline {
+            font-size: clamp(32px, 4.4vw, 52px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.03em !important;
+            line-height: 1.1 !important;
+            color: #ffffff !important;
+            margin: 0 0 18px !important;
+            text-transform: none !important;
+        }
+        .index-page #about .underline {
+            display: none !important;
+        }
+        .index-page .apple-about-lead {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.45);
+            border-radius: 24px;
+            padding: 36px 40px;
+            margin: 0 auto 24px;
+            text-align: center;
+        }
+        .index-page .apple-about-lead p {
+            font-size: clamp(16px, 1.5vw, 18.5px) !important;
+            line-height: 1.72 !important;
+            color: rgba(255, 255, 255, 0.82) !important;
+            max-width: 920px;
+            margin: 0 auto !important;
+            font-weight: 400;
+        }
+        .index-page .apple-about-lead a,
+        .index-page .apple-bento-card a {
+            color: #ffbf00;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 191, 0, 0.45);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .index-page .apple-about-lead a:hover,
+        .index-page .apple-bento-card a:hover {
+            color: #ffd866;
+            border-bottom-color: #ffd866;
+        }
+        .index-page .apple-spec-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .index-page .apple-spec-pill {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 16px 18px;
+            text-align: center;
+        }
+        .index-page .apple-spec-pill strong {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffbf00;
+            margin-bottom: 3px;
+        }
+        .index-page .apple-spec-pill span {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+        }
+        .index-page #about .about-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 20px !important;
+            margin-bottom: 0 !important;
+        }
+        .index-page .apple-bento-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.018) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.09) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px rgba(0, 0, 0, 0.35);
+            border-radius: 24px !important;
+            padding: 34px 32px !important;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease !important;
+        }
+        .index-page .apple-bento-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 191, 0, 0.32) !important;
+        }
+        .index-page .apple-bento-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #ffbf00;
+            margin-bottom: 10px;
+        }
+        .index-page .apple-bento-card h3 {
+            font-size: 24px !important;
+            font-weight: 750 !important;
+            letter-spacing: -0.02em !important;
+            color: #ffffff !important;
+            margin: 0 0 12px !important;
+        }
+        .index-page .apple-bento-card p {
+            font-size: 15.5px !important;
+            line-height: 1.68 !important;
+            color: rgba(255, 255, 255, 0.74) !important;
+            margin: 0 !important;
+        }
+
+        /* Service Block Apple Bento Redesign */
+        .index-page #about .home-services-nav {
+            margin-top: 64px !important;
+            padding-top: 56px !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+        .index-page .apple-services-header {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 38px;
+        }
+        .index-page #about .home-services-nav-title {
+            font-size: clamp(26px, 3.2vw, 38px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.025em !important;
+            color: #ffffff !important;
+            text-transform: none !important;
+            margin: 0 0 10px !important;
+        }
+        .index-page .apple-services-sub {
+            font-size: 15.5px;
+            color: rgba(255, 255, 255, 0.68);
+            margin: 0;
+            line-height: 1.6;
+        }
+        .index-page #about .home-services-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 18px !important;
+        }
+        .index-page #about .service-nav-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.09) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+            border-radius: 22px !important;
+            padding: 26px 24px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease !important;
+            text-decoration: none !important;
+        }
+        .index-page #about .service-nav-card:hover {
+            transform: translateY(-5px) !important;
+            border-color: rgba(255, 191, 0, 0.42) !important;
+            background: linear-gradient(180deg, rgba(255, 191, 0, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 44px rgba(0, 0, 0, 0.45) !important;
+        }
+        .index-page #about .service-nav-icon {
+            width: 44px !important;
+            height: 44px !important;
+            border-radius: 12px !important;
+            background: rgba(255, 191, 0, 0.12) !important;
+            border: 1px solid rgba(255, 191, 0, 0.25) !important;
+            color: #ffbf00 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-bottom: 18px !important;
+        }
+        .index-page #about .service-nav-content h4 {
+            font-size: 17px !important;
+            font-weight: 750 !important;
+            letter-spacing: -0.015em !important;
+            color: #ffffff !important;
+            line-height: 1.3 !important;
+            margin: 0 0 10px !important;
+        }
+        .index-page #about .service-nav-content p {
+            font-size: 13.5px !important;
+            line-height: 1.6 !important;
+            color: rgba(255, 255, 255, 0.68) !important;
+            margin: 0 !important;
+        }
+        .index-page #about .service-nav-cta {
+            margin-top: 16px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #ffbf00;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .index-page #about .service-nav-card.featured-portfolio {
+            background: radial-gradient(circle at 100% 0%, rgba(255, 191, 0, 0.18), rgba(255, 255, 255, 0.025) 65%) !important;
+            border: 1px solid rgba(255, 191, 0, 0.34) !important;
+        }
+
+        /* Video Production Apple Showcase Redesign */
+        .index-page #video-production-summary {
+            padding: 84px 0 !important;
+            background: #000000 !important;
+        }
+        .index-page .apple-vp-card {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 48px;
+            border-radius: 28px;
+            background: radial-gradient(circle at 88% 18%, rgba(255, 191, 0, 0.15), transparent 52%), linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 30px 70px rgba(0, 0, 0, 0.55);
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .index-page .apple-vp-title {
+            font-size: clamp(28px, 3.6vw, 42px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.03em !important;
+            line-height: 1.12 !important;
+            color: #ffffff !important;
+            margin: 0 0 14px !important;
+        }
+        .index-page .apple-vp-copy {
+            font-size: 16.5px;
+            line-height: 1.68;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0 0 20px;
+        }
+        .index-page .apple-vp-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+        .index-page .apple-vp-pills span {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+        .index-page .apple-vp-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .index-page .apple-vp-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffd447, #ffbf00);
+            color: #0a0a0a;
+            font-size: 14.5px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .index-page .apple-vp-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(255, 191, 0, 0.35);
+        }
+        .index-page .apple-vp-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            padding: 13px 22px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+        .index-page .apple-vp-btn-secondary:hover {
+            border-color: rgba(255, 191, 0, 0.5);
+            background: rgba(255, 191, 0, 0.08);
+        }
+        .index-page .apple-vp-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .index-page .apple-vp-spec-tile {
+            padding: 20px 18px;
+            border-radius: 18px;
+            background: rgba(0, 0, 0, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .index-page .apple-vp-spec-tile strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffbf00;
+            margin-bottom: 4px;
+            letter-spacing: -0.015em;
+        }
+        .index-page .apple-vp-spec-tile span {
+            display: block;
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+        @media (max-width: 1120px) {
+            .index-page #about .home-services-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            .index-page .apple-vp-card {
+                grid-template-columns: 1fr;
+                padding: 36px 28px;
+            }
+        }
+        @media (max-width: 768px) {
+            .index-page #about.about-section {
+                padding: 72px 0 64px !important;
+            }
+            .index-page .apple-about-lead {
+                padding: 24px 20px;
+                text-align: left;
+            }
+            .index-page .apple-spec-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .index-page #about .about-grid,
+            .index-page #about .home-services-grid,
+            .index-page .apple-vp-specs {
+                grid-template-columns: 1fr !important;
+            }
+            .index-page #video-production-summary {
+                padding: 56px 0 !important;
+            }
+            .index-page .apple-vp-card {
+                padding: 28px 20px;
+                border-radius: 22px;
+            }
+        }
+    </style>
+
     <section id="about" class="about-section">
         <div class="container">
             <div class="section-header">
+                <div class="apple-eyebrow"><span class="dot"></span> Est. 2015 &bull; Bengaluru Creative Studio</div>
                 <h2 class="about-tagline">Paaru Studio-Media: Creative Ad Agency in Bengaluru</h2>
                 <div class="underline"></div>
             </div>
             <div class="about-content">
-                <div class="about-intro">
+                <div class="about-intro apple-about-lead">
                     <p>
                         Based in Bengaluru, Paaru Studio-Media is a full-service creative ad agency in Bengaluru and
-                        advertising agency in Bengaluru founded
-                        in 2015 with over 11 years of business experience crafting visual stories that scale. We
+                        advertising agency in Bengaluru founded in 2015 with over 11 years of business experience crafting visual stories that scale. We
                         specialize in Digital Campaigns, Creatives, <a href="/video-production">Video Production</a>, <a
                             href="/films">Television Commercials</a>,
                         <a href="/corporate-video-production">Corporate Films</a>,
@@ -658,8 +1341,29 @@
                         engagement, and measurable business growth.
                     </p>
                 </div>
+
+                <div class="apple-spec-row">
+                    <div class="apple-spec-pill">
+                        <strong>11+ Years</strong>
+                        <span>Commercial Agency Craft</span>
+                    </div>
+                    <div class="apple-spec-pill">
+                        <strong>300+</strong>
+                        <span>Brand &amp; Ad Campaigns</span>
+                    </div>
+                    <div class="apple-spec-pill">
+                        <strong>In-House</strong>
+                        <span>Cinema Cameras &amp; Post</span>
+                    </div>
+                    <div class="apple-spec-pill">
+                        <strong>24-Hour</strong>
+                        <span>Itemized Project Quotes</span>
+                    </div>
+                </div>
+
                 <div class="about-grid">
-                    <div class="about-block">
+                    <div class="about-block apple-bento-card">
+                        <div class="apple-bento-kicker">01 / Full-Stack Craft</div>
                         <h3>Our Expertise</h3>
                         <p>
                             As a leading creative ad agency in Bengaluru, our capabilities range from cinematic brand
@@ -672,7 +1376,8 @@
                             measurable results.
                         </p>
                     </div>
-                    <div class="about-block">
+                    <div class="about-block apple-bento-card">
+                        <div class="apple-bento-kicker">02 / Built for Outcomes</div>
                         <h3>Why Choose Us</h3>
                         <p>
                             What sets Paaru Studio-Media apart is our flexible approach, competitive pricing and
@@ -687,9 +1392,15 @@
 
                 <!-- Contextual Services & Portfolio Navigation -->
                 <div class="home-services-nav">
-                    <h3 class="home-services-nav-title">
-                        Core Production Capabilities &amp; Advertising Solutions
-                    </h3>
+                    <div class="apple-services-header">
+                        <div class="apple-eyebrow"><span class="dot"></span> Integrated Capabilities</div>
+                        <h3 class="home-services-nav-title">
+                            Core Production Capabilities &amp; Advertising Solutions
+                        </h3>
+                        <p class="apple-services-sub">
+                            Every creative, production, and media channel engineered by one unified studio team.
+                        </p>
+                    </div>
                     <div class="home-services-grid">
                         <div class="service-nav-card" title="Video Production Agency in Bengaluru">
                             <a href="/video-production"
@@ -705,133 +1416,208 @@
                                 <div class="service-nav-content">
                                     <h4>Video Production Agency in Bengaluru</h4>
                                     <p>Premier video production agency in Bengaluru delivering high-end corporate films,
-                                        TV
-                                        commercials, digital ad films, and company documentaries crafted with cinematic
+                                        TV commercials, digital ad films, and company documentaries crafted with cinematic
                                         impact.</p>
                                 </div>
                             </a>
                             <div class="service-card-formats"
-                                style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.5;">
+                                style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12.5px; color: rgba(255,255,255,0.72); line-height: 1.55;">
                                 <strong>Formats:</strong> <a href="/corporate-video-production"
-                                    style="color: var(--accent-color, #ffbf00); text-decoration: underline;">Corporate
+                                    style="color: #ffbf00; text-decoration: underline;">Corporate
                                     films</a> &middot; <a href="/films"
-                                    style="color: var(--accent-color, #ffbf00); text-decoration: underline;">TVCs, DVCs
+                                    style="color: #ffbf00; text-decoration: underline;">TVCs, DVCs
                                     &amp; UGC</a> &middot; <a href="/motion-graphics-animation"
-                                    style="color: var(--accent-color, #ffbf00); text-decoration: underline;">Motion
+                                    style="color: #ffbf00; text-decoration: underline;">Motion
                                     graphics &amp; animation</a>
                             </div>
                         </div>
                         <a href="/ecommerce" class="service-nav-card">
-                            <div class="service-nav-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                                    <path d="M16 10a4 4 0 0 1-8 0"></path>
-                                </svg>
+                            <div>
+                                <div class="service-nav-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                    </svg>
+                                </div>
+                                <div class="service-nav-content">
+                                    <h4>E-Commerce Content &amp; Product Shoots</h4>
+                                    <p>Conversion-driven product photography, catalog videos, unboxing films, and
+                                        Amazon/Flipkart A+ content optimization for digital brands.</p>
+                                </div>
                             </div>
-                            <div class="service-nav-content">
-                                <h4>E-Commerce Content &amp; Product Shoots</h4>
-                                <p>Conversion-driven product photography, catalog videos, unboxing films, and
-                                    Amazon/Flipkart A+ content optimization for digital brands.</p>
-                            </div>
+                            <span class="service-nav-cta">Explore Ecommerce →</span>
                         </a>
                         <a href="/performance-marketing" class="service-nav-card">
-                            <div class="service-nav-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                                    <polyline points="17 6 23 6 23 12"></polyline>
-                                    <line x1="1" y1="18" x2="10" y2="18"></line>
-                                </svg>
+                            <div>
+                                <div class="service-nav-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                        <polyline points="17 6 23 6 23 12"></polyline>
+                                        <line x1="1" y1="18" x2="10" y2="18"></line>
+                                    </svg>
+                                </div>
+                                <div class="service-nav-content">
+                                    <h4>Performance Marketing &amp; Paid Media Ads</h4>
+                                    <p>ROI-driven Google Ads, Meta PPC advertising campaigns, conversion funnels, and
+                                        tracking setups engineered for high-intent customer acquisition.</p>
+                                </div>
                             </div>
-                            <div class="service-nav-content">
-                                <h4>Performance Marketing &amp; Paid Media Ads</h4>
-                                <p>ROI-driven Google Ads, Meta PPC advertising campaigns, conversion funnels, and
-                                    tracking setups engineered for high-intent customer acquisition.</p>
-                            </div>
+                            <span class="service-nav-cta">Explore Performance Ads →</span>
                         </a>
                         <a href="/media-offerings" class="service-nav-card">
-                            <div class="service-nav-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="2" y="3" width="20" height="13" rx="2"></rect>
-                                    <line x1="7" y1="16" x2="7" y2="21"></line>
-                                    <line x1="17" y1="16" x2="17" y2="21"></line>
-                                    <line x1="4" y1="21" x2="20" y2="21"></line>
-                                </svg>
+                            <div>
+                                <div class="service-nav-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="2" y="3" width="20" height="13" rx="2"></rect>
+                                        <line x1="7" y1="16" x2="7" y2="21"></line>
+                                        <line x1="17" y1="16" x2="17" y2="21"></line>
+                                        <line x1="4" y1="21" x2="20" y2="21"></line>
+                                    </svg>
+                                </div>
+                                <div class="service-nav-content">
+                                    <h4>OOH &amp; DOOH Offline Advertising</h4>
+                                    <p>Bangalore Metro train wraps, prominent street billboards, residential and mall DOOH
+                                        networks, plus live Tata IPL digital streaming advertising.</p>
+                                </div>
                             </div>
-                            <div class="service-nav-content">
-                                <h4>OOH &amp; DOOH Offline Advertising</h4>
-                                <p>Bangalore Metro train wraps, prominent street billboards, residential and mall DOOH
-                                    networks, plus live Tata IPL digital streaming advertising.</p>
-                            </div>
+                            <span class="service-nav-cta">Explore OOH &amp; DOOH →</span>
                         </a>
                         <a href="/social-media-marketing" class="service-nav-card">
-                            <div class="service-nav-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="18" cy="5" r="3"></circle>
-                                    <circle cx="6" cy="12" r="3"></circle>
-                                    <circle cx="18" cy="19" r="3"></circle>
-                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                </svg>
+                            <div>
+                                <div class="service-nav-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="18" cy="5" r="3"></circle>
+                                        <circle cx="6" cy="12" r="3"></circle>
+                                        <circle cx="18" cy="19" r="3"></circle>
+                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                    </svg>
+                                </div>
+                                <div class="service-nav-content">
+                                    <h4>Social Media Marketing &amp; Content Strategy</h4>
+                                    <p>Brand narrative development, Instagram reels, YouTube marketing, and organic social
+                                        growth campaigns that connect authentically with audiences.</p>
+                                </div>
                             </div>
-                            <div class="service-nav-content">
-                                <h4>Social Media Marketing &amp; Content Strategy</h4>
-                                <p>Brand narrative development, Instagram reels, YouTube marketing, and organic social
-                                    growth campaigns that connect authentically with audiences.</p>
-                            </div>
+                            <span class="service-nav-cta">Explore Social Strategy →</span>
                         </a>
                         <a href="/influencer-marketing" class="service-nav-card">
-                            <div class="service-nav-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="9" cy="7" r="4"></circle>
-                                    <polygon
-                                        points="18 4 19.3 7 22.5 7.4 20.2 9.6 20.8 12.8 18 11.2 15.2 12.8 15.8 9.6 13.5 7.4 16.7 7 18 4">
-                                    </polygon>
-                                </svg>
+                            <div>
+                                <div class="service-nav-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <polygon
+                                            points="18 4 19.3 7 22.5 7.4 20.2 9.6 20.8 12.8 18 11.2 15.2 12.8 15.8 9.6 13.5 7.4 16.7 7 18 4">
+                                        </polygon>
+                                    </svg>
+                                </div>
+                                <div class="service-nav-content">
+                                    <h4>Influencer Marketing &amp; Creator Collaborations</h4>
+                                    <p>Full-stack influencer marketing connecting brands with trusted micro, macro, and
+                                        celebrity creators across Bangalore and India.</p>
+                                </div>
                             </div>
-                            <div class="service-nav-content">
-                                <h4>Influencer Marketing &amp; Creator Collaborations</h4>
-                                <p>Full-stack influencer marketing connecting brands with trusted micro, macro, and
-                                    celebrity creators across Bangalore and India.</p>
-                            </div>
+                            <span class="service-nav-cta">Explore Creator Campaigns →</span>
                         </a>
                         <a href="/ai-video-production" class="service-nav-card">
-                            <div class="service-nav-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 2L14.4 7.6L20 10L14.4 12.4L12 18L9.6 12.4L4 10L9.6 7.6L12 2Z"></path>
-                                    <path d="M19 15L20 17.5L22.5 18.5L20 19.5L19 22L18 19.5L15.5 18.5L18 17.5L19 15Z">
-                                    </path>
-                                    <path d="M5 16L5.8 18L8 18.8L5.8 19.6L5 21.6L4.2 19.6L2 18.8L4.2 18L5 16Z"></path>
-                                </svg>
-                            </div>
-                            <div class="service-nav-content">
-                                <h4>AI Video Production &amp; Virtual Filmmaking</h4>
-                                <p>Next-gen hybrid filmmaking combining creative direction with generative AI for rapid
-                                    VFX, virtual sets, and accelerated campaign turnarounds.</p>
-                            </div>
-                        </a>
-                        <div class="service-nav-card featured-portfolio"
-                            style="display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
-                                <h4><a href="/portfolio" style="color: inherit; text-decoration: none;">Explore Our 50+
-                                        Brand Films &amp; Video Production Portfolio →</a></h4>
-                                <p>Discover ad campaigns and case studies produced for leading brands, including our <a
-                                        href="/case-study-herbalife"
-                                        style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">Herbalife
-                                        brand film</a>, <a href="/case-study-observance"
-                                        style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">Observance
-                                        Eye commercial</a>, and <a href="/case-study-onsurity"
-                                        style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">Onsurity
-                                        showcase</a>.</p>
+                                <div class="service-nav-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 2L14.4 7.6L20 10L14.4 12.4L12 18L9.6 12.4L4 10L9.6 7.6L12 2Z"></path>
+                                        <path d="M19 15L20 17.5L22.5 18.5L20 19.5L19 22L18 19.5L15.5 18.5L18 17.5L19 15Z">
+                                        </path>
+                                        <path d="M5 16L5.8 18L8 18.8L5.8 19.6L5 21.6L4.2 19.6L2 18.8L4.2 18L5 16Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="service-nav-content">
+                                    <h4>AI Video Production &amp; Virtual Filmmaking</h4>
+                                    <p>Next-gen hybrid filmmaking combining creative direction with generative AI for rapid
+                                        VFX, virtual sets, and accelerated campaign turnarounds.</p>
+                                </div>
                             </div>
+                            <span class="service-nav-cta">Explore AI Filmmaking →</span>
+                        </a>
+                        <div class="service-nav-card featured-portfolio">
+                            <div>
+                                <div class="service-nav-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </div>
+                                <div class="service-nav-content">
+                                    <h4><a href="/portfolio" style="color: inherit; text-decoration: none;">Explore Our 50+
+                                            Brand Films &amp; Video Production Portfolio →</a></h4>
+                                    <p>Discover ad campaigns and case studies produced for leading brands, including our <a
+                                            href="/case-study-herbalife"
+                                            style="color: #ffbf00; text-decoration: underline; font-weight: 600;">Herbalife
+                                            brand film</a>, <a href="/case-study-observance"
+                                            style="color: #ffbf00; text-decoration: underline; font-weight: 600;">Observance
+                                            Eye commercial</a>, and <a href="/case-study-onsurity"
+                                            style="color: #ffbf00; text-decoration: underline; font-weight: 600;">Onsurity
+                                            showcase</a>.</p>
+                                </div>
+                            </div>
+                            <a href="/portfolio" class="service-nav-cta" style="text-decoration: none;">View Full Portfolio →</a>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Video Production Section (Apple Split Showcase) -->
+    <section id="video-production-summary">
+        <div class="container">
+            <div class="apple-vp-card">
+                <div>
+                    <div class="apple-eyebrow"><span class="dot"></span> In-House Cinema Studio &bull; Bengaluru</div>
+                    <h2 class="apple-vp-title">Video production</h2>
+                    <p class="apple-vp-copy">
+                        From commercial ad films and corporate documentaries to product shoots, UGC social reels, motion graphics, and AI-assisted production, our in-house Bengaluru crew manages brief, script, shoot, edit, and delivery under one roof.
+                    </p>
+                    <div class="apple-vp-pills">
+                        <span>01 Brief</span>
+                        <span>02 Script</span>
+                        <span>03 Shoot</span>
+                        <span>04 Edit</span>
+                        <span>05 Delivery</span>
+                    </div>
+                    <div class="apple-vp-actions">
+                        <a href="/video-production" class="apple-vp-btn-primary">
+                            Explore our video production company in Bangalore →
+                        </a>
+                        <a href="/get-started" class="apple-vp-btn-secondary">
+                            Request 24h Quote
+                        </a>
+                    </div>
+                </div>
+                <div class="apple-vp-specs">
+                    <div class="apple-vp-spec-tile">
+                        <strong>ARRI &amp; RED</strong>
+                        <span>8K cinema sensors, Cooke &amp; Zeiss primes, DaVinci Resolve ACES grading</span>
+                    </div>
+                    <div class="apple-vp-spec-tile">
+                        <strong>7 Core Formats</strong>
+                        <span>Ad films, corporate, product, social reels, testimonials, CGI &amp; AI</span>
+                    </div>
+                    <div class="apple-vp-spec-tile">
+                        <strong>Studio &amp; On-Site</strong>
+                        <span>Bengaluru soundstage plus Manyata, Bagmane &amp; Whitefield tech parks</span>
+                    </div>
+                    <div class="apple-vp-spec-tile">
+                        <strong>Multi-Ratio</strong>
+                        <span>16:9 4K masters, 9:16 Reels/Shorts &amp; ASCI broadcast-cleared edits</span>
                     </div>
                 </div>
             </div>
@@ -1733,7 +2519,7 @@
                 <!-- Reel 1: Marico - Parachute Advansed Hair Oil -->
                 <div class="campaign-reel-card">
                     <div class="campaign-reel-video-wrapper">
-                        <div class="yt-lite" data-yt-id="04ATXcrh5rc" data-yt-title="Marico - Parachute advansed hair oil campaign reel"><img src="https://i.ytimg.com/vi/04ATXcrh5rc/hqdefault.jpg" alt="Marico - Parachute advansed hair oil campaign reel" width="480" height="360" loading="lazy" decoding="async"><button type="button" class="yt-lite-play" aria-label="Play video: Marico - Parachute advansed hair oil campaign reel"></button></div>
+                        <div class="yt-lite yt-lite--fill" data-yt-id="04ATXcrh5rc" data-yt-title="Marico - Parachute advansed hair oil campaign reel"><img src="https://i.ytimg.com/vi/04ATXcrh5rc/hqdefault.jpg" alt="Marico - Parachute advansed hair oil campaign reel" width="480" height="360" loading="lazy" decoding="async"><button type="button" class="yt-lite-play" aria-label="Play video: Marico - Parachute advansed hair oil campaign reel"></button></div>
                     </div>
                     <div class="campaign-reel-content">
                         <div class="campaign-reel-badge">Marico Campaign</div>
@@ -1756,7 +2542,7 @@
                 <!-- Reel 2: Parachute Advansed Aloe Vera Hair Oil -->
                 <div class="campaign-reel-card">
                     <div class="campaign-reel-video-wrapper">
-                        <div class="yt-lite" data-yt-id="Uufeh7aYOGM" data-yt-title="Parachute advansed Aloe Vera hair oil campaign reel"><img src="https://i.ytimg.com/vi/Uufeh7aYOGM/hqdefault.jpg" alt="Parachute advansed Aloe Vera hair oil campaign reel" width="480" height="360" loading="lazy" decoding="async"><button type="button" class="yt-lite-play" aria-label="Play video: Parachute advansed Aloe Vera hair oil campaign reel"></button></div>
+                        <div class="yt-lite yt-lite--fill" data-yt-id="Uufeh7aYOGM" data-yt-title="Parachute advansed Aloe Vera hair oil campaign reel"><img src="https://i.ytimg.com/vi/Uufeh7aYOGM/hqdefault.jpg" alt="Parachute advansed Aloe Vera hair oil campaign reel" width="480" height="360" loading="lazy" decoding="async"><button type="button" class="yt-lite-play" aria-label="Play video: Parachute advansed Aloe Vera hair oil campaign reel"></button></div>
                     </div>
                     <div class="campaign-reel-content">
                         <div class="campaign-reel-badge">Marico Campaign</div>
@@ -2419,29 +3205,200 @@
 
     <div class="section-divider"></div>
 
+    <!-- Impact Tabs Section (Apple Segmented Control & Glass Bento Showcase - Index Only) -->
+    <style>
+        .index-page #services-tabs.impact-tabs-section {
+            padding: 96px 0 !important;
+            background: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 191, 0, 0.08), transparent 65%), #050507 !important;
+            flex: 0 0 auto !important;
+        }
+        .index-page #services-tabs .impact-tabs-container {
+            max-width: 1200px !important;
+            margin: 0 auto !important;
+            padding: 0 20px !important;
+        }
+        .index-page #services-tabs .apple-tabs-top {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+        .index-page #services-tabs .tab-buttons {
+            display: inline-flex !important;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px !important;
+            padding: 6px !important;
+            border-radius: 999px !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.11) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            margin: 0 auto !important;
+        }
+        .index-page #services-tabs .tab-btn {
+            appearance: none;
+            border: 0 !important;
+            border-radius: 999px !important;
+            padding: 11px 24px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.01em;
+            color: rgba(255, 255, 255, 0.74) !important;
+            background: transparent !important;
+            cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease !important;
+        }
+        .index-page #services-tabs .tab-btn:hover {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+        }
+        .index-page #services-tabs .tab-btn.active {
+            background: linear-gradient(135deg, #ffd447, #ffbf00) !important;
+            color: #0a0a0a !important;
+            font-weight: 800 !important;
+            box-shadow: 0 6px 20px rgba(255, 191, 0, 0.28) !important;
+        }
+        .index-page #services-tabs .tab-content-wrapper {
+            position: relative;
+        }
+        .index-page #services-tabs .tab-pane {
+            display: none !important;
+            border-radius: 30px !important;
+            padding: 52px !important;
+            border: 1px solid rgba(255, 255, 255, 0.11) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 32px 80px rgba(0, 0, 0, 0.55) !important;
+            overflow: hidden;
+        }
+        .index-page #services-tabs .tab-pane.active {
+            display: block !important;
+            animation: appleTabFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes appleTabFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .index-page #services-tabs .pane-ecommerce {
+            background: radial-gradient(circle at 82% 22%, rgba(255, 191, 0, 0.18), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+        }
+        .index-page #services-tabs .pane-advertising {
+            background: radial-gradient(circle at 82% 22%, rgba(255, 80, 140, 0.16), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+        }
+        .index-page #services-tabs .pane-ipl {
+            background: radial-gradient(circle at 82% 22%, rgba(255, 140, 0, 0.2), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+        }
+        .index-page #services-tabs .pane-inner {
+            display: grid !important;
+            grid-template-columns: 1.15fr 0.85fr !important;
+            gap: 48px !important;
+            align-items: center !important;
+        }
+        .index-page #services-tabs .pane-text {
+            text-align: left !important;
+        }
+        .index-page #services-tabs .pane-text h2 {
+            font-size: clamp(28px, 3.6vw, 44px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.03em !important;
+            line-height: 1.12 !important;
+            color: #ffffff !important;
+            margin: 0 0 18px !important;
+        }
+        .index-page #services-tabs .apple-tab-highlight {
+            background: linear-gradient(135deg, #ffe074 0%, #ffbf00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .index-page #services-tabs .pane-text p {
+            font-size: 16.5px !important;
+            line-height: 1.7 !important;
+            color: rgba(255, 255, 255, 0.78) !important;
+            margin: 0 0 28px !important;
+            max-width: 540px;
+        }
+        .index-page #services-tabs .tab-pane-link {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px !important;
+            border-radius: 999px !important;
+            background: linear-gradient(135deg, #ffd447, #ffbf00) !important;
+            color: #0a0a0a !important;
+            font-size: 14px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.01em;
+            text-decoration: none !important;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.24) !important;
+            transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+        }
+        .index-page #services-tabs .tab-pane-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(255, 191, 0, 0.36) !important;
+        }
+        .index-page #services-tabs .pane-graphic {
+            display: flex !important;
+            justify-content: center !important;
+        }
+        .index-page #services-tabs .pane-graphic img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 22px !important;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            display: block;
+        }
+        @media (max-width: 960px) {
+            .index-page #services-tabs .pane-inner {
+                grid-template-columns: 1fr !important;
+                gap: 28px !important;
+            }
+            .index-page #services-tabs .tab-pane {
+                padding: 32px 24px !important;
+            }
+        }
+        @media (max-width: 600px) {
+            .index-page #services-tabs.impact-tabs-section {
+                padding: 64px 0 !important;
+            }
+            .index-page #services-tabs .tab-buttons {
+                display: flex !important;
+                width: 100%;
+                border-radius: 18px !important;
+            }
+            .index-page #services-tabs .tab-btn {
+                padding: 10px 14px !important;
+                font-size: 13px !important;
+            }
+        }
+    </style>
+
     <section id="services-tabs" class="impact-tabs-section">
         <div class="impact-tabs-container">
-            <div class="tab-buttons">
-                <button class="tab-btn active" onclick="switchTab(this, 'ecommerce')">E-commerce</button>
-                <button class="tab-btn" onclick="switchTab(this, 'advertising')">Advertising & OOH</button>
-                <button class="tab-btn" onclick="switchTab(this, 'ipl')">IPL Ads</button>
+            <div class="apple-tabs-top">
+                <div class="tab-buttons" role="tablist" aria-label="Featured Growth Verticals">
+                    <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab(this, 'ecommerce')">E-commerce</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this, 'advertising')">Advertising &amp; OOH</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this, 'ipl')">IPL Ads</button>
+                </div>
             </div>
 
             <div class="tab-content-wrapper">
                 <!-- E-commerce Tab -->
-                <div class="tab-pane active pane-ecommerce" id="ecommerce-pane">
+                <div class="tab-pane active pane-ecommerce" id="ecommerce-pane" role="tabpanel">
                     <div class="pane-inner">
                         <div class="pane-text">
-                            <h2>Pioneer your Store with *Visual Excellence*</h2>
+                            <div class="apple-eyebrow"><span class="dot"></span> E-Commerce Visual Studio</div>
+                            <h2>Pioneer your Store with <span class="apple-tab-highlight">Visual Excellence</span></h2>
                             <p>From high-end product cinematography to automated catalogue solutions, we amplify your
                                 brand's presence on Shopify, Amazon, and beyond. Professional visual storytelling for
                                 modern commerce.</p>
-                            <a href="/ecommerce" class="tab-pane-link" style="background:#fff; color:#0056FF;">Explore
-                                Our Solutions</a>
+                            <a href="/ecommerce" class="tab-pane-link">Explore Our Solutions →</a>
                         </div>
                         <div class="pane-graphic">
                             <picture>
-                                <source srcset="ecommerce_service_card.webp" type="image/png">
+                                <source srcset="ecommerce_service_card.webp" type="image/webp">
                                 <img loading="lazy" decoding="async" src="ecommerce_service_card.webp"
                                     alt="E-commerce Solutions" width="400" height="400">
                             </picture>
@@ -2450,15 +3407,15 @@
                 </div>
 
                 <!-- Advertising Tab -->
-                <div id="advertising-pane" class="tab-pane pane-advertising">
+                <div id="advertising-pane" class="tab-pane pane-advertising" role="tabpanel">
                     <div class="pane-inner">
                         <div class="pane-text">
+                            <div class="apple-eyebrow"><span class="dot"></span> Citywide OOH &amp; DOOH</div>
                             <h2>Amplify your Market Presence across the City</h2>
                             <p>High-impact Bangalore Metro advertising, Digital Billboard networks, and Mall DOOH
                                 solutions. We place your brand where it can't be missed—at the heart of the capital's
                                 movement.</p>
-                            <a href="/media-offerings" class="tab-pane-link"
-                                style="background:#fff; color:#FF0080;">View Media Offerings</a>
+                            <a href="/media-offerings" class="tab-pane-link">View Media Offerings →</a>
                         </div>
                         <div class="pane-graphic">
                             <picture>
@@ -2471,15 +3428,15 @@
                 </div>
 
                 <!-- IPL Tab -->
-                <div id="ipl-pane" class="tab-pane pane-ipl">
+                <div id="ipl-pane" class="tab-pane pane-ipl" role="tabpanel">
                     <div class="pane-inner">
                         <div class="pane-text">
-                            <h2>Dominate the Stadium during *IPL 2027*</h2>
+                            <div class="apple-eyebrow"><span class="dot"></span> Live OTT Sports Media</div>
+                            <h2>Dominate the Stadium during <span class="apple-tab-highlight">IPL 2027</span></h2>
                             <p>Capture millions of eyeballs with live OTT ad placements, horizontal L-Bands, and
                                 interactive scoreboard billboards on JioCinema and beyond. Real-time sports advertising
                                 at scale.</p>
-                            <a href="/media-offerings#ipl" class="tab-pane-link"
-                                style="background:#fff; color:#FF6F00;">View IPL Plans</a>
+                            <a href="/media-offerings#ipl" class="tab-pane-link">View IPL Plans →</a>
                         </div>
                         <div class="pane-graphic">
                             <img loading="lazy" decoding="async" src="ipl_lband_1.webp" alt="IPL Ads" width="400"
@@ -2493,10 +3450,16 @@
 
     <script>
         function switchTab(btn, paneId) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(function (b) {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            document.querySelectorAll('.tab-pane').forEach(function (p) {
+                p.classList.remove('active');
+            });
 
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
             document.getElementById(paneId + '-pane').classList.add('active');
         }
     </script>
@@ -3121,7 +4084,7 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": ["Organization", "ProfessionalService"],
       "additionalType": "LocalBusiness",
       "@id": "https://paarustudio.com/#organization",
       "name": "Paaru Studio-Media",
