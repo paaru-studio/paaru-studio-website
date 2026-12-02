@@ -31,6 +31,36 @@
     </video:video>
   </url>
 
+  <!-- Corporate Video Production Service Page -->
+  <url>
+    <loc>https://paarustudio.com/corporate-video-production</loc>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/5lbewrubBSg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Doctor Bytes | Corporate Video Production | Paaru Studio-Media</video:title>
+      <video:description>Executive corporate video series and specialist Doctor Bytes production by Paaru Studio-Media in Bangalore, engineered for healthcare leadership and enterprise brand authority.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=5lbewrubBSg</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/5lbewrubBSg</video:player_loc>
+      <video:duration>232</video:duration>
+      <video:publication_date>2026-12-02T01:06:19-08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+
+  <!-- Motion Graphics & Animation Service Page -->
+  <url>
+    <loc>https://paarustudio.com/motion-graphics-animation</loc>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/CYNWiC9gYZQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Trader IQ | Motion Graphics | Product Walkthrough</video:title>
+      <video:description>Motion graphics and SaaS product walkthrough animation for Trader IQ produced by Paaru Studio-Media in Bangalore, visualizing complex trading workflows and analytics.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=CYNWiC9gYZQ</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/CYNWiC9gYZQ</video:player_loc>
+      <video:duration>33</video:duration>
+      <video:publication_date>2026-10-24T01:26:56-07:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+
   <!-- Dedicated Watch Pages (Clean URLs for Maximum Indexing) -->
   <url>
     <loc>https://paarustudio.com/case-study-observance</loc>
