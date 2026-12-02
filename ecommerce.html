@@ -978,7 +978,7 @@
     <link rel="dns-prefetch" href="https://connect.facebook.net">
 </head>
 
-<body id="top" class="services-page ecommerce-page">
+<body id="top" class="services-page ecommerce-page apple-ec-page">
 
         <!-- Navigation -->
     <nav class="navbar">
@@ -1026,14 +1026,21 @@
                                     <p>Boost your online sales with tailored e-commerce strategies.</p>
                                 </div>
                             </a>
-                            <a href="/performance-marketing" class="mega-menu-item">
-                                <img loading="lazy" decoding="async" src="pm_1.webp" alt="Digital Marketing" width="120"
-                                    height="68" srcset="pm_1-480w.webp 480w, pm_1-800w.webp 800w, pm_1.webp 1920w" sizes="120px">
-                                <div class="mega-item-content">
-                                    <h4>Digital Marketing</h4>
-                                    <p>Data-driven performance and social media campaigns.</p>
+                            <div class="mega-menu-item mega-menu-item-cluster">
+                                <a href="/performance-marketing" class="mega-item-head">
+                                    <img loading="lazy" decoding="async" src="pm_1.webp" alt="Digital Marketing" width="120"
+                                        height="68" srcset="pm_1-480w.webp 480w, pm_1-800w.webp 800w, pm_1.webp 1920w" sizes="120px">
+                                    <div class="mega-item-content">
+                                        <h4>Digital Marketing</h4>
+                                        <p>Data-driven performance and social media campaigns.</p>
+                                    </div>
+                                </a>
+                                <div class="mega-sublinks-list">
+                                    <a href="/performance-marketing" class="mega-sublink">Performance Marketing</a>
+                                    <a href="/social-media-marketing" class="mega-sublink">Social Media Marketing</a>
+                                    <a href="/influencer-marketing" class="mega-sublink">Influencer Marketing</a>
                                 </div>
-                            </a>
+                            </div>
                             <a href="/media-offerings" class="mega-menu-item">
                                 <img loading="lazy" decoding="async" src="OOH_banner.webp"
                                     alt="Offline Marketing (OOH/DOOH)" width="120" height="90" srcset="OOH_banner-480w.webp 480w, OOH_banner-800w.webp 800w, OOH_banner.webp 1170w" sizes="120px">
@@ -1050,9 +1057,6 @@
                                 class="dropdown-arrow">▾</span></a>
                         <div class="nav-dropdown-menu">
                             <a href="/media-offerings">Media Offerings (OOH &amp; DOOH)</a>
-                            <a href="/performance-marketing">Performance Marketing</a>
-                            <a href="/social-media-marketing">Social Media Marketing</a>
-                            <a href="/influencer-marketing">Influencer Marketing</a>
                         </div>
                     </div>
                     <a href="/portfolio">Portfolio</a>
@@ -1067,596 +1071,1089 @@
     </nav>
     <div class="mobile-nav-backdrop" aria-hidden="true"></div>
 
-    <!-- Mobile nav overlay: toggled via .navbar.open on small screens -->
-    <div class="mobile-nav-backdrop" aria-hidden="true"></div>
-
-    <!-- Page Header -->
-    <style>
-        .service-page-hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 120px 20px 100px;
-            color: #fff;
-            overflow: hidden;
-            background: #000;
+    <!-- Page Header: Apple Pro Studio E-commerce Redesign -->
+    <style id="apple-ecommerce-css">
+        body.apple-ec-page {
+            background: #050507 !important;
+            color: #ffffff !important;
         }
 
-        .video-hero-bg-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-            background: #000;
-        }
-
-        .service-page-hero .hero-bg-iframe {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 100vw;
-            height: 56.25vw;
-            min-height: 100vh;
-            min-width: 177.77vh;
-            transform: translate(-50%, -50%) scale(1.15);
-            opacity: 1;
-            border: none;
-        }
-
-        .video-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 5, 15, 0.7);
-            z-index: 1;
-        }
-
-        .hero-content-center {
+        .apple-ec-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
             position: relative;
             z-index: 2;
-            max-width: 900px;
-            margin: 0 auto;
         }
 
-        .hero-content-center h1 {
-            font-size: 64px;
-            font-weight: 800;
-            margin-bottom: 20px;
-            letter-spacing: -1px;
-            background: linear-gradient(180deg, #fff 0%, #a0c0ff 100%);
+        .apple-ec-accent {
+            background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 58%, #e5a900 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .hero-content-center p {
-            font-size: 20px;
-            color: #d1d5db;
-            margin-bottom: 40px;
-            line-height: 1.6;
-        }
-
-        .hero-btn-pill {
-            display: inline-block;
-            background: #fff;
-            color: #000;
-            padding: 16px 36px;
-            border-radius: 50px;
-            font-weight: 700;
-            text-decoration: none;
-            font-size: 16px;
-            transition: transform 0.3s;
-        }
-
-        .hero-btn-pill:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
-        }
-
-        .trusted-by-strip {
-            position: absolute;
-            bottom: 30px;
-            left: 0;
-            width: 100%;
-            z-index: 2;
-            text-align: center;
-            padding: 0 20px;
-        }
-
-        .trusted-by-text {
+        .apple-ec-eyebrow {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             font-size: 12px;
-            color: rgba(255, 255, 255, 0.5);
-            letter-spacing: 2px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: rgba(255, 255, 255, 0.88);
+            margin: 0 auto 20px;
         }
 
-        .trusted-by-text::before,
-        .trusted-by-text::after {
+        .apple-ec-eyebrow::before {
             content: "";
-            height: 1px;
-            width: 150px;
-            background: rgba(255, 255, 255, 0.2);
-            margin: 0 15px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffbf00;
+            box-shadow: 0 0 10px rgba(255, 191, 0, 0.85);
+            flex-shrink: 0;
         }
 
-        .trusted-logos {
+        .apple-ec-eyebrow ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: none;
+            letter-spacing: 0.02em;
+        }
+
+        .apple-ec-eyebrow a {
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .apple-ec-eyebrow a:hover {
+            color: #ffffff;
+        }
+
+        .apple-ec-eyebrow .sep {
+            opacity: 0.35;
+        }
+
+        .apple-ec-eyebrow .curr {
+            color: #ffbf00;
+        }
+
+        /* 1. Apple Master Centered Hero */
+        .hero.service-page-hero.apple-ec-hero {
+            position: relative;
+            overflow: hidden;
+            background: #050507 !important;
+            padding: 148px 0 88px !important;
+            min-height: auto !important;
+            display: block !important;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .hero.service-page-hero.apple-ec-hero::before,
+        .hero.service-page-hero.apple-ec-hero::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        .apple-ec-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .apple-ec-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.36;
+            filter: saturate(0.85) contrast(1.06);
+        }
+
+        .apple-ec-hero-scrim {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 68% 55% at 50% 18%, rgba(255, 191, 0, 0.14) 0%, transparent 65%),
+                linear-gradient(180deg, rgba(5, 5, 7, 0.72) 0%, rgba(5, 5, 7, 0.56) 45%, #050507 100%);
+        }
+
+        .apple-ec-hero-title {
+            font-size: clamp(38px, 5.6vw, 68px);
+            font-weight: 800;
+            letter-spacing: -0.036em;
+            line-height: 1.06;
+            color: #ffffff;
+            margin: 0 auto 20px;
+            max-width: 920px;
+        }
+
+        .apple-ec-hero-sub {
+            font-size: clamp(16.5px, 1.55vw, 19.5px);
+            color: rgba(255, 255, 255, 0.78);
+            max-width: 780px;
+            margin: 0 auto 32px;
+            line-height: 1.65;
+        }
+
+        .apple-ec-hero-sub a {
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 191, 0, 0.55);
+        }
+
+        .apple-ec-hero-sub a:hover {
+            color: #ffbf00;
+            border-bottom-color: #ffbf00;
+        }
+
+        .apple-ec-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 42px;
+        }
+
+        .apple-ec-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 30px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%);
+            color: #09090b;
+            font-size: 14.5px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .apple-ec-btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 14px 36px rgba(255, 191, 0, 0.38);
+            color: #09090b;
+        }
+
+        .apple-ec-btn-glass {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .apple-ec-btn-glass:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.13);
+            border-color: rgba(255, 191, 0, 0.45);
+            color: #ffffff;
+        }
+
+        .apple-ec-spec-strip {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 15px 28px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            backdrop-filter: blur(16px);
+        }
+
+        .apple-ec-spec-item {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .apple-ec-spec-item strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .apple-ec-spec-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* 2. Client Trust Bar */
+        .apple-ec-trust-bar {
+            padding: 34px 0;
+            background: #050507;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
+
+        .apple-ec-trust-label {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .apple-ec-trust-logos {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 40px;
+            gap: 38px;
             flex-wrap: wrap;
-            opacity: 0.8;
-            filter: grayscale(100%) brightness(200%);
+            opacity: 0.84;
+            filter: grayscale(100%) brightness(190%);
         }
 
-        .trusted-logos img {
-            max-height: 40px;
+        .apple-ec-trust-logos img {
+            height: 32px;
             width: auto;
             object-fit: contain;
         }
 
-        @media(max-width: 768px) {
-            .hero-content-center h1 {
-                font-size: 42px;
-            }
-
-            .trusted-logos {
-                gap: 20px;
-            }
-        }
-    </style>
-
-    <section class="hero service-page-hero">
-        <div class="video-hero-bg-container">
-            <div class="video-hero-overlay"></div>
-            <img src="ecommerce_hero_bg.webp" alt="E-commerce Product Photography Background" fetchpriority="high"
-                width="1920" height="1080" decoding="async" class="hero-bg-image"
-                style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; animation: kenBurns 20s ease-in-out infinite alternate;" srcset="ecommerce_hero_bg-480w.webp 480w, ecommerce_hero_bg-800w.webp 800w, ecommerce_hero_bg.webp 1920w" sizes="100vw">
-        </div>
-        <style>
-            @keyframes kenBurns {
-                0% {
-                    transform: scale(1) translate(0, 0);
-                }
-
-                50% {
-                    transform: scale(1.06) translate(-1%, -1%);
-                }
-
-                100% {
-                    transform: scale(1.1) translate(1%, 1%);
-                }
-            }
-        </style>
-
-        <div class="container hero-content-center">
-            <nav aria-label="Breadcrumb" style="margin-bottom: 16px; font-size: 14px; color: rgba(255,255,255,0.6);">
-                <ol style="list-style:none;padding:0;margin:0;display:flex;align-items:center;gap:8px;">
-                    <li><a href="/" style="color:rgba(255,255,255,0.6);text-decoration:none;">Home</a></li>
-                    <li style="opacity:0.5;">›</li>
-                    <li style="color:#fff;" aria-current="page">E-commerce Content</li>
-                </ol>
-            </nav>
-            <h1>E-commerce Content Solutions</h1>
-            <p>Elevate your online presence with professional product cataloguing, lifestyle shoots, and cinematic
-                unboxing videos optimized for Amazon, Flipkart, and Myntra — powered by our in-house <a href="/video-production" style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">product and e-commerce video production</a> studio.</p>
-            <a href="/contact" class="hero-btn-pill">Scale Your Sales</a>
-        </div>
-
-        <div class="trusted-by-strip">
-            <div class="trusted-by-text">TRUSTED BY CONGLOMERATES, ENTERPRISES AND STARTUPS ALIKE</div>
-            <div class="trusted-logos">
-                <img src="Logos/logo_onsurity.webp" alt="Onsurity client of Paaru Studio-Media" width="140" height="40"
-                    loading="lazy" decoding="async">
-                <img src="Logos/logo_windowfab.webp" alt="Windowfab client of Paaru Studio-Media" width="140" height="40"
-                    loading="lazy" decoding="async">
-                <img src="toyota_logo.webp" alt="Toyota client of Paaru Studio-Media" width="120" height="40"
-                    loading="lazy" decoding="async">
-                <img src="Logos/sugar_fit_logo.webp" alt="Sugar Fit client of Paaru Studio-Media Bangalore" width="120"
-                    height="40" loading="lazy" decoding="async" loading="lazy">
-            </div>
-        </div>
-    </section>
-
-    <!-- Square Showcase Section (Full Bleed) -->
-    <style>
-        .square-showcase {
-            width: 100%;
-            margin: 0;
-            padding: 2vw 0;
-            /* Add a little breathe room on top/bottom */
-            background: #000;
+        /* 3. Shared Section & Showcase Grid */
+        .apple-ec-section {
+            padding: 96px 0;
+            position: relative;
+            background: #050507;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .square-grid {
-            display: flex;
-            width: 100%;
-            box-sizing: border-box;
-            /* Equal spacing on the extreme left and right */
-            padding: 0 2vw;
-            /* Equal spacing between images */
-            gap: 2vw;
-            justify-content: center;
+        .apple-ec-section--glow {
+            background: radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 191, 0, 0.08), transparent 65%), #050507;
         }
 
-        .square-grid .square-img {
-            flex: 1 1 0;
-            /* Ensures all items take exactly equal flexible space */
+        .apple-ec-section--alt {
+            background: #08080b;
+        }
+
+        .apple-ec-header {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 48px;
+        }
+
+        .apple-ec-title {
+            font-size: clamp(28px, 4vw, 46px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: #ffffff;
+            margin: 0 0 14px;
+        }
+
+        .apple-ec-sub {
+            font-size: clamp(15.5px, 1.35vw, 18px);
+            line-height: 1.66;
+            color: rgba(255, 255, 255, 0.72);
+            margin: 0 auto;
+        }
+
+        /* Catalog Gallery */
+        .apple-ec-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .apple-ec-gallery-card {
+            position: relative;
             aspect-ratio: 1 / 1;
-            width: 100%;
-            min-width: 0;
-            object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.4s ease, filter 0.4s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-radius: 22px;
+            overflow: hidden;
+            background: #0d0d10;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 44px rgba(0, 0, 0, 0.55);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
         }
 
-        .square-grid .square-img:hover {
-            transform: scale(1.02);
-            filter: brightness(1.1);
+        .apple-ec-gallery-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 191, 0, 0.48);
+        }
+
+        .apple-ec-gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .apple-ec-gallery-card:hover img {
+            transform: scale(1.045);
+        }
+
+        .apple-ec-gallery-tag {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(12, 12, 16, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* 4. Authorized Solutions Split Panel */
+        .apple-ec-split-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 52px;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 64px rgba(0, 0, 0, 0.5);
+            border-radius: 28px;
+            padding: 48px;
+        }
+
+        .apple-ec-split-copy h2 {
+            font-size: clamp(26px, 3.4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.028em;
+            line-height: 1.12;
+            color: #ffffff;
+            margin: 0 0 18px;
+        }
+
+        .apple-ec-split-copy p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.76);
+            margin: 0 0 16px;
+        }
+
+        .apple-ec-split-copy p.lead-copy {
+            font-size: 17.5px;
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 500;
+        }
+
+        .apple-ec-reel-wrap {
+            max-width: 315px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .apple-ec-reel-wrap .video-embed {
+            border-radius: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            aspect-ratio: 9 / 16;
+        }
+
+        .apple-ec-reel-caption {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.65);
+            margin: 14px 0 0;
+            text-align: center;
+        }
+
+        /* 5. Apple E-Commerce Service Pillars (Replaces Neon Pink/Yellow Slabs) */
+        .apple-ec-pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .apple-ec-pillar-card {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 44px;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            padding: 36px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 56px rgba(0, 0, 0, 0.45);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+        }
+
+        .apple-ec-pillar-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 191, 0, 0.42);
+        }
+
+        .apple-ec-pillar-card.reverse .apple-ec-pillar-media {
+            order: 2;
+        }
+
+        .apple-ec-pillar-media {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 3 / 2;
+            background: #0d0d10;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .apple-ec-pillar-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .apple-ec-pillar-card:hover .apple-ec-pillar-media img {
+            transform: scale(1.04);
+        }
+
+        .apple-ec-pillar-body h3 {
+            font-size: clamp(24px, 2.8vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+            margin: 0 0 14px;
+        }
+
+        .apple-ec-pillar-body p {
+            font-size: 16px;
+            line-height: 1.68;
+            color: rgba(255, 255, 255, 0.76);
+            margin: 0 0 22px;
+        }
+
+        .apple-ec-pillar-body p a {
+            color: #ffbf00;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 191, 0, 0.45);
+        }
+
+        .apple-ec-feature-chips {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .apple-ec-feature-chips li {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .apple-ec-feature-chips li::before {
+            content: "✓ ";
+            color: #ffbf00;
+        }
+
+        /* 6. Shopify Bento Panel */
+        .apple-shopify-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 48px;
+            align-items: center;
+            background: radial-gradient(ellipse 70% 70% at 85% 20%, rgba(52, 211, 153, 0.1), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 64px rgba(0, 0, 0, 0.55);
+            border-radius: 28px;
+            padding: 48px;
+        }
+
+        .apple-shopify-copy h2 {
+            font-size: clamp(28px, 3.6vw, 42px);
+            font-weight: 800;
+            letter-spacing: -0.028em;
+            color: #ffffff;
+            margin: 0 0 18px;
+        }
+
+        .apple-shopify-copy p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0 0 22px;
+        }
+
+        .apple-shopify-stat {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 16px;
+            background: rgba(255, 191, 0, 0.1);
+            border: 1px solid rgba(255, 191, 0, 0.28);
+            color: #ffbf00;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            margin-bottom: 28px;
+        }
+
+        .apple-shopify-media {
+            border-radius: 22px;
+            overflow: hidden;
+            background: #0d0d10;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6);
+        }
+
+        .apple-shopify-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* 7. White Contrast Timeline (Matches video-production.html) */
+        .timeline-section {
+            padding: 100px 0;
+            background: #ffffff;
+            color: #000000;
+            overflow: hidden;
+        }
+
+        .timeline-main-title {
+            font-size: clamp(32px, 4.2vw, 48px);
+            font-weight: 800;
+            text-align: left;
+            margin-bottom: 70px;
+            color: #000000 !important;
+            letter-spacing: -0.03em;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .timeline-line-bg {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ececef;
+            transform: translateX(-50%);
+        }
+
+        .timeline-line-progress {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            background: #ffbf00;
+            transform: translateX(-50%);
+            height: 0%;
+            transition: height 0.1s linear;
+        }
+
+        .timeline-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 84px;
+            position: relative;
             z-index: 2;
         }
 
-        /* Stop them from becoming too small on mobile. 
-           Keep them on a single horizontal line that allows scrolling horizontally. */
+        .timeline-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-col {
+            width: 42%;
+        }
+
+        .timeline-left h3 {
+            font-size: clamp(24px, 2.8vw, 34px);
+            font-weight: 750;
+            color: #000000 !important;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .timeline-right p {
+            font-size: 17px;
+            line-height: 1.65;
+            color: #3f3f46;
+            margin: 0;
+        }
+
+        .timeline-point {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            background: #d4d4d8;
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .timeline-row.active .timeline-dot {
+            background: #ffbf00;
+            box-shadow: 0 0 16px rgba(255, 191, 0, 0.45);
+            transform: scale(1.4);
+        }
+
+        /* 8. FAQ & Contact CTA */
+        .apple-ec-faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .apple-ec-faq-item {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+
+        .apple-ec-faq-item[open],
+        .apple-ec-faq-item:hover {
+            border-color: rgba(255, 191, 0, 0.38);
+        }
+
+        .apple-ec-faq-trigger {
+            list-style: none;
+            cursor: pointer;
+            padding: 22px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 650;
+            letter-spacing: -0.015em;
+            line-height: 1.4;
+        }
+
+        .apple-ec-faq-trigger::-webkit-details-marker {
+            display: none;
+        }
+
+        .apple-ec-faq-plus {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffbf00;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .apple-ec-faq-item[open] .apple-ec-faq-plus {
+            transform: rotate(45deg);
+            background: rgba(255, 191, 0, 0.18);
+            border-color: rgba(255, 191, 0, 0.45);
+        }
+
+        .apple-ec-faq-body {
+            padding: 16px 26px 22px;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 15px;
+            line-height: 1.68;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .apple-ec-cta-card {
+            max-width: 1080px;
+            margin: 0 auto 48px;
+            padding: 48px 44px;
+            border-radius: 28px;
+            background: radial-gradient(ellipse 65% 80% at 85% 20%, rgba(255, 191, 0, 0.12), transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 28px 64px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .apple-ec-cta-copy {
+            max-width: 660px;
+        }
+
+        .apple-ec-cta-copy h2 {
+            font-size: clamp(26px, 3.2vw, 36px);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+            margin: 0 0 10px;
+        }
+
+        .apple-ec-cta-copy p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.74);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .apple-ec-contact-strip {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .apple-ec-contact-tile {
+            padding: 26px 28px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .apple-ec-contact-tile h4 {
+            margin: 0 0 10px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #ffbf00;
+        }
+
+        .apple-ec-contact-tile p {
+            margin: 0 0 6px;
+            font-size: 15.5px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+        }
+
+        .apple-ec-contact-tile a {
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 191, 0, 0.45);
+        }
+
+        @media (max-width: 1024px) {
+            .apple-ec-split-panel,
+            .apple-shopify-panel,
+            .apple-ec-pillar-card {
+                grid-template-columns: 1fr;
+                padding: 32px 26px;
+                gap: 28px;
+            }
+            .apple-ec-pillar-card.reverse .apple-ec-pillar-media {
+                order: 0;
+            }
+            .timeline-line-bg,
+            .timeline-line-progress {
+                left: 26px;
+                transform: none;
+            }
+            .timeline-row {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 72px;
+                margin-bottom: 52px;
+            }
+            .timeline-col {
+                width: 100%;
+            }
+            .timeline-point {
+                left: 26px;
+                top: 0;
+                transform: translate(-50%, 0);
+            }
+            .timeline-left h3 {
+                margin-bottom: 10px;
+            }
+        }
+
         @media (max-width: 800px) {
-            .square-grid {
+            .apple-ec-gallery {
+                display: flex;
                 overflow-x: auto;
-                justify-content: flex-start;
-                /* Pad bottom to prevent hover clip */
-                padding-bottom: 2vw;
+                gap: 14px;
+                padding-bottom: 8px;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
-                /* Firefox */
             }
-
-            .square-grid::-webkit-scrollbar {
+            .apple-ec-gallery::-webkit-scrollbar {
                 display: none;
-                /* WebKit */
             }
-
-            .square-grid .square-img {
-                /* On small screens, shrink them down up to 2 items visible at a time */
-                flex: 0 0 calc(50vw - 3vw);
+            .apple-ec-gallery-card {
+                flex: 0 0 72vw;
+                max-width: 300px;
             }
         }
 
-        @media (max-width: 500px) {
-            .square-grid .square-img {
-                /* On very small screen, 1 large image with a slight peek of next one */
-                flex: 0 0 calc(85vw - 3vw);
+        @media (max-width: 640px) {
+            .apple-ec-section {
+                padding: 68px 0;
+            }
+            .hero.service-page-hero.apple-ec-hero {
+                padding: 112px 0 64px !important;
+            }
+            .apple-ec-contact-strip {
+                grid-template-columns: 1fr;
+            }
+            .apple-ec-cta-card {
+                padding: 32px 22px;
+            }
+            .apple-ec-faq-trigger {
+                padding: 18px 20px;
+                font-size: 15.5px;
+            }
+            .apple-ec-faq-body {
+                padding: 14px 20px 18px;
             }
         }
     </style>
-    <div class="section-divider"></div>
-    <section class="square-showcase">
-        <div class="square-grid">
-            <img loading="lazy" decoding="async" src="portfolio_pics/IMG_4742.webp"
-                alt="Product photography for ecommerce catalogue by Paaru Studio-Media Bangalore" class="square-img"
-                width="400" height="400" srcset="portfolio_pics/IMG_4742-480w.webp 480w, portfolio_pics/IMG_4742-800w.webp 800w, portfolio_pics/IMG_4742.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
-            <img loading="lazy" decoding="async" src="portfolio_pics/IMG_4748.webp"
-                alt="Amazon product shoot with white background by Paaru Studio-Media Bangalore" class="square-img"
-                width="400" height="400" srcset="portfolio_pics/IMG_4748-480w.webp 480w, portfolio_pics/IMG_4748-800w.webp 800w, portfolio_pics/IMG_4748.webp 2048w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
-            <img loading="lazy" decoding="async" src="portfolio_pics/IMG_4749.webp"
-                alt="Lifestyle product photography for Flipkart catalogue Bangalore" class="square-img" width="400"
-                height="400" srcset="portfolio_pics/IMG_4749-480w.webp 480w, portfolio_pics/IMG_4749-800w.webp 800w, portfolio_pics/IMG_4749.webp 2048w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
-            <img loading="lazy" decoding="async" src="portfolio_pics/IMG_4752.webp"
-                alt="High-end product cinematography for Myntra by Paaru Studio-Media Bangalore" class="square-img"
-                width="400" height="400" srcset="portfolio_pics/IMG_4752-480w.webp 480w, portfolio_pics/IMG_4752-800w.webp 800w, portfolio_pics/IMG_4752.webp 2048w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
+
+    <!-- Master Apple Hero -->
+    <section class="hero service-page-hero apple-ec-hero">
+        <div class="apple-ec-hero-bg" aria-hidden="true">
+            <img src="ecommerce_hero_bg.webp" alt="" fetchpriority="high" width="1920" height="1080" decoding="async" srcset="ecommerce_hero_bg-480w.webp 480w, ecommerce_hero_bg-800w.webp 800w, ecommerce_hero_bg.webp 1920w" sizes="100vw">
+            <div class="apple-ec-hero-scrim"></div>
         </div>
-    </section>
 
-    <!-- Intro Section -->
-    <style>
-        .yellow-strip-section {
-            background: linear-gradient(180deg, #000000 0%, #121212 100%) !important;
-            width: 100vw !important;
-            margin-left: calc(50% - 50vw) !important;
-            position: relative;
-            padding: 100px 0;
-            color: #fff !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
+        <div class="apple-ec-container">
+            <nav aria-label="Breadcrumb" class="apple-ec-eyebrow">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li class="sep" aria-hidden="true">/</li>
+                    <li class="curr" aria-current="page">E-commerce Content</li>
+                </ol>
+            </nav>
+            <h1 class="apple-ec-hero-title">E-commerce Content <span class="apple-ec-accent">Solutions</span></h1>
+            <p class="apple-ec-hero-sub">
+                Elevate your online presence with professional product cataloguing, lifestyle shoots, and cinematic unboxing videos optimized for Amazon, Flipkart, and Myntra — powered by our in-house <a href="/video-production">product and e-commerce video production</a> studio.
+            </p>
 
-        .yellow-strip-section h2 {
-            font-size: 56px;
-            font-weight: 800;
-            margin-bottom: 20px;
-            color: #ffffff !important;
-        }
-
-        .yellow-strip-section .underline {
-            background: #ffbf00 !important;
-            width: 80px;
-            height: 4px;
-            margin-bottom: 40px;
-        }
-    </style>
-
-    <div class="section-divider"></div>
-
-    <section class="services-overview-intro yellow-strip-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Our E-commerce Solutions</h2>
-                <div class="underline"></div>
+            <div class="apple-ec-cta-row">
+                <a href="/contact" class="apple-ec-btn-primary">Scale Your Sales →</a>
+                <a href="#catalog-showcase" class="apple-ec-btn-glass">Explore Catalog Work ↓</a>
             </div>
 
-            <div class="what-we-offer-intro"
-                style="display: flex; flex-wrap: wrap; align-items: center; gap: 80px; margin-bottom: 40px; padding: 40px 0;">
-                <div class="intro-text" style="flex: 1 1 500px;">
-                    <h3
-                        style="font-size: 48px; margin-bottom: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -1px;">
-                        Authorized E-commerce <span style="display: block; color: rgba(255,255,255,0.7);">Service
-                            Provider</span></h3>
-                    <p
-                        style="font-size: 22px; margin-bottom: 25px; line-height: 1.5; color: #fff; font-weight: 400; opacity: 0.95;">
-                        Elevate your brand with Paaru Studio-Media – your trusted partner for high-conversion e-commerce
-                        content. We deliver end-to-end solutions tailored for premium brands across global marketplaces.
-                    </p>
-                    <p style="font-size: 20px; line-height: 1.6; color: #fff; opacity: 0.85; font-weight: 300;">
-                        In today's fast-paced digital ecosystem, your visual content is your salesperson. From product
-                        cataloguing to brand storytelling, we help you break barriers and drive measurable business
-                        growth.
-                    </p>
-                </div>
-                <div class="intro-video" style="flex: 1 1 300px; display: flex; justify-content: center;">
-                    <div class="reel" style="width: 100%; max-width: 315px;">
-                        <div class="video-embed" data-video-id="oO9ZeIc-aek">
-                            <button class="video-poster"
-                                aria-label="Play reel – E-commerce Product Reel by Paaru Studio-Media Bangalore"
-                                style="background-image: url('https://i.ytimg.com/vi/oO9ZeIc-aek/maxresdefault.jpg')"></button>
-                        </div>
-                        <p
-                            style="font-size: 13px; color: #fff; margin-top: 15px; font-weight: 400; text-align: center; opacity: 0.85;">
-                            E-commerce product reel — Paaru Studio-Media, Bangalore.
-                        </p>
-
-                    </div>
-                </div>
-
+            <div class="apple-ec-spec-strip">
+                <span class="apple-ec-spec-item"><strong>Amazon · Flipkart</strong> · Myntra · Shopify</span>
+                <span class="apple-ec-spec-dot" aria-hidden="true"></span>
+                <span class="apple-ec-spec-item"><strong>From ₹500</strong> / SKU Catalog</span>
+                <span class="apple-ec-spec-dot" aria-hidden="true"></span>
+                <span class="apple-ec-spec-item"><strong>3–5 Days</strong> Standard Delivery</span>
+                <span class="apple-ec-spec-dot" aria-hidden="true"></span>
+                <span class="apple-ec-spec-item"><strong>24-Hour</strong> Custom Quote</span>
             </div>
         </div>
     </section>
 
-    <!-- Sticky Stack Services Section -->
-    <style>
-        .ecommerce-services-sticky {
-            padding: 100px 0;
-            background: #000;
-        }
+    <!-- Client Trust Bar -->
+    <section class="apple-ec-trust-bar" aria-label="Trusted brands">
+        <div class="apple-ec-container">
+            <p class="apple-ec-trust-label">TRUSTED BY CONGLOMERATES, ENTERPRISES AND STARTUPS ALIKE</p>
+            <div class="apple-ec-trust-logos">
+                <img src="Logos/logo_onsurity.webp" alt="Onsurity client of Paaru Studio-Media" width="140" height="40" loading="lazy" decoding="async">
+                <img src="Logos/logo_windowfab.webp" alt="Windowfab client of Paaru Studio-Media" width="140" height="40" loading="lazy" decoding="async">
+                <img src="toyota_logo.webp" alt="Toyota client of Paaru Studio-Media" width="120" height="40" loading="lazy" decoding="async">
+                <img src="Logos/sugar_fit_logo.webp" alt="Sugar Fit client of Paaru Studio-Media Bangalore" width="120" height="40" loading="lazy" decoding="async">
+            </div>
+        </div>
+    </section>
 
-        @media(min-width: 768px) {
-            .ecommerce-services-grid {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 0 !important;
-                width: 100% !important;
-            }
+    <!-- Catalog Square Bento Showcase -->
+    <section id="catalog-showcase" class="apple-ec-section">
+        <div class="apple-ec-container">
+            <div class="apple-ec-gallery">
+                <div class="apple-ec-gallery-card">
+                    <img loading="lazy" decoding="async" src="portfolio_pics/IMG_4742.webp" alt="Product photography for ecommerce catalogue by Paaru Studio-Media Bangalore" width="400" height="400" srcset="portfolio_pics/IMG_4742-480w.webp 480w, portfolio_pics/IMG_4742-800w.webp 800w, portfolio_pics/IMG_4742.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
+                    <span class="apple-ec-gallery-tag">Studio Catalog</span>
+                </div>
+                <div class="apple-ec-gallery-card">
+                    <img loading="lazy" decoding="async" src="portfolio_pics/IMG_4748.webp" alt="Amazon product shoot with white background by Paaru Studio-Media Bangalore" width="400" height="400" srcset="portfolio_pics/IMG_4748-480w.webp 480w, portfolio_pics/IMG_4748-800w.webp 800w, portfolio_pics/IMG_4748.webp 2048w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
+                    <span class="apple-ec-gallery-tag">Amazon White BG</span>
+                </div>
+                <div class="apple-ec-gallery-card">
+                    <img loading="lazy" decoding="async" src="portfolio_pics/IMG_4749.webp" alt="Lifestyle product photography for Flipkart catalogue Bangalore" width="400" height="400" srcset="portfolio_pics/IMG_4749-480w.webp 480w, portfolio_pics/IMG_4749-800w.webp 800w, portfolio_pics/IMG_4749.webp 2048w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
+                    <span class="apple-ec-gallery-tag">Flipkart Lifestyle</span>
+                </div>
+                <div class="apple-ec-gallery-card">
+                    <img loading="lazy" decoding="async" src="portfolio_pics/IMG_4752.webp" alt="High-end product cinematography for Myntra by Paaru Studio-Media Bangalore" width="400" height="400" srcset="portfolio_pics/IMG_4752-480w.webp 480w, portfolio_pics/IMG_4752-800w.webp 800w, portfolio_pics/IMG_4752.webp 2048w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
+                    <span class="apple-ec-gallery-tag">Myntra Apparel</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            .ecommerce-services-grid .service-item {
-                position: sticky !important;
-                width: 100% !important;
-                max-width: 1150px !important;
-                margin: 0 auto 100px auto !important;
-                box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5) !important;
-                border-radius: 40px !important;
-                display: flex !important;
-                flex-direction: row !important;
-                align-items: center !important;
-                gap: 60px !important;
-                padding: 60px !important;
-                will-change: transform, filter;
-                color: #fff !important;
-                backface-visibility: hidden !important;
-                -webkit-font-smoothing: antialiased !important;
-            }
-
-            .ecommerce-services-grid .service-item h3 {
-                font-size: 42px !important;
-                margin-bottom: 20px !important;
-            }
-
-            .ecommerce-services-grid .service-item p {
-                font-size: 18px !important;
-                opacity: 0.9 !important;
-            }
-
-            .ecommerce-services-grid .service-item .service-banner {
-                flex: 1 1 50% !important;
-                width: 50% !important;
-                height: 100% !important;
-                min-height: 380px !important;
-                margin-bottom: 0 !important;
-            }
-
-            .ecommerce-services-grid .service-item .service-content {
-                flex: 1 1 50% !important;
-                width: 50% !important;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-            }
-
-            /* Stacked colors */
-            .ecommerce-services-grid .service-item:nth-child(1) {
-                top: 100px;
-                z-index: 10;
-                background: linear-gradient(135deg, #ffbf00 0%, #d49f00 100%) !important;
-                color: #000 !important;
-            }
-
-            .ecommerce-services-grid .service-item:nth-child(1) h3,
-            .ecommerce-services-grid .service-item:nth-child(1) p,
-            .ecommerce-services-grid .service-item:nth-child(1) li {
-                color: #000 !important;
-            }
-
-            .ecommerce-services-grid .service-item:nth-child(2) {
-                top: 130px;
-                z-index: 20;
-                background: linear-gradient(135deg, #ffd033 0%, #d49f00 100%) !important;
-                color: #000 !important;
-            }
-
-            .ecommerce-services-grid .service-item:nth-child(2) h3,
-            .ecommerce-services-grid .service-item:nth-child(2) p,
-            .ecommerce-services-grid .service-item:nth-child(2) li {
-                color: #000 !important;
-            }
-
-            .ecommerce-services-grid .service-item:nth-child(3) {
-                top: 160px;
-                z-index: 30;
-                background: linear-gradient(135deg, #FF0080 0%, #800040 100%) !important;
-                color: #fff !important;
-            }
-
-            .ecommerce-services-grid .service-item:nth-child(3) h3,
-            .ecommerce-services-grid .service-item:nth-child(3) p,
-            .ecommerce-services-grid .service-item:nth-child(3) li {
-                color: #fff !important;
-            }
-
-            .ecommerce-services-grid .service-item:nth-child(4) {
-                top: 190px;
-                z-index: 40;
-                background: linear-gradient(135deg, #4F46E5 0%, #312E81 100%) !important;
-                color: #fff !important;
-            }
-
-            .ecommerce-services-grid .service-item:nth-child(4) h3,
-            .ecommerce-services-grid .service-item:nth-child(4) p,
-            .ecommerce-services-grid .service-item:nth-child(4) li {
-                color: #fff !important;
-            }
-        }
-
-        @media(max-width: 767px) {
-            .ecommerce-services-grid .service-item {
-                flex-direction: column !important;
-                padding: 20px !important;
-                margin-bottom: 40px;
-                background: #111;
-                border-radius: 20px;
-            }
-
-            .ecommerce-services-grid .service-item .service-banner {
-                width: 100% !important;
-                min-height: 250px !important;
-                margin-bottom: 20px !important;
-            }
-        }
-    </style>
-
-    <div class="section-divider"></div>
-
-    <section class="ecommerce-services-sticky">
-        <div class="container">
-            <div class="ecommerce-services-grid">
-                <!-- Item 1 -->
-                <div class="service-item">
-                    <div class="service-banner">
-                        <img src="product_shoot_banner.webp" width="600" height="400" loading="lazy" decoding="async"
-                            alt="Professional product photography with studio lighting for Amazon and Flipkart Bangalore"
-                            style="width:100%; height:100%; object-fit:cover; border-radius:20px;" srcset="product_shoot_banner-480w.webp 480w, product_shoot_banner-800w.webp 800w, product_shoot_banner.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 600px">
+    <!-- Our E-commerce Solutions & Vertical Product Reel -->
+    <section id="solutions" class="apple-ec-section apple-ec-section--alt">
+        <div class="apple-ec-container">
+            <div class="apple-ec-split-panel">
+                <div class="apple-ec-split-copy">
+                    <span class="apple-ec-eyebrow">Our E-commerce Solutions</span>
+                    <h2>Authorized E-commerce <span class="apple-ec-accent">Service Provider</span></h2>
+                    <p class="lead-copy">
+                        Elevate your brand with Paaru Studio-Media — your trusted partner for high-conversion e-commerce content. We deliver end-to-end solutions tailored for premium brands across global marketplaces.
+                    </p>
+                    <p>
+                        In today's fast-paced digital ecosystem, your visual content is your salesperson. From product cataloguing to brand storytelling, we help you break barriers and drive measurable business growth.
+                    </p>
+                    <div style="margin-top: 24px;">
+                        <a href="/get-started" class="apple-ec-btn-primary">Request Catalog Quote →</a>
                     </div>
-                    <div class="service-content">
+                </div>
+
+                <div class="apple-ec-reel-wrap">
+                    <div class="video-embed" data-video-id="oO9ZeIc-aek">
+                        <button class="video-poster" aria-label="Play reel – E-commerce Product Reel by Paaru Studio-Media Bangalore" style="background-image: url('https://i.ytimg.com/vi/oO9ZeIc-aek/maxresdefault.jpg')"></button>
+                    </div>
+                    <p class="apple-ec-reel-caption">E-commerce product reel — Paaru Studio-Media, Bangalore.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core E-Commerce Visual Pillars -->
+    <section class="apple-ec-section apple-ec-section--glow">
+        <div class="apple-ec-container">
+            <div class="apple-ec-header">
+                <span class="apple-ec-eyebrow">Conversion-Engineered Deliverables</span>
+                <h2 class="apple-ec-title">End-to-End Catalog &amp; <span class="apple-ec-accent">A+ Production</span></h2>
+                <p class="apple-ec-sub">Studio photography, unboxing films, A+ brand storytelling, and feature infographics designed to increase marketplace click-through and checkout velocity.</p>
+            </div>
+
+            <div class="apple-ec-pillars">
+                <!-- 1 -->
+                <article class="apple-ec-pillar-card">
+                    <div class="apple-ec-pillar-media">
+                        <img src="product_shoot_banner.webp" width="600" height="400" loading="lazy" decoding="async" alt="Professional product photography with studio lighting for Amazon and Flipkart Bangalore" srcset="product_shoot_banner-480w.webp 480w, product_shoot_banner-800w.webp 800w, product_shoot_banner.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 600px">
+                    </div>
+                    <div class="apple-ec-pillar-body">
+                        <span class="apple-ec-eyebrow">01 · Catalog Stills</span>
                         <h3>Product Photography</h3>
-                        <p>High-quality catalog shoots with professional lighting, styling, and multiple angles
-                            optimized for global marketplaces.</p>
-                        <ul class="service-features" style="list-style:none; padding:0; margin-top:20px;">
-                            <li>✓ White Background Shots</li>
-                            <li>✓ Multi-angle Views</li>
-                            <li>✓ Lifestyle Context</li>
+                        <p>High-quality catalog shoots with professional lighting, styling, and multiple angles optimized for global marketplaces.</p>
+                        <ul class="apple-ec-feature-chips">
+                            <li>White Background Shots</li>
+                            <li>Multi-angle Views</li>
+                            <li>Lifestyle Context</li>
                         </ul>
                     </div>
-                </div>
-                <!-- Item 2 -->
-                <div class="service-item">
-                    <div class="service-banner">
-                        <img src="unboxing_video_banner.webp" width="600" height="400" loading="lazy" decoding="async"
-                            alt="Unboxing video production for ecommerce brands by Paaru Studio-Media Bangalore"
-                            style="width:100%; height:100%; object-fit:cover; border-radius:20px;" srcset="unboxing_video_banner-480w.webp 480w, unboxing_video_banner-800w.webp 800w, unboxing_video_banner.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 600px">
+                </article>
+
+                <!-- 2 -->
+                <article class="apple-ec-pillar-card reverse">
+                    <div class="apple-ec-pillar-media">
+                        <img src="unboxing_video_banner.webp" width="600" height="400" loading="lazy" decoding="async" alt="Unboxing video production for ecommerce brands by Paaru Studio-Media Bangalore" srcset="unboxing_video_banner-480w.webp 480w, unboxing_video_banner-800w.webp 800w, unboxing_video_banner.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 600px">
                     </div>
-                    <div class="service-content">
+                    <div class="apple-ec-pillar-body">
+                        <span class="apple-ec-eyebrow">02 · Video Demos</span>
                         <h3>Unboxing Videos</h3>
-                        <p>Engaging video content that builds trust and drives conversion on Amazon, Flipkart, and
-                            social media. Discover how <a href="/blog-explainer-videos"
-                                style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">explainer
-                                &amp; product demo videos boost conversions</a>.</p>
-                        <ul class="service-features" style="list-style:none; padding:0; margin-top:20px;">
-                            <li>✓ Feature Highlights</li>
-                            <li>✓ HD / 4K Production</li>
-                            <li>✓ Platform Optimized</li>
+                        <p>Engaging video content that builds trust and drives conversion on Amazon, Flipkart, and social media. Discover how <a href="/blog-explainer-videos">explainer &amp; product demo videos boost conversions</a>.</p>
+                        <ul class="apple-ec-feature-chips">
+                            <li>Feature Highlights</li>
+                            <li>HD / 4K Production</li>
+                            <li>Platform Optimized</li>
                         </ul>
                     </div>
-                </div>
-                <!-- Item 3 -->
-                <div class="service-item">
-                    <div class="service-banner">
-                        <img src="aplus_content_banner.webp" width="600" height="400" loading="lazy" decoding="async"
-                            alt="Amazon A+ content creation and enhanced brand content by Paaru Studio-Media"
-                            style="width:100%; height:100%; object-fit:cover; border-radius:20px;" srcset="aplus_content_banner-480w.webp 480w, aplus_content_banner-800w.webp 800w, aplus_content_banner.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 600px">
+                </article>
+
+                <!-- 3 -->
+                <article class="apple-ec-pillar-card">
+                    <div class="apple-ec-pillar-media">
+                        <img src="aplus_content_banner.webp" width="600" height="400" loading="lazy" decoding="async" alt="Amazon A+ content creation and enhanced brand content by Paaru Studio-Media" srcset="aplus_content_banner-480w.webp 480w, aplus_content_banner-800w.webp 800w, aplus_content_banner.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 600px">
                     </div>
-                    <div class="service-content">
+                    <div class="apple-ec-pillar-body">
+                        <span class="apple-ec-eyebrow">03 · Enhanced Brand Content</span>
                         <h3>A+ Content Creation</h3>
-                        <p>Premium enhanced brand content that tells your brand story and significantly boosts sales
-                            velocity.</p>
-                        <ul class="service-features" style="list-style:none; padding:0; margin-top:20px;">
-                            <li>✓ Comparison Modules</li>
-                            <li>✓ Narrative Flow</li>
-                            <li>✓ Conversion Focused</li>
+                        <p>Premium enhanced brand content that tells your brand story, differentiates SKUs, and significantly boosts sales velocity.</p>
+                        <ul class="apple-ec-feature-chips">
+                            <li>Comparison Modules</li>
+                            <li>Narrative Flow</li>
+                            <li>Conversion Focused</li>
                         </ul>
                     </div>
-                </div>
-                <!-- Item 4 -->
-                <div class="service-item">
-                    <div class="service-banner">
-                        <img src="infographic_design_banner.webp" width="600" height="400" loading="lazy"
-                            decoding="async"
-                            alt="Ecommerce infographic design and product feature callouts by Paaru Studio-Media"
-                            style="width:100%; height:100%; object-fit:cover; border-radius:20px;" srcset="infographic_design_banner-480w.webp 480w, infographic_design_banner-800w.webp 800w, infographic_design_banner.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 600px">
+                </article>
+
+                <!-- 4 -->
+                <article class="apple-ec-pillar-card reverse">
+                    <div class="apple-ec-pillar-media">
+                        <img src="infographic_design_banner.webp" width="600" height="400" loading="lazy" decoding="async" alt="Ecommerce infographic design and product feature callouts by Paaru Studio-Media" srcset="infographic_design_banner-480w.webp 480w, infographic_design_banner-800w.webp 800w, infographic_design_banner.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 600px">
                     </div>
-                    <div class="service-content">
+                    <div class="apple-ec-pillar-body">
+                        <span class="apple-ec-eyebrow">04 · Listing Graphics</span>
                         <h3>Infographic Design</h3>
-                        <p>Visual storytelling that explains complex features and dimensions through clean, high-impact
-                            graphic design.</p>
-                        <ul class="service-features" style="list-style:none; padding:0; margin-top:20px;">
-                            <li>✓ Technical Explainer</li>
-                            <li>✓ Feature Callouts</li>
-                            <li>✓ Size & Fit Guides</li>
+                        <p>Visual storytelling that explains complex features, dimensions, and benefits through clean, high-impact graphic design.</p>
+                        <ul class="apple-ec-feature-chips">
+                            <li>Technical Explainer</li>
+                            <li>Feature Callouts</li>
+                            <li>Size &amp; Fit Guides</li>
                         </ul>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
-
-    <div class="section-divider"></div>
 
     <!-- Platform Expertise -->
-    <section class="platform-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>PLATFORM EXPERTISE</h2>
-                <div class="underline"></div>
+    <section class="apple-ec-section apple-ec-section--alt">
+        <div class="apple-ec-container">
+            <div class="apple-ec-header">
+                <span class="apple-ec-eyebrow">Marketplace Compliance</span>
+                <h2 class="apple-ec-title">Platform <span class="apple-ec-accent">Expertise</span></h2>
+                <p class="apple-ec-sub">Every image, aspect ratio, and listing video built strictly to marketplace specifications.</p>
             </div>
             <div class="platform-grid">
                 <div class="platform-card">
                     <h3>Amazon Product Photography</h3>
-                    <p>Complete Amazon catalog management including product photography, A+ content, video creation, and
-                        listing optimization.</p>
+                    <p>Complete Amazon catalog management including product photography, A+ content, video creation, and listing optimization.</p>
                     <ul>
                         <li>Amazon Professional Photography</li>
                         <li>Enhanced Brand Content (EBC)</li>
@@ -1691,165 +2188,32 @@
         </div>
     </section>
 
-    <div class="section-divider"></div>
-
     <!-- Shopify Section -->
-    <section class="shopify-section"
-        style="padding: 100px 0; background: linear-gradient(135deg, #0a0f1e 0%, #1a2332 50%, #0d1b2a 100%); position: relative; overflow: hidden;">
-        <div class="container">
-            <div class="ecommerce-detail">
-                <div class="ecommerce-copy">
-                    <h2 style="font-size: 42px; margin-bottom: 30px; color: #ffffff; font-weight: 700;">WHY <span
-                            style="color: #ffd700;">SHOPIFY</span></h2>
-                    <p
-                        style="font-size: 18px; line-height: 1.8; margin-bottom: 30px; color: rgba(255, 255, 255, 0.85);">
-                        We offer personalized and cutting-edge Shopify website design and development services. Our team
-                        of highly versed Shopify experts and developers first understand your requirements and then
-                        build a tailor-made website that assists in capturing more traffic and revenue and provides an
-                        excellent online experience to your customers.</p>
-                    <p
-                        style="font-size: 20px; font-weight: 700; color: #ffd700; margin-bottom: 40px; line-height: 1.6;">
-                        "SHOPIFY IS TRUSTED BY MORE THAN 17,00,000 BUSINESSES OVER THE WORLD!"
+    <section class="apple-ec-section">
+        <div class="apple-ec-container">
+            <div class="apple-shopify-panel">
+                <div class="apple-shopify-copy">
+                    <span class="apple-ec-eyebrow">D2C Storefront Build</span>
+                    <h2>Why <span class="apple-ec-accent">Shopify</span></h2>
+                    <p>
+                        We offer personalized and cutting-edge Shopify website design and development services. Our team of highly versed Shopify experts and developers first understand your requirements and then build a tailor-made website that assists in capturing more traffic and revenue and provides an excellent online experience to your customers.
                     </p>
-                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                        <a href="/get-started" class="shopify-cta-btn"
-                            style="display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #333; font-weight: 700; font-size: 16px; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);">Get
-                            Started</a>
-                        <a href="/portfolio" class="shopify-secondary-btn"
-                            style="display: inline-block; padding: 16px 40px; background: rgba(255, 255, 255, 0.15); color: #ffffff; font-weight: 700; font-size: 16px; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; border: 2px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px);">View
-                            Portfolio</a>
+                    <div class="apple-shopify-stat">Trusted by more than 17,00,000 businesses worldwide</div>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                        <a href="/get-started" class="apple-ec-btn-primary">Get Started →</a>
+                        <a href="/portfolio" class="apple-ec-btn-glass">View Portfolio</a>
                     </div>
                 </div>
-                <div class="ecommerce-image">
-                    <img loading="lazy" decoding="async" src="shopify_img.webp" alt="Shopify Product Design"
-                        style="border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); border: 3px solid rgba(255, 255, 255, 0.1);"
-                        width="120" height="120">
+                <div class="apple-shopify-media">
+                    <img loading="lazy" decoding="async" src="shopify_img.webp" alt="Shopify Storefront Design &amp; Product Content" width="600" height="600">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Process Section (Vertical Timeline) -->
-    <style>
-        .timeline-section {
-            padding: 120px 0;
-            background: #fff;
-            color: #000;
-            overflow: hidden;
-        }
-
-        .timeline-main-title {
-            font-size: 56px;
-            font-weight: 800;
-            text-align: left;
-            margin-bottom: 100px;
-            color: #000 !important;
-            letter-spacing: -2px;
-        }
-
-        .timeline-wrapper {
-            position: relative;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .timeline-line-bg {
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: #f0f0f0;
-            transform: translateX(-50%);
-        }
-
-        .timeline-line-progress {
-            position: absolute;
-            left: 50%;
-            top: 0;
-            width: 2px;
-            background: #ffbf00;
-            transform: translateX(-50%);
-            height: 0%;
-            transition: height 0.1s linear;
-        }
-
-        .timeline-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 150px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .timeline-col {
-            width: 42%;
-        }
-
-        .timeline-point {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .timeline-dot {
-            width: 14px;
-            height: 14px;
-            background: #e0e0e0;
-            border-radius: 50%;
-            transition: all 0.4s ease;
-        }
-
-        .timeline-row.active .timeline-dot {
-            background: #ffbf00;
-            box-shadow: 0 0 15px rgba(255, 191, 0, 0.4);
-            transform: scale(1.4);
-        }
-
-        .timeline-left h3 {
-            font-size: 38px;
-            font-weight: 700;
-            color: #000 !important;
-        }
-
-        @media (max-width: 1024px) {
-
-            .timeline-line-bg,
-            .timeline-line-progress {
-                left: 30px;
-                transform: none;
-            }
-
-            .timeline-row {
-                flex-direction: column;
-                align-items: flex-start;
-                padding-left: 80px;
-                margin-bottom: 80px;
-            }
-
-            .timeline-col {
-                width: 100%;
-            }
-
-            .timeline-point {
-                left: 30px;
-                top: 0;
-                transform: translate(-50%, 0);
-            }
-        }
-    </style>
-
-    <div class="section-divider"></div>
-
+    <!-- Process Section (White Editorial Contrast Timeline) -->
     <section class="timeline-section">
-        <div class="container">
+        <div class="apple-ec-container">
             <h2 class="timeline-main-title">How We Scale Your Brand</h2>
             <div class="timeline-wrapper">
                 <div class="timeline-line-bg"></div>
@@ -1859,9 +2223,7 @@
                     <div class="timeline-col timeline-left">
                         <h3>01. Product Analysis</h3>
                     </div>
-                    <div class="timeline-point">
-                        <div class="timeline-dot"></div>
-                    </div>
+                    <div class="timeline-point"><div class="timeline-dot"></div></div>
                     <div class="timeline-col timeline-right">
                         <p>We analyze your catalog and brand positioning to develop a high-impact content strategy.</p>
                     </div>
@@ -1870,33 +2232,25 @@
                     <div class="timeline-col timeline-left">
                         <h3>02. Visual Planning</h3>
                     </div>
-                    <div class="timeline-point">
-                        <div class="timeline-dot"></div>
-                    </div>
+                    <div class="timeline-point"><div class="timeline-dot"></div></div>
                     <div class="timeline-col timeline-right">
-                        <p>Detailed pre-production including moodboards, styling requirements, and platform-specific
-                            shot lists.</p>
+                        <p>Detailed pre-production including moodboards, styling requirements, and platform-specific shot lists.</p>
                     </div>
                 </div>
                 <div class="timeline-row">
                     <div class="timeline-col timeline-left">
                         <h3>03. Premium Production</h3>
                     </div>
-                    <div class="timeline-point">
-                        <div class="timeline-dot"></div>
-                    </div>
+                    <div class="timeline-point"><div class="timeline-dot"></div></div>
                     <div class="timeline-col timeline-right">
-                        <p>Studio or on-location execution using state-of-the-art photography and cinematic video
-                            equipment.</p>
+                        <p>Studio or on-location execution using state-of-the-art photography and cinematic video equipment.</p>
                     </div>
                 </div>
                 <div class="timeline-row">
                     <div class="timeline-col timeline-left">
                         <h3>04. High-End Editing</h3>
                     </div>
-                    <div class="timeline-point">
-                        <div class="timeline-dot"></div>
-                    </div>
+                    <div class="timeline-point"><div class="timeline-dot"></div></div>
                     <div class="timeline-col timeline-right">
                         <p>Expert retouching, color grading, and A+ content layout design focused on conversion.</p>
                     </div>
@@ -1905,9 +2259,7 @@
                     <div class="timeline-col timeline-left">
                         <h3>05. Catalog Delivery</h3>
                     </div>
-                    <div class="timeline-point">
-                        <div class="timeline-dot"></div>
-                    </div>
+                    <div class="timeline-point"><div class="timeline-dot"></div></div>
                     <div class="timeline-col timeline-right">
                         <p>Seamless delivery of platform-ready assets and optional catalog management services.</p>
                     </div>
@@ -1916,158 +2268,91 @@
         </div>
     </section>
 
-    <!-- Scripts for animations -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const cards = document.querySelectorAll('.ecommerce-services-grid .service-item');
-            if (cards.length > 0 && window.innerWidth >= 768) {
-                window.addEventListener('scroll', () => {
-                    cards.forEach((card, i) => {
-                        const rect = card.getBoundingClientRect();
-                        const computedTop = parseInt(getComputedStyle(card).top);
-                        if (rect.top <= computedTop + 2 && i < cards.length - 1) {
-                            const nextCard = cards[i + 1];
-                            if (nextCard) {
-                                const nextRect = nextCard.getBoundingClientRect();
-                                const overlap = Math.max(0, rect.bottom - nextRect.top);
-                                const scale = Math.max(0.92, 1 - (overlap / window.innerHeight) * 0.3);
-                                card.style.transform = `scale(${scale}) translateZ(0)`;
-                                card.style.filter = `brightness(${Math.max(0.6, 1 - (overlap / window.innerHeight) * 1.2)})`;
-                            }
-                        } else {
-                            card.style.transform = 'scale(1) translateZ(0)';
-                            card.style.filter = 'brightness(1)';
-                        }
-                    });
-                }, { passive: true });
-            }
-        });
-    </script>
-
-
-    <div class="section-divider"></div>
-
-    <section id="faq" class="faq-section">
-        <div class="faq-container">
-            <div class="faq-header">
-                <h2>Frequently Asked Questions</h2>
+    <!-- Frequently Asked Questions -->
+    <section id="faq" class="apple-ec-section apple-ec-section--alt">
+        <div class="apple-ec-container">
+            <div class="apple-ec-header">
+                <span class="apple-ec-eyebrow">Questions &amp; Answers</span>
+                <h2 class="apple-ec-title">Frequently Asked Questions</h2>
+                <p class="apple-ec-sub">Clear answers on catalog pricing, Amazon A+, supported marketplaces, shoot deliverables, and turnaround.</p>
             </div>
-            <div class="faq-list">
+            <div class="apple-ec-faq-list">
+                <details class="apple-ec-faq-item" open>
+                    <summary class="apple-ec-faq-trigger">
+                        <span>How much does ecommerce product photography cost in Bangalore?</span>
+                        <span class="apple-ec-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-ec-faq-body">
+                        Ecommerce product photography costs in Bangalore depend on the number of SKUs, product type, and shoot complexity. Basic white background catalog shoots start from ₹500 per product. Lifestyle and A+ content packages are available for larger catalogs. Contact Paaru Studio-Media for a customised quote within 24 hours.
+                    </div>
+                </details>
 
-                <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">
-                        <h3 style="font-size:inherit;font-weight:inherit;margin:0;color:inherit;font-family:inherit;">
-                            How much does ecommerce product photography cost in Bangalore?</h3>
-                        <span class="faq-icon">+</span>
+                <details class="apple-ec-faq-item">
+                    <summary class="apple-ec-faq-trigger">
+                        <span>Do you provide Amazon A+ content creation services?</span>
+                        <span class="apple-ec-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-ec-faq-body">
+                        Yes. Paaru Studio-Media creates Amazon A+ content including comparison modules, narrative storytelling layouts, lifestyle imagery, and infographic design — all optimized to increase conversion rates on Amazon India.
                     </div>
-                    <div class="faq-answer">
-                        Ecommerce product photography costs in Bangalore depend on the
-                        number of SKUs, product type, and shoot complexity. Basic white
-                        background catalog shoots start from ₹500 per product. Lifestyle
-                        and A+ content packages are available for larger catalogs. Contact
-                        Paaru Studio-Media for a customised quote within 24 hours.
-                    </div>
-                </div>
+                </details>
 
-                <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">
-                        <h3 style="font-size:inherit;font-weight:inherit;margin:0;color:inherit;font-family:inherit;">Do
-                            you provide Amazon A+ content creation services?</h3>
-                        <span class="faq-icon">+</span>
+                <details class="apple-ec-faq-item">
+                    <summary class="apple-ec-faq-trigger">
+                        <span>Which ecommerce platforms do you create content for?</span>
+                        <span class="apple-ec-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-ec-faq-body">
+                        We create ecommerce content for Amazon, Flipkart, Myntra, Shopify, Meesho, and other major platforms. All content is optimized to meet each platform's specific image and video guidelines.
                     </div>
-                    <div class="faq-answer">
-                        Yes. Paaru Studio-Media creates Amazon A+ content including comparison
-                        modules, narrative storytelling layouts, lifestyle imagery, and
-                        infographic design — all optimized to increase conversion rates
-                        on Amazon India.
-                    </div>
-                </div>
+                </details>
 
-                <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">
-                        <h3 style="font-size:inherit;font-weight:inherit;margin:0;color:inherit;font-family:inherit;">
-                            Which ecommerce platforms do you create content for?</h3>
-                        <span class="faq-icon">+</span>
+                <details class="apple-ec-faq-item">
+                    <summary class="apple-ec-faq-trigger">
+                        <span>What is included in an ecommerce catalog shoot?</span>
+                        <span class="apple-ec-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-ec-faq-body">
+                        Our ecommerce catalog shoots include white background product photography, multi-angle shots, lifestyle context images, infographic design, A+ content layouts, and optionally unboxing or product demo videos — all delivered in platform-ready formats.
                     </div>
-                    <div class="faq-answer">
-                        We create ecommerce content for Amazon, Flipkart, Myntra, Shopify,
-                        Meesho, and other major platforms. All content is optimized to meet
-                        each platform's specific image and video guidelines.
-                    </div>
-                </div>
+                </details>
 
-                <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">
-                        <h3 style="font-size:inherit;font-weight:inherit;margin:0;color:inherit;font-family:inherit;">
-                            What is included in an ecommerce catalog shoot?</h3>
-                        <span class="faq-icon">+</span>
+                <details class="apple-ec-faq-item">
+                    <summary class="apple-ec-faq-trigger">
+                        <span>How quickly can you deliver ecommerce product photos?</span>
+                        <span class="apple-ec-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-ec-faq-body">
+                        Standard turnaround for ecommerce product photography is 3–5 working days after the shoot. Rush delivery is available for urgent catalog launches. Contact us to discuss your timeline.
                     </div>
-                    <div class="faq-answer">
-                        Our ecommerce catalog shoots include white background product
-                        photography, multi-angle shots, lifestyle context images,
-                        infographic design, A+ content layouts, and optionally unboxing
-                        or product demo videos — all delivered in platform-ready formats.
-                    </div>
-                </div>
-
-                <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">
-                        <h3 style="font-size:inherit;font-weight:inherit;margin:0;color:inherit;font-family:inherit;">
-                            How quickly can you deliver ecommerce product photos?</h3>
-                        <span class="faq-icon">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        Standard turnaround for ecommerce product photography is 3–5
-                        working days after the shoot. Rush delivery is available for
-                        urgent catalog launches. Contact us to discuss your timeline.
-                    </div>
-                </div>
-
+                </details>
             </div>
         </div>
     </section>
 
-
-    <div class="section-divider"></div>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <!-- White callout overlapping the contact band -->
-        <div class="contact-callout full-bleed">
-            <div class="container">
-                <div class="callout-inner">
-                    <div class="callout-text">
-                        <h2>New to <span style="color: #ffbf00;">Paaru Studio-Media</span>? Put us to the test for free
-                        </h2>
-                        <p>Get a free ad redesign in 48 hours and see the difference we can make. No catch.</p>
-                    </div>
-                    <div class="callout-cta">
-                        <a href="/contact" class="cta-btn large js-email-link" data-u="sadanand" data-d="paarustudio.com">Apply now</a>
-                    </div>
+    <!-- Contact CTA & Studio Address Band -->
+    <section id="contact" class="apple-ec-section apple-ec-section--glow">
+        <div class="apple-ec-container">
+            <div class="apple-ec-cta-card">
+                <div class="apple-ec-cta-copy">
+                    <span class="apple-ec-eyebrow">Free 48-Hour Test</span>
+                    <h2>New to <span class="apple-ec-accent">Paaru Studio-Media</span>? Put us to the test for free</h2>
+                    <p>Get a free ad redesign in 48 hours and see the difference we can make. No catch.</p>
+                </div>
+                <div>
+                    <a href="/contact" class="apple-ec-btn-primary js-email-link" data-u="sadanand" data-d="paarustudio.com">Apply now →</a>
                 </div>
             </div>
-        </div>
 
-        <!-- Dark full-bleed contact band -->
-        <div class="contact-band full-bleed">
-            <div class="container contact-band-inner">
-                <div class="contact-col contact-left">
-                    <h4>Contact</h4>
-                    <p class="contact-phone">+91 761 941 3241</p>
-                    <p class="contact-email"><a href="/contact" class="js-email-link" data-u="info" data-d="paarustudio.com" data-display="1">Contact via Email</a></p>
+            <div class="apple-ec-contact-strip">
+                <div class="apple-ec-contact-tile">
+                    <h4>Contact Studio</h4>
+                    <p>+91 761 941 3241</p>
+                    <p><a href="/contact" class="js-email-link" data-u="info" data-d="paarustudio.com" data-display="1">Contact via Email</a></p>
                 </div>
-
-                <div class="contact-col contact-center">
-                    <div class="city-row">
-                        <div class="city">
-                            <div class="city-code">Bangalore</div>
-                            <div class="city-address">48B, 100 Feet Road, Nagarabhavi - 560072<br>India</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-col contact-right">
-                    <!-- Get In Touch form removed. Insert form here if needed later. -->
+                <div class="apple-ec-contact-tile">
+                    <h4>Bangalore</h4>
+                    <p>48B, 100 Feet Road, Nagarabhavi - 560072<br>Karnataka, India</p>
                 </div>
             </div>
         </div>

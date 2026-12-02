@@ -979,19 +979,13 @@
     </script>
 
 
-    <style>
-        .influencer-page-hero::after {
-            background: linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0.2) 75%, rgba(0, 0, 0, 0) 100%) !important;
-        }
-    </style>
-
     <!-- Performance Resource Hints -->
     <link rel="dns-prefetch" href="https://widget.clutch.co">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
 </head>
 
-<body id="top" class="services-page">
+<body id="top" class="services-page apple-inf-page">
 
     <!-- Navbar -->
         <!-- Navigation -->
@@ -1040,14 +1034,21 @@
                                     <p>Boost your online sales with tailored e-commerce strategies.</p>
                                 </div>
                             </a>
-                            <a href="/performance-marketing" class="mega-menu-item">
-                                <img loading="lazy" decoding="async" src="pm_1.webp" alt="Digital Marketing" width="120"
-                                    height="68" srcset="pm_1-480w.webp 480w, pm_1-800w.webp 800w, pm_1.webp 1920w" sizes="120px">
-                                <div class="mega-item-content">
-                                    <h4>Digital Marketing</h4>
-                                    <p>Data-driven performance and social media campaigns.</p>
+                            <div class="mega-menu-item mega-menu-item-cluster">
+                                <a href="/performance-marketing" class="mega-item-head">
+                                    <img loading="lazy" decoding="async" src="pm_1.webp" alt="Digital Marketing" width="120"
+                                        height="68" srcset="pm_1-480w.webp 480w, pm_1-800w.webp 800w, pm_1.webp 1920w" sizes="120px">
+                                    <div class="mega-item-content">
+                                        <h4>Digital Marketing</h4>
+                                        <p>Data-driven performance and social media campaigns.</p>
+                                    </div>
+                                </a>
+                                <div class="mega-sublinks-list">
+                                    <a href="/performance-marketing" class="mega-sublink">Performance Marketing</a>
+                                    <a href="/social-media-marketing" class="mega-sublink">Social Media Marketing</a>
+                                    <a href="/influencer-marketing" class="mega-sublink">Influencer Marketing</a>
                                 </div>
-                            </a>
+                            </div>
                             <a href="/media-offerings" class="mega-menu-item">
                                 <img loading="lazy" decoding="async" src="OOH_banner.webp"
                                     alt="Offline Marketing (OOH/DOOH)" width="120" height="90" srcset="OOH_banner-480w.webp 480w, OOH_banner-800w.webp 800w, OOH_banner.webp 1170w" sizes="120px">
@@ -1064,9 +1065,6 @@
                                 class="dropdown-arrow">▾</span></a>
                         <div class="nav-dropdown-menu">
                             <a href="/media-offerings">Media Offerings (OOH &amp; DOOH)</a>
-                            <a href="/performance-marketing">Performance Marketing</a>
-                            <a href="/social-media-marketing">Social Media Marketing</a>
-                            <a href="/influencer-marketing">Influencer Marketing</a>
                         </div>
                     </div>
                     <a href="/portfolio">Portfolio</a>
@@ -1081,9 +1079,954 @@
     </nav>
     <div class="mobile-nav-backdrop" aria-hidden="true"></div>
 
-    <!-- Page Header -->
-    <section class="hero influencer-page-hero"
-        style="min-height: 100vh; padding: 120px 0 40px 0; align-items: center; justify-content: center;">
+    <!-- Page Styles: Apple Pro Studio Influencer Marketing Redesign -->
+    <style id="apple-influencer-css">
+        body.apple-inf-page {
+            background: #050507 !important;
+            color: #ffffff !important;
+        }
+
+        .apple-inf-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .apple-inf-accent {
+            background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 58%, #e5a900 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .apple-inf-eyebrow {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 20px;
+        }
+
+        .apple-inf-eyebrow::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffbf00;
+            box-shadow: 0 0 10px rgba(255, 191, 0, 0.85);
+            flex-shrink: 0;
+        }
+
+        .apple-inf-eyebrow ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: none;
+            letter-spacing: 0.02em;
+        }
+
+        .apple-inf-eyebrow a {
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .apple-inf-eyebrow a:hover {
+            color: #ffffff;
+        }
+
+        .apple-inf-eyebrow .sep {
+            opacity: 0.35;
+        }
+
+        .apple-inf-eyebrow .curr {
+            color: #ffbf00;
+        }
+
+        /* 1. Apple Split Hero */
+        .influencer-page-hero.apple-inf-hero {
+            position: relative;
+            overflow: hidden;
+            background: #050507 !important;
+            padding: 132px 0 88px !important;
+            min-height: auto !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .influencer-page-hero.apple-inf-hero::before,
+        .influencer-page-hero.apple-inf-hero::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        .apple-inf-hero-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 65% 55% at 24% 25%, rgba(255, 191, 0, 0.14) 0%, transparent 65%),
+                linear-gradient(180deg, rgba(5, 5, 7, 0.74) 0%, rgba(5, 5, 7, 0.56) 45%, #050507 100%);
+        }
+
+        .apple-inf-hero .container.hero-split-container {
+            position: relative !important;
+            z-index: 2 !important;
+            max-width: 1240px !important;
+            margin: 0 auto !important;
+            padding: 0 24px !important;
+            display: grid !important;
+            grid-template-columns: minmax(0, 1.25fr) minmax(360px, 440px) !important;
+            gap: 56px !important;
+            align-items: center !important;
+        }
+
+        .apple-inf-hero .hero-content.left-align {
+            max-width: 680px !important;
+            padding: 0 !important;
+            align-items: flex-start !important;
+            text-align: left !important;
+        }
+
+        .apple-inf-hero .hero-title.ref-title {
+            font-size: clamp(36px, 4.3vw, 56px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.036em !important;
+            line-height: 1.06 !important;
+            color: #ffffff !important;
+            margin: 0 0 18px !important;
+            text-align: left !important;
+        }
+
+        .apple-inf-hero .hero-subtitle.ref-subtitle {
+            font-size: clamp(16px, 1.3vw, 18px) !important;
+            line-height: 1.66 !important;
+            color: rgba(255, 255, 255, 0.78) !important;
+            max-width: 590px !important;
+            margin: 0 0 28px !important;
+            text-align: left !important;
+        }
+
+        .apple-inf-hero .hero-subtitle.ref-subtitle a {
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+            border-bottom: 1px solid rgba(255, 191, 0, 0.55);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .apple-inf-hero .hero-subtitle.ref-subtitle a:hover {
+            color: #ffbf00 !important;
+            border-bottom-color: #ffbf00;
+        }
+
+        .apple-inf-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .apple-inf-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.065);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            text-decoration: none;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .apple-inf-pill::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--pill-dot, #ffbf00);
+        }
+
+        .apple-inf-pill:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 191, 0, 0.16);
+            border-color: rgba(255, 191, 0, 0.5);
+            color: #ffffff;
+        }
+
+        .apple-inf-hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .apple-inf-hero-meta strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .apple-inf-hero-meta span.sep {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        /* Hero Brief Form Card */
+        .apple-inf-hero .hero-visual.right-form {
+            width: 100% !important;
+            flex: none !important;
+            transform: none !important;
+            margin: 0 !important;
+        }
+
+        .apple-inf-hero .hero-form-card {
+            background: rgba(14, 14, 18, 0.8) !important;
+            backdrop-filter: blur(28px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-radius: 26px !important;
+            padding: 28px !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 32px 80px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        .apple-inf-hero .hero-form-card::before {
+            display: none !important;
+            content: none !important;
+        }
+
+        .apple-inf-hero .hero-form-card h3 {
+            color: #ffffff !important;
+            font-size: 22px !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.025em !important;
+            margin: 0 0 4px !important;
+            text-align: left !important;
+        }
+
+        .apple-inf-hero .hero-form-card p.form-subtitle {
+            color: #ffbf00 !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            margin: 0 0 18px !important;
+            text-align: left !important;
+        }
+
+        .apple-inf-hero .compact-hero-form .apple-form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .apple-inf-hero .compact-hero-form input,
+        .apple-inf-hero .compact-hero-form select,
+        .apple-inf-hero .compact-hero-form textarea,
+        .apple-inf-hero .compact-hero-form input:-webkit-autofill,
+        .apple-inf-hero .compact-hero-form select:-webkit-autofill,
+        .apple-inf-hero .compact-hero-form textarea:-webkit-autofill {
+            width: 100% !important;
+            padding: 11px 14px !important;
+            border-radius: 12px !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            font-size: 13.5px !important;
+            margin-bottom: 10px !important;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+        }
+
+        .apple-inf-hero .compact-hero-form input::placeholder,
+        .apple-inf-hero .compact-hero-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.52) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.52) !important;
+            opacity: 1;
+        }
+
+        .apple-inf-hero .compact-hero-form select:invalid,
+        .apple-inf-hero .compact-hero-form select option[value=""] {
+            color: rgba(255, 255, 255, 0.58) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.58) !important;
+        }
+
+        .apple-inf-hero .compact-hero-form option {
+            background: #141418 !important;
+            color: #ffffff !important;
+        }
+
+        .apple-inf-hero .compact-hero-form input:focus,
+        .apple-inf-hero .compact-hero-form select:focus,
+        .apple-inf-hero .compact-hero-form textarea:focus {
+            outline: none !important;
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 191, 0, 0.8) !important;
+            box-shadow: 0 0 0 3px rgba(255, 191, 0, 0.16) !important;
+        }
+
+        .apple-inf-hero .compact-hero-form textarea {
+            min-height: 68px !important;
+            resize: vertical;
+        }
+
+        .apple-inf-hero .compact-hero-form .cta-btn.submit-btn {
+            width: 100% !important;
+            padding: 13px 20px !important;
+            border-radius: 999px !important;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%) !important;
+            color: #09090b !important;
+            -webkit-text-fill-color: #09090b !important;
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.01em !important;
+            border: none !important;
+            margin-top: 4px !important;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28) !important;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
+        }
+
+        .apple-inf-hero .compact-hero-form .cta-btn.submit-btn:hover {
+            transform: translateY(-2px) !important;
+            filter: brightness(1.04);
+            box-shadow: 0 14px 36px rgba(255, 191, 0, 0.38) !important;
+        }
+
+        /* 2. Shared Apple Sections */
+        .apple-inf-section {
+            padding: 96px 0;
+            position: relative;
+            background: #050507;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .apple-inf-section--glow {
+            background: radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 191, 0, 0.08), transparent 65%), #050507;
+        }
+
+        .apple-inf-section--alt {
+            background: #08080b;
+        }
+
+        .apple-inf-header {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 48px;
+        }
+
+        .apple-inf-title {
+            font-size: clamp(28px, 4vw, 46px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: #ffffff;
+            margin: 0 0 16px;
+        }
+
+        .apple-inf-sub {
+            font-size: clamp(15.5px, 1.35vw, 18px);
+            line-height: 1.66;
+            color: rgba(255, 255, 255, 0.72);
+            margin: 0 auto;
+        }
+
+        .apple-inf-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 30px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%);
+            color: #09090b;
+            font-size: 14.5px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .apple-inf-btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 14px 36px rgba(255, 191, 0, 0.38);
+            color: #09090b;
+        }
+
+        .apple-inf-btn-glass {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .apple-inf-btn-glass:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.13);
+            border-color: rgba(255, 191, 0, 0.45);
+            color: #ffffff;
+        }
+
+        /* 3. Editorial Intro Panel */
+        .apple-inf-intro-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+            gap: 48px;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 64px rgba(0, 0, 0, 0.5);
+            border-radius: 28px;
+            padding: 48px;
+        }
+
+        .apple-inf-intro-copy h2 {
+            font-size: clamp(26px, 3.2vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.028em;
+            line-height: 1.14;
+            color: #ffffff;
+            margin: 0 0 18px;
+        }
+
+        .apple-inf-intro-copy p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.76);
+            margin: 0 0 16px;
+        }
+
+        .apple-inf-intro-copy p.lead-copy {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 500;
+        }
+
+        .apple-inf-intro-copy a:not(.apple-inf-btn-primary):not(.apple-inf-btn-glass) {
+            color: #ffbf00;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 191, 0, 0.45);
+        }
+
+        .apple-inf-intro-media {
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #0d0d10;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6);
+        }
+
+        .apple-inf-intro-media img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 4. Creator Roster 4x3 Grid */
+        .apple-creators-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .apple-creator-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.095);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 38px rgba(0, 0, 0, 0.45);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+        }
+
+        .apple-creator-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 191, 0, 0.45);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 52px rgba(0, 0, 0, 0.65);
+        }
+
+        .apple-creator-photo {
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #0d0d10;
+        }
+
+        .apple-creator-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .apple-creator-card:hover .apple-creator-photo img {
+            transform: scale(1.05);
+        }
+
+        .apple-creator-meta {
+            padding: 16px 18px 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .apple-creator-meta h3 {
+            margin: 0 0 6px;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.015em;
+            line-height: 1.3;
+        }
+
+        .apple-creator-followers {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+        .apple-creator-followers strong {
+            color: #ffbf00;
+            font-weight: 700;
+        }
+
+        /* 5. Bento Cards (Why Choose + Benefits) */
+        .apple-inf-bento-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .apple-inf-glass-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.095);
+            border-radius: 24px;
+            padding: 30px 26px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 44px rgba(0, 0, 0, 0.42);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .apple-inf-glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 191, 0, 0.42);
+            background: linear-gradient(180deg, rgba(255, 191, 0, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
+        }
+
+        .apple-inf-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .apple-inf-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: rgba(255, 191, 0, 0.12);
+            border: 1px solid rgba(255, 191, 0, 0.28);
+            color: #ffbf00;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .apple-inf-card-icon svg {
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .apple-inf-card-num {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.38);
+        }
+
+        .apple-inf-glass-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin: 0 0 10px;
+            line-height: 1.28;
+        }
+
+        .apple-inf-glass-card p {
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.72);
+            margin: 0;
+        }
+
+        /* 6. Creator Network Liquid Glass Split Card */
+        .apple-network-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: 44px;
+            align-items: start;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 64px rgba(0, 0, 0, 0.5);
+            border-radius: 28px;
+            padding: 44px;
+        }
+
+        .apple-network-media {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .apple-network-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .apple-network-info h2 {
+            font-size: clamp(26px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+            margin: 0 0 12px;
+        }
+
+        .apple-network-info p {
+            font-size: 15.5px;
+            line-height: 1.68;
+            color: rgba(255, 255, 255, 0.74);
+            margin: 0 0 22px;
+        }
+
+        .apple-network-perks {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .apple-network-perks li {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .apple-network-form-card {
+            background: rgba(12, 12, 16, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .apple-network-form-card h3 {
+            margin: 0 0 18px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .apple-network-form-card .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .apple-network-form-card .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .apple-network-form-card label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.68);
+            margin-bottom: 6px;
+        }
+
+        .apple-network-form-card input,
+        .apple-network-form-card select,
+        .apple-network-form-card textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            background: rgba(255, 255, 255, 0.055);
+            color: #ffffff;
+            font-size: 13.5px;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .apple-network-form-card select option {
+            background: #141418;
+            color: #ffffff;
+        }
+
+        .apple-network-form-card input:focus,
+        .apple-network-form-card select:focus,
+        .apple-network-form-card textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 191, 0, 0.8);
+        }
+
+        .apple-network-form-card textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        .apple-network-form-card .actions {
+            margin-top: 6px;
+        }
+
+        .apple-network-form-card button[type="submit"] {
+            width: 100%;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%);
+            color: #09090b;
+            font-weight: 700;
+            font-size: 14.5px;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.25);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .apple-network-form-card button[type="submit"]:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+        }
+
+        .apple-network-form-card .error {
+            color: #ffbf00;
+            font-size: 11.5px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* 7. FAQ & CTA */
+        .apple-inf-faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .apple-inf-faq-item {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+
+        .apple-inf-faq-item[open],
+        .apple-inf-faq-item:hover {
+            border-color: rgba(255, 191, 0, 0.38);
+        }
+
+        .apple-inf-faq-trigger {
+            list-style: none;
+            cursor: pointer;
+            padding: 22px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 650;
+            letter-spacing: -0.015em;
+            line-height: 1.4;
+        }
+
+        .apple-inf-faq-trigger::-webkit-details-marker {
+            display: none;
+        }
+
+        .apple-inf-faq-plus {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffbf00;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .apple-inf-faq-item[open] .apple-inf-faq-plus {
+            transform: rotate(45deg);
+            background: rgba(255, 191, 0, 0.18);
+            border-color: rgba(255, 191, 0, 0.45);
+        }
+
+        .apple-inf-faq-body {
+            padding: 16px 26px 22px;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 15px;
+            line-height: 1.68;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .apple-inf-cta-section {
+            padding: 92px 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255, 191, 0, 0.1) 0%, transparent 70%), #050507;
+            text-align: center;
+        }
+
+        .apple-inf-cta-card {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 56px 40px;
+            border-radius: 30px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 72px rgba(0, 0, 0, 0.55);
+        }
+
+        .apple-inf-cta-card h2 {
+            font-size: clamp(28px, 3.8vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            margin: 0 0 14px;
+        }
+
+        .apple-inf-cta-card p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.72);
+            max-width: 620px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1120px) {
+            .apple-creators-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .apple-inf-bento-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .apple-inf-intro-panel,
+            .apple-network-panel {
+                grid-template-columns: 1fr;
+                padding: 34px 28px;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .apple-inf-hero {
+                padding: 108px 0 56px !important;
+            }
+            .apple-inf-hero .container.hero-split-container {
+                grid-template-columns: 1fr !important;
+                gap: 32px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .apple-inf-section {
+                padding: 68px 0;
+            }
+            .apple-inf-hero .compact-hero-form .apple-form-row,
+            .apple-network-form-card .grid,
+            .apple-network-perks {
+                grid-template-columns: 1fr;
+            }
+            .apple-creators-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .apple-inf-bento-4 {
+                grid-template-columns: 1fr;
+            }
+            .apple-inf-hero .hero-form-card,
+            .apple-network-form-card {
+                padding: 22px 18px !important;
+                border-radius: 22px !important;
+            }
+            .apple-inf-cta-card {
+                padding: 36px 22px;
+                border-radius: 24px;
+            }
+            .apple-inf-faq-trigger {
+                padding: 18px 20px;
+                font-size: 15.5px;
+            }
+            .apple-inf-faq-body {
+                padding: 14px 20px 18px;
+            }
+        }
+    </style>
+
+    <!-- Master Apple Split Hero -->
+    <section class="hero influencer-page-hero apple-inf-hero">
         <div class="hero-poster"
             style="background-image: url('https://i.ytimg.com/vi/J34Oln5MXAw/hqdefault.jpg');">
         </div>
@@ -1092,21 +2035,35 @@
             title="Hero Background Video" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        <div class="apple-inf-hero-scrim" aria-hidden="true"></div>
         <div class="container hero-split-container">
             <div class="hero-content left-align">
-                <nav aria-label="Breadcrumb"
-                    style="margin-bottom: 20px; font-size: 14px; color: var(--text-secondary, #9ca3af);">
-                    <a href="/" style="color: var(--text-secondary, #9ca3af); text-decoration: none;">Home</a> &gt;
-                    <span style="color: var(--accent-color, #ffbf00);">Influencer Marketing</span>
+                <nav aria-label="Breadcrumb" class="apple-inf-eyebrow">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li class="sep" aria-hidden="true">/</li>
+                        <li class="curr" aria-current="page">Influencer Marketing</li>
+                    </ol>
                 </nav>
                 <h1 class="hero-title ref-title">
-                    Influencer Marketing<br>
-                    Agency for High-Impact<br>
-                    Creator Campaigns
+                    Influencer Marketing Agency for<br>
+                    <span class="apple-inf-accent">High-Impact Creator Campaigns</span>
                 </h1>
                 <p class="hero-subtitle ref-subtitle">
-                    Amplify your brand with trusted voices, strategic creator collaborations, and high-impact <a href="/video-production" style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">video content production</a> — combined with our full-funnel <a href="/social-media-marketing" style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">social media marketing</a> expertise.
+                    Amplify your brand with trusted voices, strategic creator collaborations, and high-impact <a href="/video-production">video content production</a> — combined with our full-funnel <a href="/social-media-marketing">social media marketing</a> expertise.
                 </p>
+                <div class="apple-inf-pills">
+                    <a href="#spotlights" class="apple-inf-pill" style="--pill-dot: #ffbf00;">Featured Campaigns</a>
+                    <a href="#creators" class="apple-inf-pill" style="--pill-dot: #60a5fa;">Creator Roster</a>
+                    <a href="#join-network" class="apple-inf-pill" style="--pill-dot: #34d399;">Join Creator Network</a>
+                </div>
+                <div class="apple-inf-hero-meta">
+                    <span><strong>Nano to Celebrity</strong> Creator Tiers</span>
+                    <span class="sep" aria-hidden="true"></span>
+                    <span><strong>IG Reels · YouTube</strong> · LinkedIn</span>
+                    <span class="sep" aria-hidden="true"></span>
+                    <span><strong>24-Hour</strong> Campaign Proposal</span>
+                </div>
             </div>
             <div class="hero-visual right-form">
                 <div class="hero-form-card">
@@ -1114,24 +2071,28 @@
                     <p class="form-subtitle">Get an estimate within 24-hours</p>
                     <form class="project-form compact-hero-form" action="https://formspree.io/f/mblzqbjr" method="POST">
                         <input type="text" name="name" placeholder="Full Name *" required autocomplete="name">
-                        <input type="email" name="email" placeholder="Business Email *" required autocomplete="email">
-                        <input type="tel" name="phone" placeholder="Phone *" required autocomplete="tel">
-                        <select name="service_type" required>
-                            <option value="digital" selected>Influencer Marketing</option>
-                            <option value="video">Video Production</option>
-                            <option value="photography">Photography</option>
-                            <option value="ecommerce">E-commerce Solutions</option>
-                            <option value="other">Other</option>
-                        </select>
-                        <select name="budget">
-                            <option value="">Project Budget Range</option>
-                            <option value="under-1l">Under ₹1 Lakh</option>
-                            <option value="1-3l">₹1.00L - ₹3.00L</option>
-                            <option value="3-5l">₹3.00L - ₹5.00L</option>
-                            <option value="5-10l">₹5.00L - ₹10.00L</option>
-                            <option value="10l-plus">₹10.00L+</option>
-                        </select>
-                        <textarea name="notes" placeholder="Notes"></textarea>
+                        <div class="apple-form-row">
+                            <input type="email" name="email" placeholder="Business Email *" required autocomplete="email">
+                            <input type="tel" name="phone" placeholder="Phone *" required autocomplete="tel">
+                        </div>
+                        <div class="apple-form-row">
+                            <select name="service_type" required aria-label="Service Type">
+                                <option value="digital" selected>Influencer Marketing</option>
+                                <option value="video">Video Production</option>
+                                <option value="photography">Photography</option>
+                                <option value="ecommerce">E-commerce Solutions</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <select name="budget" aria-label="Project Budget Range">
+                                <option value="">Budget Range</option>
+                                <option value="under-1l">Under ₹1 Lakh</option>
+                                <option value="1-3l">₹1.00L - ₹3.00L</option>
+                                <option value="3-5l">₹3.00L - ₹5.00L</option>
+                                <option value="5-10l">₹5.00L - ₹10.00L</option>
+                                <option value="10l-plus">₹10.00L+</option>
+                            </select>
+                        </div>
+                        <textarea name="notes" placeholder="Notes" aria-label="Notes"></textarea>
                         <button type="submit" class="cta-btn submit-btn">Get An Estimate</button>
                     </form>
                 </div>
@@ -1139,864 +2100,600 @@
         </div>
     </section>
 
-    <div class="section-divider"></div>
-
-    <!-- Introduction Section with Image -->
-    <section class="about-section" style="padding: 80px 0; background: var(--secondary-bg);">
-        <div class="container">
-            <!-- Image and Text Layout -->
-            <div class="ecommerce-detail" style="margin-bottom: 60px;">
-                <div class="ecommerce-copy">
-                    <h2 style="font-size: 36px; margin-bottom: 20px; color: var(--text-primary);">Strategic Influencer
-                        Marketing That <span class="gradient-text">Drives Results</span></h2>
-                    <p class="large-text">At Paaru Studio-Media, we are a full-stack influencer marketing agency that
-                        puts
-                        data and creativity to work. We understand the pulse of platforms like Instagram, YouTube,
-                        TikTok, LinkedIn, and Twitter.</p>
-                    <p>We manage every step of influencer collaboration—from discovery and outreach to content creation
-                        and performance tracking. Whether you're looking to partner with micro-influencers, nano
-                        influencers, or celebrity influencers, we match your brand with the right voices to maximize
-                        engagement, credibility, and ROI.</p>
-                    <p>From viral Instagram reels to compelling YouTube content produced in tandem with our <a
-                            href="/video-production"
-                            style="color: var(--accent-color, #ffbf00); text-decoration: underline; font-weight: 600;">brand
-                            film production in Bangalore</a>, our influencer marketing services
-                        transform brand messages into relatable stories that resonate with communities, drive
-                        conversions, and build lasting brand loyalty.</p>
+    <!-- Strategic Influencer Intro Bento -->
+    <section class="apple-inf-section apple-inf-section--alt">
+        <div class="apple-inf-container">
+            <div class="apple-inf-intro-panel">
+                <div class="apple-inf-intro-copy">
+                    <span class="apple-inf-eyebrow">Full-Stack Creator Studio</span>
+                    <h2>Strategic Influencer Marketing That <span class="apple-inf-accent">Drives Results</span></h2>
+                    <p class="lead-copy">
+                        At Paaru Studio-Media, we are a full-stack influencer marketing agency that puts data and creativity to work. We understand the pulse of platforms like Instagram, YouTube, TikTok, LinkedIn, and Twitter.
+                    </p>
+                    <p>
+                        We manage every step of influencer collaboration — from discovery and outreach to content creation and performance tracking. Whether you're looking to partner with micro-influencers, nano influencers, or celebrity influencers, we match your brand with the right voices to maximize engagement, credibility, and ROI.
+                    </p>
+                    <p>
+                        From viral Instagram reels to compelling YouTube content produced in tandem with our <a href="/video-production">brand film production in Bangalore</a>, our influencer marketing services transform brand messages into relatable stories that resonate with communities, drive conversions, and build lasting brand loyalty.
+                    </p>
+                    <div style="margin-top: 24px;">
+                        <a href="/portfolio" class="apple-inf-btn-primary">View Portfolio →</a>
+                    </div>
                 </div>
-                <div class="ecommerce-image">
+                <div class="apple-inf-intro-media">
                     <picture>
-                            <source srcset="im_1_optimized-480w.webp 480w, im_1_optimized-800w.webp 800w, im_1_optimized.webp 1920w" type="image/webp" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 1920px">
-                            <img loading="lazy" decoding="async" src="im_1_optimized.webp"
-                                alt="Influencer Marketing Services" width="400" height="267" srcset="im_1_optimized-480w.webp 480w, im_1_optimized-800w.webp 800w, im_1_optimized.webp 1920w" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 400px">
-                        </picture>
+                        <source srcset="im_1_optimized-480w.webp 480w, im_1_optimized-800w.webp 800w, im_1_optimized.webp 1920w" type="image/webp" sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 900px">
+                        <img loading="lazy" decoding="async" src="im_1_optimized.webp" alt="Influencer Marketing Services at Paaru Studio-Media Bangalore" width="800" height="534">
+                    </picture>
                 </div>
-            </div>
-            <div style="text-align:center; margin-top:32px;">
-                <a href="/portfolio" class="cta-btn">View Portfolio</a>
             </div>
         </div>
     </section>
 
-    <div class="section-divider"></div>
-
     <!-- Featured Campaigns: Marico Parachute & Sugarfit -->
-    <section class="services-detail" style="padding: 100px 0; background: var(--secondary-bg);">
-        <div class="container">
-            <div class="section-header">
-                <h2>Featured <span class="gradient-text">Campaign Spotlights</span></h2>
-                <div class="underline"></div>
-                <p style="max-width: 720px; margin: 0 auto; color: var(--text-secondary);">
+    <section id="spotlights" class="apple-inf-section apple-inf-section--glow">
+        <div class="apple-inf-container">
+            <div class="apple-inf-header">
+                <span class="apple-inf-eyebrow">Proven Brand Collaborations</span>
+                <h2 class="apple-inf-title">Featured <span class="apple-inf-accent">Campaign Spotlights</span></h2>
+                <p class="apple-inf-sub">
                     Explore how Paaru Studio-Media pairs iconic consumer brands with top creators to drive high-impact reels, viral reach, and measurable brand affinity.
                 </p>
             </div>
 
             <!-- Campaign 1: Marico - Parachute Advansed Hair Oil -->
             <div id="marico-hair-oil" class="campaign-spotlight-item">
-                <!-- Video Embed (9:16 vertical Short) -->
                 <div class="campaign-video-holder">
                     <div class="campaign-video-frame">
                         <div class="yt-lite" data-yt-id="04ATXcrh5rc" data-yt-title="Marico - Parachute Advansed Hair Oil — Influencer Campaign by Paaru Studio-Media"><img src="https://i.ytimg.com/vi/04ATXcrh5rc/hqdefault.jpg" alt="Marico - Parachute Advansed Hair Oil — Influencer Campaign by Paaru Studio-Media" width="480" height="360" loading="lazy" decoding="async"><button type="button" class="yt-lite-play" aria-label="Play video: Marico - Parachute Advansed Hair Oil — Influencer Campaign by Paaru Studio-Media"></button></div>
                     </div>
                 </div>
-
-                <!-- Campaign Article -->
                 <div class="campaign-info">
                     <div class="campaign-badge">
                         <span class="campaign-badge-dot"></span>
                         <span class="campaign-badge-text">Marico Campaign Spotlight</span>
                     </div>
-
-                    <h3 class="campaign-title">
-                        Marico - Parachute Advansed Hair Oil
-                    </h3>
-
+                    <h3 class="campaign-title">Marico - Parachute Advansed Hair Oil</h3>
                     <div class="campaign-tags">
-                        <span class="campaign-tag">🧴 Hair Nourishment</span>
-                        <span class="campaign-tag">📱 Instagram Reels</span>
-                        <span class="campaign-tag">✨ Creator Storytelling</span>
-                        <span class="campaign-tag">🥥 FMCG &amp; Personal Care</span>
+                        <span class="campaign-tag">Hair Nourishment</span>
+                        <span class="campaign-tag">Instagram Reels</span>
+                        <span class="campaign-tag">Creator Storytelling</span>
+                        <span class="campaign-tag">FMCG &amp; Personal Care</span>
                     </div>
-
                     <p class="campaign-desc">
                         Paaru Studio-Media collaborated with Marico to produce a high-impact influencer marketing campaign for the iconic Parachute Advansed Hair Oil. Partnering with top beauty, lifestyle, and regional creators, we designed authentic daily hair care routines highlighting deep coconut nourishment, healthy shine, and effortless styling. Guided by tailor-made creative briefs, creators produced unscripted, highly relatable short-form reels that connected emotionally with viewers. The campaign generated exceptional reach across Instagram Reels and YouTube Shorts, fostering authentic peer recommendations and strengthening brand preference among digital-first consumers.
                     </p>
-
-                    <a href="/get-started" class="cta-btn" style="display: inline-block;">Start Your Campaign</a>
+                    <a href="/get-started" class="apple-inf-btn-primary">Start Your Campaign →</a>
                 </div>
             </div>
 
             <!-- Campaign 2: Parachute Advansed Aloe Vera Hair Oil -->
             <div id="parachute-aloe-vera" class="campaign-spotlight-item reverse">
-                <!-- Video Embed (9:16 vertical Short) -->
                 <div class="campaign-video-holder">
                     <div class="campaign-video-frame">
                         <div class="yt-lite" data-yt-id="Uufeh7aYOGM" data-yt-title="Parachute Advansed Aloe Vera Hair Oil — Influencer Campaign by Paaru Studio-Media"><img src="https://i.ytimg.com/vi/Uufeh7aYOGM/hqdefault.jpg" alt="Parachute Advansed Aloe Vera Hair Oil — Influencer Campaign by Paaru Studio-Media" width="480" height="360" loading="lazy" decoding="async"><button type="button" class="yt-lite-play" aria-label="Play video: Parachute Advansed Aloe Vera Hair Oil — Influencer Campaign by Paaru Studio-Media"></button></div>
                     </div>
                 </div>
-
-                <!-- Campaign Article -->
                 <div class="campaign-info">
                     <div class="campaign-badge">
                         <span class="campaign-badge-dot"></span>
                         <span class="campaign-badge-text">Marico Campaign Spotlight</span>
                     </div>
-
-                    <h3 class="campaign-title">
-                        Parachute Advansed Aloe Vera Hair Oil
-                    </h3>
-
+                    <h3 class="campaign-title">Parachute Advansed Aloe Vera Hair Oil</h3>
                     <div class="campaign-tags">
-                        <span class="campaign-tag">🌿 Aloe Vera Enriched</span>
-                        <span class="campaign-tag">📱 Instagram Reels</span>
-                        <span class="campaign-tag">💧 Feather-Light Conditioning</span>
-                        <span class="campaign-tag">✨ Creator Collaboration</span>
+                        <span class="campaign-tag">Aloe Vera Enriched</span>
+                        <span class="campaign-tag">Instagram Reels</span>
+                        <span class="campaign-tag">Feather-Light Conditioning</span>
+                        <span class="campaign-tag">Creator Collaboration</span>
                     </div>
-
                     <p class="campaign-desc">
                         To drive engagement for Parachute Advansed Aloe Vera Hair Oil, Paaru Studio-Media orchestrated a tailored creator campaign highlighting its light, non-sticky nourishment. We partnered with prominent fashion, beauty, and college lifestyle influencers to showcase how the soothing infusion of aloe vera combined with coconut oil delivers silky, tangle-free hair ready for any occasion. Dynamic before-and-after reels, effortless open-hair styling demos, and relatable touchpoints drove viral views across social feeds. The campaign elevated product consideration and proved how strategic influencer alignment turns daily hair routines into compelling visual content.
                     </p>
-
-                    <a href="/get-started" class="cta-btn" style="display: inline-block;">Start Your Campaign</a>
+                    <a href="/get-started" class="apple-inf-btn-primary">Start Your Campaign →</a>
                 </div>
             </div>
 
             <!-- Campaign 3: Sugarfit New Protein Powder Launch -->
             <div id="sugarfit-campaign" class="campaign-spotlight-item">
-                <!-- Video Embed (9:16 vertical Short) -->
                 <div class="campaign-video-holder">
                     <div class="campaign-video-frame">
                         <div class="yt-lite" data-yt-id="0lVvd4SeOUU" data-yt-title="Sugarfit New Protein Powder Launch — Influencer Campaign by Paaru Studio-Media"><img src="https://i.ytimg.com/vi/0lVvd4SeOUU/hqdefault.jpg" alt="Sugarfit New Protein Powder Launch — Influencer Campaign by Paaru Studio-Media" width="480" height="360" loading="lazy" decoding="async"><button type="button" class="yt-lite-play" aria-label="Play video: Sugarfit New Protein Powder Launch — Influencer Campaign by Paaru Studio-Media"></button></div>
                     </div>
                 </div>
-
-                <!-- Campaign Article -->
                 <div class="campaign-info">
                     <div class="campaign-badge">
                         <span class="campaign-badge-dot"></span>
                         <span class="campaign-badge-text">Sugarfit Campaign Spotlight</span>
                     </div>
-
-                    <h3 class="campaign-title">
-                        Sugarfit New Protein Powder Launch — Influencer Campaign
-                    </h3>
-
+                    <h3 class="campaign-title">Sugarfit New Protein Powder Launch — Influencer Campaign</h3>
                     <div class="campaign-tags">
-                        <span class="campaign-tag">📦 Product Launch</span>
-                        <span class="campaign-tag">📱 Instagram Reels</span>
-                        <span class="campaign-tag">🏋️ Health &amp; Wellness</span>
+                        <span class="campaign-tag">Product Launch</span>
+                        <span class="campaign-tag">Instagram Reels</span>
+                        <span class="campaign-tag">Health &amp; Wellness</span>
                     </div>
-
                     <p class="campaign-desc">
                         Paaru Studio-Media partnered with a leading influencer marketing agency to power the launch of Sugarfit's new protein powder — an innovative health supplement designed for fitness-conscious consumers seeking a cleaner, smarter nutrition solution. For this campaign, we curated a select network of fitness and lifestyle creators whose authentic content style perfectly aligned with Sugarfit's brand values of transparency, performance, and wellbeing. Each creator received a tailored campaign brief, ensuring their storytelling felt natural and persuasive rather than promotional. The resulting short-form content drove exceptional reach across Instagram Reels and YouTube Shorts, sparking conversations among health communities and translating into measurable product awareness and direct conversions.
                     </p>
-
-                    <a href="/get-started" class="cta-btn" style="display: inline-block;">Start Your Campaign</a>
+                    <a href="/get-started" class="apple-inf-btn-primary">Start Your Campaign →</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="section-divider"></div>
-
-    <!-- Our Influencers Section -->
-    <section class="services-overview" style="padding: 100px 0; background: var(--secondary-bg);">
-        <div class="container">
-            <div class="section-header">
-                <h2>Our Influencers</h2>
-                <div class="underline"></div>
+    <!-- Our Influencers Roster (4x3 Balanced Apple Bento Grid) -->
+    <section id="creators" class="apple-inf-section apple-inf-section--alt">
+        <div class="apple-inf-container">
+            <div class="apple-inf-header">
+                <span class="apple-inf-eyebrow">Verified Talent Roster</span>
+                <h2 class="apple-inf-title">Our <span class="apple-inf-accent">Influencers</span></h2>
+                <p class="apple-inf-sub">Vetted regional and national creators across lifestyle, comedy, beauty, tech, and food delivering genuine community reach.</p>
             </div>
 
-            <div class="influencers-grid"
-                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px;">
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_1.webp" alt="Influencer 1"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="446">
+            <div class="apple-creators-grid">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_1.webp" alt="Raghu Gowda — Digital Creator" width="400" height="446">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Raghu Gowda</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator| Followers - 778K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Raghu Gowda</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>778K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_2.webp" alt="Influencer 2"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="440">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_2.webp" alt="Yashwanth M K — Digital Creator" width="400" height="440">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Yashwanth M K</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 580K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Yashwanth M K</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>580K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_3.webp" alt="Influencer 3"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="449">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_3.webp" alt="Shivu Ng — Digital Creator" width="400" height="449">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Shivu Ng</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 201K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Shivu Ng</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>201K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_4.webp" alt="Influencer 4"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="400">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_4.webp" alt="Chetan Marambeed — Digital Creator" width="400" height="400">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Chetan Marambeed</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 221K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Chetan Marambeed</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>221K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_5.webp" alt="Influencer 5"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="400">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_5.webp" alt="Sumit Sankoji — Digital Creator" width="400" height="400">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Sumit _ Sankoji</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 440K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Sumit _ Sankoji</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>440K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_6.webp" alt="Influencer 6"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="449">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_6.webp" alt="Akshay Narayan — Digital Creator" width="400" height="449">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Akshay Narayan</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 151K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Akshay Narayan</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>151K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_7.webp" alt="Influencer 7"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="484">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_7.webp" alt="Deepak — Digital Creator" width="400" height="484">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Deepak</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 97K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Deepak</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>97K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_8.webp" alt="Influencer 8"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="451">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_8.webp" alt="Bindu Gowda — Digital Creator" width="400" height="451">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Bindu Gowda</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 1.1M</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Bindu Gowda</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>1.1M Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_9.webp" alt="Influencer 9"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="400">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_9.webp" alt="varsha.kaveri — Digital Creator" width="400" height="400">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">varsha.kaveri</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 1M</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>varsha.kaveri</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>1M Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_10.webp" alt="Influencer 10"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="357">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_10.webp" alt="Pavan Krishna Rao Kulkarni — Digital Creator" width="400" height="357">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Pavan Krishna Rao
-                        Kulkarni</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 357K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Pavan Krishna Rao Kulkarni</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>357K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_11.webp" alt="Influencer 11"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="433">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_11.webp" alt="Krishna Jorapur — Digital Creator" width="400" height="433">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Krishna Jorapur</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 416K</p>
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Krishna Jorapur</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>416K Followers</strong></span>
+                    </div>
+                </article>
 
-                <div class="influencer-item" style="text-align: center;">
-                    <div class="influencer-image"
-                        style="width: 100%; aspect-ratio: 1; background: var(--card-bg); border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 2px solid #2a2a2a;">
-                        <img loading="lazy" decoding="async" src="influencer_12.webp" alt="Influencer 12"
-                            style="width: 100%; height: 100%; object-fit: cover;" width="400" height="400">
+                <article class="apple-creator-card">
+                    <div class="apple-creator-photo">
+                        <img loading="lazy" decoding="async" src="influencer_12.webp" alt="Srishti Jahagirdar — Digital Creator" width="400" height="400">
                     </div>
-                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--text-primary);">Srishti Jahagirdar</h3>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Digital Creator | Followers - 255K
-                </div>
+                    <div class="apple-creator-meta">
+                        <h3>Srishti Jahagirdar</h3>
+                        <span class="apple-creator-followers">Digital Creator · <strong>255K Followers</strong></span>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
-
-    <div class="section-divider"></div>
 
     <!-- Why Choose Paaru Studio-Media -->
-    <section class="services-overview why-choose-reveal" style="padding: 100px 0; background: var(--primary-bg);">
-        <div class="container">
-            <div class="section-header">
-                <h2>Why Choose <span style="color: #ffbf00;">Paaru Studio-Media</span> for Influencer Marketing</h2>
-                <div class="underline"></div>
+    <section class="apple-inf-section">
+        <div class="apple-inf-container">
+            <div class="apple-inf-header">
+                <span class="apple-inf-eyebrow">The Paaru Difference</span>
+                <h2 class="apple-inf-title">Why Choose <span class="apple-inf-accent">Paaru Studio-Media</span> for Influencer Marketing</h2>
+                <p class="apple-inf-sub">End-to-end creator vetting, script direction, ASCI compliance, and transparent performance reporting under one roof.</p>
             </div>
 
-            <div class="services-grid stagger-animation">
-                <div class="service-item card-hover card-reveal">
-                    <!-- Yellow Overlay -->
-                    <div class="card-yellow-overlay">
-                        <div class="card-overlay-content">
-                            <div class="card-overlay-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <circle cx="12" cy="12" r="6"></circle>
-                                    <circle cx="12" cy="12" r="2"></circle>
-                                </svg>
-                            </div>
-                            <div class="card-more-text">
-                                <span>more</span>
-                                <div class="card-arrow-down">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <polyline points="6 9 12 15 18 9"></polyline>
-                                    </svg>
-                                </div>
-                            </div>
+            <div class="apple-inf-bento-4">
+                <article class="apple-inf-glass-card">
+                    <div class="apple-inf-card-top">
+                        <div class="apple-inf-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
                         </div>
+                        <span class="apple-inf-card-num">01</span>
                     </div>
-                    <!-- Content -->
-                    <div class="card-content-layer">
-                        <div class="service-icon pulse-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <circle cx="12" cy="12" r="6"></circle>
-                                <circle cx="12" cy="12" r="2"></circle>
-                            </svg>
-                        </div>
-                        <h3>Expert-Led Strategy</h3>
-                        <p>Data-driven influencer marketing strategies that put creativity to work. We understand
-                            platform dynamics and know how to make brands stand out through curated content and creator
-                            collaborations.</p>
-                    </div>
-                </div>
+                    <h3>Expert-Led Strategy</h3>
+                    <p>Data-driven influencer marketing strategies that put creativity to work. We understand platform dynamics and make brands stand out through curated creator collaborations.</p>
+                </article>
 
-                <div class="service-item card-hover card-reveal">
-                    <!-- Yellow Overlay -->
-                    <div class="card-yellow-overlay">
-                        <div class="card-overlay-content">
-                            <div class="card-overlay-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="9" cy="7" r="4"></circle>
-                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                </svg>
-                            </div>
-                            <div class="card-more-text">
-                                <span>more</span>
-                                <div class="card-arrow-down">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <polyline points="6 9 12 15 18 9"></polyline>
-                                    </svg>
-                                </div>
-                            </div>
+                <article class="apple-inf-glass-card">
+                    <div class="apple-inf-card-top">
+                        <div class="apple-inf-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         </div>
+                        <span class="apple-inf-card-num">02</span>
                     </div>
-                    <!-- Content -->
-                    <div class="card-content-layer">
-                        <div class="service-icon pulse-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                        </div>
-                        <h3>Seamless Collaboration</h3>
-                        <p>We manage every step from Instagram reels to YouTube shorts. From briefing to publishing, we
-                            handle micro influencers to celebrity endorsements aligned with your brand goals.</p>
-                    </div>
-                </div>
+                    <h3>Seamless Collaboration</h3>
+                    <p>We manage every step from Instagram reels to YouTube shorts. From briefing to publishing, we handle micro influencers to celebrity endorsements aligned with your brand goals.</p>
+                </article>
 
-                <div class="service-item card-hover card-reveal">
-                    <!-- Yellow Overlay -->
-                    <div class="card-yellow-overlay">
-                        <div class="card-overlay-content">
-                            <div class="card-overlay-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18"></path>
-                                    <path d="m19 9-5 5-4-4-3 3"></path>
-                                    <circle cx="20" cy="8" r="2"></circle>
-                                </svg>
-                            </div>
-                            <div class="card-more-text">
-                                <span>more</span>
-                                <div class="card-arrow-down">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <polyline points="6 9 12 15 18 9"></polyline>
-                                    </svg>
-                                </div>
-                            </div>
+                <article class="apple-inf-glass-card">
+                    <div class="apple-inf-card-top">
+                        <div class="apple-inf-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path><circle cx="20" cy="8" r="2"></circle></svg>
                         </div>
+                        <span class="apple-inf-card-num">03</span>
                     </div>
-                    <!-- Content -->
-                    <div class="card-content-layer">
-                        <div class="service-icon pulse-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                <path d="M3 3v18h18"></path>
-                                <path d="m19 9-5 5-4-4-3 3"></path>
-                                <circle cx="20" cy="8" r="2"></circle>
-                            </svg>
-                        </div>
-                        <h3>Proven Frameworks</h3>
-                        <p>Our blueprint blends audience analytics with trend forecasting. We build strategies around
-                            creator demographics, engagement ratios, and content style for high-impact results.</p>
-                    </div>
-                </div>
+                    <h3>Proven Frameworks</h3>
+                    <p>Our blueprint blends audience analytics with trend forecasting. We build strategies around creator demographics, engagement ratios, and content style for high-impact results.</p>
+                </article>
 
-                <div class="service-item card-hover card-reveal">
-                    <!-- Yellow Overlay -->
-                    <div class="card-yellow-overlay">
-                        <div class="card-overlay-content">
-                            <div class="card-overlay-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18"></path>
-                                    <path d="M18 17V9"></path>
-                                    <path d="M13 17V5"></path>
-                                    <path d="M8 17v-3"></path>
-                                </svg>
-                            </div>
-                            <div class="card-more-text">
-                                <span>more</span>
-                                <div class="card-arrow-down">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <polyline points="6 9 12 15 18 9"></polyline>
-                                    </svg>
-                                </div>
-                            </div>
+                <article class="apple-inf-glass-card">
+                    <div class="apple-inf-card-top">
+                        <div class="apple-inf-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
                         </div>
+                        <span class="apple-inf-card-num">04</span>
                     </div>
-                    <!-- Content -->
-                    <div class="card-content-layer">
-                        <div class="service-icon pulse-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                <path d="M3 3v18h18"></path>
-                                <path d="M18 17V9"></path>
-                                <path d="M13 17V5"></path>
-                                <path d="M8 17v-3"></path>
-                            </svg>
-                        </div>
-                        <h3>Transparent Reporting</h3>
-                        <p>Crystal-clear dashboards tracking reach, watch time, clicks, and sales. Real-time insights
-                            let us refine activations for maximum ROI with continuous optimization.</p>
-                    </div>
-                </div>
+                    <h3>Transparent Reporting</h3>
+                    <p>Crystal-clear dashboards tracking reach, watch time, clicks, and sales. Real-time insights let us refine activations for maximum ROI with continuous optimization.</p>
+                </article>
             </div>
         </div>
     </section>
-
-    <div class="section-divider"></div>
 
     <!-- Benefits Section -->
-    <section class="services-detail process-section" style="padding: 100px 0; background: var(--secondary-bg);">
-        <div class="container">
-            <div class="section-header">
-                <h2>Benefits of Our Influencer Marketing Services</h2>
-                <div class="underline"></div>
-            </div>
-            <div class="steps-container">
-                <div class="step-item step-gradient-1">
-                    <div class="step-content">
-                        <div class="step-number">01</div>
-                        <h3>Authentic Brand Storytelling</h3>
-                        <p>Influencers speak the language of their communities. By leveraging our network, you gain
-                            access to trusted voices that turn brand messages into relatable stories, boosting
-                            credibility and shareability.</p>
-                    </div>
-                </div>
-                <div class="step-item step-gradient-2">
-                    <div class="step-content">
-                        <div class="step-number">02</div>
-                        <h3>Rapid Reach & Growth</h3>
-                        <p>One high-impact post can earn more impressions than months of organic effort. Strategic
-                            influencer marketing spikes brand awareness, follower growth, and engagement metrics in
-                            days, not quarters.</p>
-                    </div>
-                </div>
-                <div class="step-item step-gradient-3">
-                    <div class="step-content">
-                        <div class="step-number">03</div>
-                        <h3>Full-Funnel Impact</h3>
-                        <p>Influencer content drives both discovery and direct sales with precision tracking links,
-                            promo codes, and platform-native shopping tools. Our funnels turn virality into conversions.
-                        </p>
-                    </div>
-                </div>
-                <div class="step-item step-gradient-4">
-                    <div class="step-content">
-                        <div class="step-number">04</div>
-                        <h3>Cost-Effective Assets</h3>
-                        <p>Content created by influencers outlasts the campaign period. Repurpose influencer reels,
-                            shorts, and carousels across ads, email, and platforms to drive maximum lifetime ROI.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- Services Section -->
-    <section class="services-overview" style="padding: 100px 0; background: var(--primary-bg);">
-        <div class="container">
-            <div class="section-header">
-                <h2>Our Influencer Marketing Services</h2>
-                <div class="underline"></div>
-                <p style="max-width: 800px; margin: 0 auto; color: var(--text-secondary);">From discovery to performance
-                    tracking, we offer comprehensive influencer marketing solutions</p>
+    <section class="apple-inf-section apple-inf-section--alt">
+        <div class="apple-inf-container">
+            <div class="apple-inf-header">
+                <span class="apple-inf-eyebrow">Creator Impact</span>
+                <h2 class="apple-inf-title">Benefits of Our <span class="apple-inf-accent">Influencer Marketing</span> Services</h2>
             </div>
 
-            <div class="services-grid">
-                <div class="service-item">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </svg>
+            <div class="apple-inf-bento-4">
+                <article class="apple-inf-glass-card">
+                    <div class="apple-inf-card-top">
+                        <div class="apple-inf-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </div>
+                        <span class="apple-inf-card-num">01</span>
                     </div>
-                    <h3>Influencer Discovery & Outreach</h3>
-                    <p>We identify the right creators who align with your industry, target audience, and campaign goals.
-                        Our network includes micro, nano, and celebrity influencers selected for engagement and trust.
-                    </p>
-                </div>
+                    <h3>Authentic Brand Storytelling</h3>
+                    <p>Influencers speak the language of their communities. Leverage trusted voices that turn brand messages into relatable stories, boosting credibility and shareability.</p>
+                </article>
 
-                <div class="service-item">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                            <path d="M7 2v20"></path>
-                            <path d="M17 2v20"></path>
-                            <path d="M2 12h20"></path>
-                            <path d="M2 7h5"></path>
-                            <path d="M2 17h5"></path>
-                            <path d="M17 17h5"></path>
-                            <path d="M17 7h5"></path>
-                        </svg>
+                <article class="apple-inf-glass-card">
+                    <div class="apple-inf-card-top">
+                        <div class="apple-inf-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <span class="apple-inf-card-num">02</span>
                     </div>
-                    <h3>Brand Influencer Campaigns</h3>
-                    <p>Compelling campaigns that tell your brand's story across reels, shorts, and carousels.
-                        Goal-driven and fully managed, collaborating with Instagram, YouTube, and Facebook creators.</p>
-                </div>
+                    <h3>Rapid Reach &amp; Growth</h3>
+                    <p>One high-impact creator reel can earn more impressions than months of organic effort, spiking brand awareness and engagement in days rather than quarters.</p>
+                </article>
 
-                <div class="service-item">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-                            <path d="M2 12h20"></path>
-                        </svg>
+                <article class="apple-inf-glass-card">
+                    <div class="apple-inf-card-top">
+                        <div class="apple-inf-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <span class="apple-inf-card-num">03</span>
                     </div>
-                    <h3>Cross-Platform Collaboration</h3>
-                    <p>We activate influencers where your audience engages. From TikTok creators to LinkedIn
-                        influencers, we align your message with each platform's unique voice for maximum reach.</p>
-                </div>
+                    <h3>Full-Funnel Impact</h3>
+                    <p>Influencer content drives both discovery and direct sales with UTM tracking links, promo codes, and native shopping tools that turn virality into conversions.</p>
+                </article>
 
-                <div class="service-item">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <path d="M3 3v18h18"></path>
-                            <path d="m19 9-5 5-4-4-3 3"></path>
-                            <circle cx="20" cy="8" r="2"></circle>
-                        </svg>
+                <article class="apple-inf-glass-card">
+                    <div class="apple-inf-card-top">
+                        <div class="apple-inf-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                        </div>
+                        <span class="apple-inf-card-num">04</span>
                     </div>
-                    <h3>Performance Tracking</h3>
-                    <p>We track engagement rate, clicks, leads, and sales to measure real value. With strategic paid
-                        amplification, we transform top posts into scalable branded ads.</p>
-                </div>
-
-                <div class="service-item">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M16.5 7.5h.01"></path>
-                        </svg>
-                    </div>
-                    <h3>Instagram Influencer Marketing</h3>
-                    <p>Leverage Instagram with creative reels, stories, and posts that drive engagement. We connect you
-                        with influencers who authentically represent your brand values.</p>
-                </div>
-
-                <div class="service-item">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-                        </svg>
-                    </div>
-                    <h3>YouTube Creator Partnerships</h3>
-                    <p>Build long-form trust through YouTube collaborations. From product reviews to branded content
-                        series, we partner with creators who educate, entertain, and convert.</p>
-                </div>
-
-                <div class="service-item">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
-                    </div>
-                    <h3>Micro & Nano Campaigns</h3>
-                    <p>We specialize in micro and nano influencer campaigns that deliver highly engaged niche audiences
-                        with authentic connections at a fraction of celebrity partnership costs.</p>
-                </div>
-
-                <div class="service-item">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                    </div>
-                    <h3>Celebrity Management</h3>
-                    <p>For maximum reach and brand prestige, we facilitate celebrity influencer partnerships. From
-                        contract negotiation to campaign execution, we manage every detail.</p>
-                </div>
+                    <h3>Cost-Effective Assets</h3>
+                    <p>Creator assets outlast the campaign period. Repurpose influencer reels, shorts, and carousels across Meta Partnership Ads, email, and landing pages for lifetime ROI.</p>
+                </article>
             </div>
         </div>
     </section>
 
-    <div class="section-divider"></div>
+    <!-- Services Section (8-Card Apple Bento Grid) -->
+    <section id="services" class="apple-inf-section apple-inf-section--glow">
+        <div class="apple-inf-container">
+            <div class="apple-inf-header">
+                <span class="apple-inf-eyebrow">End-to-End Execution</span>
+                <h2 class="apple-inf-title">Our <span class="apple-inf-accent">Influencer Marketing</span> Services</h2>
+                <p class="apple-inf-sub">From discovery and contracting to paid Partnership Ads boosting, we handle every phase of creator growth.</p>
+            </div>
 
-    <!-- Influencer Network Form -->
-    <section class="influencer-section">
-        <div class="container">
-            <div class="influencer-content">
-                <div class="influencer-text">
-                    <!-- Influencer network image inserted by request -->
-                    <div class="influencer-image-wrap" style="text-align:center;margin-bottom:18px;">
-                        <img loading="lazy" decoding="async" src="influencer_network_pic.webp" alt="Influencer Network"
-                            class="influencer-image" width="400" height="266">
+            <div class="services-bento-grid">
+                <article class="service-bento-card">
+                    <div>
+                        <span class="card-badge">Vetting</span>
+                        <h3>Influencer Discovery &amp; Outreach</h3>
+                        <p>We identify the right creators aligned with your industry, audience demographics, and campaign goals across micro, nano, and celebrity tiers.</p>
+                        <ul>
+                            <li>Engagement &amp; fake-follower audit</li>
+                            <li>Audience geo &amp; age verification</li>
+                            <li>Commercial rate negotiation</li>
+                        </ul>
                     </div>
+                    <a href="/get-started" class="card-btn">Start Discovery →</a>
+                </article>
+
+                <article class="service-bento-card">
+                    <div>
+                        <span class="card-badge">Campaigns</span>
+                        <h3>Brand Influencer Campaigns</h3>
+                        <p>Compelling campaigns telling your brand's story across reels, shorts, and carousels with Instagram, YouTube, and Facebook creators.</p>
+                        <ul>
+                            <li>Custom creative scripts &amp; briefs</li>
+                            <li>Pre-publish quality approvals</li>
+                            <li>ASCI compliance management</li>
+                        </ul>
+                    </div>
+                    <a href="/get-started" class="card-btn">Plan Campaign →</a>
+                </article>
+
+                <article class="service-bento-card">
+                    <div>
+                        <span class="card-badge">Omnichannel</span>
+                        <h3>Cross-Platform Collaboration</h3>
+                        <p>Activate creators where your buyers spend time — matching each channel's native format from Reels and Shorts to LinkedIn thought leadership.</p>
+                        <ul>
+                            <li>Instagram Reels &amp; Stories</li>
+                            <li>YouTube long-form &amp; Shorts</li>
+                            <li>LinkedIn B2B creator posts</li>
+                        </ul>
+                    </div>
+                    <a href="/get-started" class="card-btn">Explore Formats →</a>
+                </article>
+
+                <article class="service-bento-card">
+                    <div>
+                        <span class="card-badge">Attribution</span>
+                        <h3>Performance Tracking</h3>
+                        <p>Track engagement rate, clicks, promo conversions, and sales — then boost top-performing creator reels through Meta Partnership Ads.</p>
+                        <ul>
+                            <li>Custom UTMs &amp; creator codes</li>
+                            <li>Whitelisted Partnership Ads</li>
+                            <li>Post-campaign ROI reporting</li>
+                        </ul>
+                    </div>
+                    <a href="/performance-marketing" class="card-btn">Boost With Paid Ads →</a>
+                </article>
+
+                <article class="service-bento-card">
+                    <div>
+                        <span class="card-badge">Reels &amp; Stories</span>
+                        <h3>Instagram Influencer Marketing</h3>
+                        <p>Leverage Instagram with thumb-stopping reels, link stickers, and creator collaborations that authentically represent your brand.</p>
+                        <ul>
+                            <li>Product seeding &amp; unboxings</li>
+                            <li>Collab post tagging</li>
+                            <li>Trending audio &amp; edits</li>
+                        </ul>
+                    </div>
+                    <a href="/social-media-marketing" class="card-btn">Explore Instagram →</a>
+                </article>
+
+                <article class="service-bento-card">
+                    <div>
+                        <span class="card-badge">Deep Consideration</span>
+                        <h3>YouTube Creator Partnerships</h3>
+                        <p>Build long-form purchase trust through detailed YouTube reviews, tutorials, and branded integrations that educate and convert.</p>
+                        <ul>
+                            <li>Dedicated reviews &amp; integrations</li>
+                            <li>High-retention storytelling</li>
+                            <li>Evergreen search visibility</li>
+                        </ul>
+                    </div>
+                    <a href="/video-production" class="card-btn">Explore YouTube →</a>
+                </article>
+
+                <article class="service-bento-card">
+                    <div>
+                        <span class="card-badge">High Efficiency</span>
+                        <h3>Micro &amp; Nano Campaigns</h3>
+                        <p>Hyper-targeted micro (50K–250K) and nano (10K–50K) cohorts delivering authentic niche trust at superior cost efficiency.</p>
+                        <ul>
+                            <li>Regional language cohorts</li>
+                            <li>Scalable UGC asset volume</li>
+                            <li>Barter &amp; paid hybrids</li>
+                        </ul>
+                    </div>
+                    <a href="/get-started" class="card-btn">Launch Cohort →</a>
+                </article>
+
+                <article class="service-bento-card">
+                    <div>
+                        <span class="card-badge">Mass Reach</span>
+                        <h3>Celebrity Management</h3>
+                        <p>Facilitate celebrity &amp; macro talent partnerships for major brand launches — handling licensing, usage rights, and studio production.</p>
+                        <ul>
+                            <li>Talent sourcing &amp; contracts</li>
+                            <li>Usage &amp; exclusivity terms</li>
+                            <li>In-house studio shoot day</li>
+                        </ul>
+                    </div>
+                    <a href="/get-started" class="card-btn">Inquire Talent →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Our Influencer Network Form -->
+    <section id="join-network" class="apple-inf-section apple-inf-section--alt">
+        <div class="apple-inf-container">
+            <div class="apple-network-panel">
+                <div class="apple-network-info">
+                    <div class="apple-network-media">
+                        <img loading="lazy" decoding="async" src="influencer_network_pic.webp" alt="Paaru Studio-Media Creator &amp; Influencer Network" width="400" height="266">
+                    </div>
+                    <span class="apple-inf-eyebrow">For Content Creators</span>
                     <h2>Join Our Influencer Network</h2>
-                    <p>Are you an influencer looking to collaborate with brands? Join our network and get access to
-                        exclusive campaigns and opportunities.</p>
-                    <ul class="benefits-list">
+                    <p>Are you a creator looking to collaborate with fast-growing D2C and enterprise brands? Join our vetted creator roster for priority paid campaigns.</p>
+                    <ul class="apple-network-perks">
                         <li>✓ Exclusive Brand Collaborations</li>
                         <li>✓ Competitive Compensation</li>
                         <li>✓ Professional Support</li>
                         <li>✓ Creative Freedom</li>
                     </ul>
                 </div>
-                <div class="influencer-form">
-                    <!-- Scoped form styles to avoid changing page body -->
-                    <style>
-                        /* Compact two-column influencer form - scoped */
-                        .influencer-form .form-wrapper {
-                            display: flex;
-                            justify-content: center;
-                        }
 
-                        .influencer-form form {
-                            background-color: #333232;
-                            border-radius: 10px;
-                            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-                            max-width: 720px;
-                            width: 100%;
-                            padding: 18px;
-                            box-sizing: border-box;
-                            font-family: inherit;
-                            color: var(--text-primary, #fff);
-                        }
-
-                        .influencer-form h3 {
-                            text-align: center;
-                            margin: 6px 0 12px;
-                            font-size: 18px;
-                        }
-
-                        .influencer-form .grid {
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            gap: 10px 12px;
-                        }
-
-                        .influencer-form .full-width {
-                            grid-column: 1 / -1;
-                        }
-
-                        .influencer-form label {
-                            display: block;
-                            font-weight: 600;
-                            font-size: 13px;
-                            margin-bottom: 6px;
-                            color: var(--text-secondary, #ddd);
-                        }
-
-                        .influencer-form input,
-                        .influencer-form select,
-                        .influencer-form textarea {
-                            width: 100%;
-                            padding: 8px 10px;
-                            border: 1px solid rgba(255, 255, 255, 0.08);
-                            border-radius: 6px;
-                            background: rgba(255, 255, 255, 0.02);
-                            color: inherit;
-                            box-sizing: border-box;
-                            font-size: 14px;
-                        }
-
-                        .influencer-form textarea {
-                            min-height: 84px;
-                            resize: vertical;
-                        }
-
-                        .influencer-form .actions {
-                            margin-top: 10px;
-                        }
-
-                        .influencer-form button {
-                            width: 100%;
-                            background: linear-gradient(90deg, var(--gradient-start, #ffdd00), var(--gradient-end, #ff9a00));
-                            color: #111;
-                            border: 0;
-                            padding: 10px;
-                            border-radius: 8px;
-                            cursor: pointer;
-                            font-weight: 700;
-                            font-size: 14px;
-                        }
-
-                        .influencer-form button:active {
-                            transform: translateY(1px);
-                        }
-
-                        .influencer-form .error {
-                            color: #ffd033;
-                            font-size: 12px;
-                            margin-top: 6px;
-                            display: none;
-                        }
-
-                        @media (max-width:720px) {
-                            .influencer-form form {
-                                padding: 14px;
-                            }
-
-                            .influencer-form .grid {
-                                grid-template-columns: 1fr;
-                                gap: 8px;
-                            }
-                        }
-                    </style>
-
-                    <div class="form-wrapper">
-                        <form id="signupForm" action="https://formspree.io/f/mblzqbjr" method="POST" novalidate>
-                            <h3>Sign Up Now</h3>
-
-                            <div class="grid">
-                                <div>
-                                    <label for="fullName">Full Name</label>
-                                    <input type="text" id="fullName" name="Full Name" placeholder="Full name" required>
-                                    <span class="error" id="nameError">Please enter your full name.</span>
-                                </div>
-
-                                <div>
-                                    <label for="email">Email</label>
-                                    <input type="email" id="email" name="Email" placeholder="you@example.com" required autocomplete="email">
-                                    <span class="error" id="emailError">Please enter a valid email address.</span>
-                                </div>
-
-                                <div>
-                                    <label for="phone">Phone</label>
-                                    <input type="tel" id="phone" name="Phone Number" placeholder="Phone"
-                                        pattern="[0-9]{10,15}" required autocomplete="tel">
-                                    <span class="error" id="phoneError">Please enter a valid phone number.</span>
-                                </div>
-
-                                <div>
-                                    <label for="gender">Gender</label>
-                                    <select id="gender" name="Gender" required>
-                                        <option value="">Select</option>
-                                        <option>Female</option>
-                                        <option>Male</option>
-                                        <option>Non-binary</option>
-                                        <option>Prefer not to say</option>
-                                    </select>
-                                    <span class="error" id="genderError">Please select your gender.</span>
-                                </div>
-
-                                <div>
-                                    <label for="platform">Platform</label>
-                                    <select id="platform" name="Platform" required>
-                                        <option value="">Select</option>
-                                        <option>Instagram</option>
-                                        <option>Facebook</option>
-                                        <option>Twitter (X)</option>
-                                        <option>LinkedIn</option>
-                                        <option>Snapchat</option>
-                                        <option>YouTube</option>
-                                        <option>Other</option>
-                                    </select>
-                                    <span class="error" id="platformError">Please select a platform.</span>
-                                </div>
-
-                                <div>
-                                    <label for="profile">Profile Link</label>
-                                    <input type="url" id="profile" name="Profile Link" placeholder="https://" required>
-                                    <span class="error" id="profileError">Please enter a valid profile URL.</span>
-                                </div>
-
-                                <div>
-                                    <label for="followers">Followers</label>
-                                    <input type="number" id="followers" name="Followers Count" placeholder="e.g. 12000"
-                                        min="1" required>
-                                    <span class="error" id="followersError">Please enter a valid follower count.</span>
-                                </div>
-
-                                <div>
-                                    <label for="state">State</label>
-                                    <input type="text" id="state" name="State" placeholder="State" required>
-                                    <span class="error" id="stateError">Please enter your state.</span>
-                                </div>
-
-                                <div>
-                                    <label for="category">Category</label>
-                                    <input type="text" id="category" name="Category" placeholder="e.g. Fashion, Food"
-                                        required>
-                                    <span class="error" id="categoryError">Please enter your category.</span>
-                                </div>
-
-                                <div class="full-width">
-                                    <label for="message">Message</label>
-                                    <textarea id="message" name="Message" rows="3" placeholder="A short message..."
-                                        required></textarea>
-                                    <span class="error" id="messageError">Please enter a message.</span>
-                                </div>
-
-                                <div class="full-width actions">
-                                    <button type="submit">JOIN THE NETWORK</button>
-                                </div>
+                <div class="apple-network-form-card">
+                    <form id="signupForm" action="https://formspree.io/f/mblzqbjr" method="POST" novalidate>
+                        <h3>Creator Sign Up</h3>
+                        <div class="grid">
+                            <div>
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="Full Name" placeholder="Full name" required>
+                                <span class="error" id="nameError">Please enter your full name.</span>
                             </div>
-                        </form>
-                    </div>
 
+                            <div>
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="Email" placeholder="you@example.com" required autocomplete="email">
+                                <span class="error" id="emailError">Please enter a valid email address.</span>
+                            </div>
+
+                            <div>
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" name="Phone Number" placeholder="Phone" pattern="[0-9]{10,15}" required autocomplete="tel">
+                                <span class="error" id="phoneError">Please enter a valid phone number.</span>
+                            </div>
+
+                            <div>
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="Gender" required>
+                                    <option value="">Select</option>
+                                    <option>Female</option>
+                                    <option>Male</option>
+                                    <option>Non-binary</option>
+                                    <option>Prefer not to say</option>
+                                </select>
+                                <span class="error" id="genderError">Please select your gender.</span>
+                            </div>
+
+                            <div>
+                                <label for="platform">Platform</label>
+                                <select id="platform" name="Platform" required>
+                                    <option value="">Select</option>
+                                    <option>Instagram</option>
+                                    <option>Facebook</option>
+                                    <option>Twitter (X)</option>
+                                    <option>LinkedIn</option>
+                                    <option>Snapchat</option>
+                                    <option>YouTube</option>
+                                    <option>Other</option>
+                                </select>
+                                <span class="error" id="platformError">Please select a platform.</span>
+                            </div>
+
+                            <div>
+                                <label for="profile">Profile Link</label>
+                                <input type="url" id="profile" name="Profile Link" placeholder="https://" required>
+                                <span class="error" id="profileError">Please enter a valid profile URL.</span>
+                            </div>
+
+                            <div>
+                                <label for="followers">Followers</label>
+                                <input type="number" id="followers" name="Followers Count" placeholder="e.g. 12000" min="1" required>
+                                <span class="error" id="followersError">Please enter a valid follower count.</span>
+                            </div>
+
+                            <div>
+                                <label for="state">State</label>
+                                <input type="text" id="state" name="State" placeholder="State" required>
+                                <span class="error" id="stateError">Please enter your state.</span>
+                            </div>
+
+                            <div class="full-width">
+                                <label for="category">Category</label>
+                                <input type="text" id="category" name="Category" placeholder="e.g. Fashion, Food, Tech" required>
+                                <span class="error" id="categoryError">Please enter your category.</span>
+                            </div>
+
+                            <div class="full-width">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="Message" rows="3" placeholder="Tell us about your content &amp; past brand collaborations..." required></textarea>
+                                <span class="error" id="messageError">Please enter a message.</span>
+                            </div>
+
+                            <div class="full-width actions">
+                                <button type="submit">JOIN THE NETWORK →</button>
+                            </div>
+                        </div>
+                    </form>
                     <script>
                         (function () {
                             var form = document.getElementById('signupForm');
@@ -2008,7 +2705,6 @@
                                     if (!error) return;
                                     if (condition) { error.style.display = 'block'; isValid = false; } else { error.style.display = 'none'; }
                                 }
-
                                 var fullName = document.getElementById('fullName').value.trim();
                                 var email = document.getElementById('email').value.trim();
                                 var phone = document.getElementById('phone').value.trim();
@@ -2031,7 +2727,7 @@
                                 showError('categoryError', category === '');
                                 showError('messageError', message === '');
 
-                                if (!isValid) { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                                if (!isValid) { event.preventDefault(); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
                             });
                         })();
                     </script>
@@ -2040,18 +2736,70 @@
         </div>
     </section>
 
+    <!-- Frequently Asked Questions -->
+    <section id="faq" class="apple-inf-section">
+        <div class="apple-inf-container">
+            <div class="apple-inf-header">
+                <span class="apple-inf-eyebrow">Questions &amp; Answers</span>
+                <h2 class="apple-inf-title">Frequently Asked Questions</h2>
+                <p class="apple-inf-sub">Everything brands ask about creator vetting, tiers, contracts, ASCI compliance, and Partnership Ads boosting.</p>
+            </div>
 
-    <div class="section-divider"></div>
+            <div class="apple-inf-faq-list">
+                <details class="apple-inf-faq-item" open>
+                    <summary class="apple-inf-faq-trigger">
+                        <span>How do you select and vet influencers in Bangalore and across India?</span>
+                        <span class="apple-inf-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-inf-faq-body">
+                        We evaluate creators through deep data analysis: real engagement ratios, audience demographics, follower location distribution, comment sentiment, and historical brand sponsorship performance.
+                    </div>
+                </details>
 
-    <!-- CTA Section -->
-    <section class="contact-callout full-bleed" style="padding: 80px 0;">
-        <div class="container">
-            <div class="callout-inner">
-                <div>
-                    <h2>Ready to Amplify Your Brand?</h2>
-                    <p>Partner with authentic voices and drive real results for your business.</p>
+                <details class="apple-inf-faq-item">
+                    <summary class="apple-inf-faq-trigger">
+                        <span>Which tiers of content creators do you work with?</span>
+                        <span class="apple-inf-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-inf-faq-body">
+                        We manage campaigns across all creator tiers: hyper-niche nano creators (10k-50k) for grassroots credibility, micro-influencers (50k-250k) for high engagement, and macro/celebrity talents for mass market awareness.
+                    </div>
+                </details>
+
+                <details class="apple-inf-faq-item">
+                    <summary class="apple-inf-faq-trigger">
+                        <span>Do you manage creator briefing, contracts, and deliverable approvals?</span>
+                        <span class="apple-inf-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-inf-faq-body">
+                        Yes. Our Bangalore agency handles the complete influencer lifecycle: negotiating deliverables, drafting watertight usage agreements, creative storyboarding, pre-post QC, and ASCI compliance disclosure adherence.
+                    </div>
+                </details>
+
+                <details class="apple-inf-faq-item">
+                    <summary class="apple-inf-faq-trigger">
+                        <span>Can influencer content be boosted through paid advertising (Partnership Ads)?</span>
+                        <span class="apple-inf-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-inf-faq-body">
+                        Yes, we secure paid advertising licensing rights so your brand can run Meta Partnership Ads and YouTube Ads directly through creator handles, combining organic trust with targeted paid precision.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio CTA Section -->
+    <section class="apple-inf-cta-section">
+        <div class="apple-inf-container">
+            <div class="apple-inf-cta-card">
+                <span class="apple-inf-eyebrow">Launch Creator Campaigns</span>
+                <h2>Ready to Amplify Your Brand?</h2>
+                <p>Partner with authentic voices, cohesive campaign briefs, and measurable paid amplification that drives real business growth.</p>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
+                    <a href="/get-started" class="apple-inf-btn-primary">Get Started Today →</a>
+                    <a href="/contact" class="apple-inf-btn-glass">Talk to Campaign Strategist</a>
                 </div>
-                <a href="/get-started" class="hero-cta">Get Started Today</a>
             </div>
         </div>
     </section>

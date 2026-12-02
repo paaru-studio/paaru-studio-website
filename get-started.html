@@ -880,6 +880,8 @@
     </noscript>
     <link rel="stylesheet" href="custom-overrides.min.css?v=20261201">
     <link rel="preload" href="popup-form.min.css" as="style" onload="this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="popup-form.min.css">
     </noscript>
 
     <script type="application/ld+json">
@@ -1016,7 +1018,7 @@
     <link rel="dns-prefetch" href="https://connect.facebook.net">
 </head>
 
-<body id="top" class="services-page">
+<body id="top" class="services-page apple-gs-page">
 
         <!-- Navigation -->
     <nav class="navbar">
@@ -1064,14 +1066,21 @@
                                     <p>Boost your online sales with tailored e-commerce strategies.</p>
                                 </div>
                             </a>
-                            <a href="/performance-marketing" class="mega-menu-item">
-                                <img loading="lazy" decoding="async" src="pm_1.webp" alt="Digital Marketing" width="120"
-                                    height="68" srcset="pm_1-480w.webp 480w, pm_1-800w.webp 800w, pm_1.webp 1920w" sizes="120px">
-                                <div class="mega-item-content">
-                                    <h4>Digital Marketing</h4>
-                                    <p>Data-driven performance and social media campaigns.</p>
+                            <div class="mega-menu-item mega-menu-item-cluster">
+                                <a href="/performance-marketing" class="mega-item-head">
+                                    <img loading="lazy" decoding="async" src="pm_1.webp" alt="Digital Marketing" width="120"
+                                        height="68" srcset="pm_1-480w.webp 480w, pm_1-800w.webp 800w, pm_1.webp 1920w" sizes="120px">
+                                    <div class="mega-item-content">
+                                        <h4>Digital Marketing</h4>
+                                        <p>Data-driven performance and social media campaigns.</p>
+                                    </div>
+                                </a>
+                                <div class="mega-sublinks-list">
+                                    <a href="/performance-marketing" class="mega-sublink">Performance Marketing</a>
+                                    <a href="/social-media-marketing" class="mega-sublink">Social Media Marketing</a>
+                                    <a href="/influencer-marketing" class="mega-sublink">Influencer Marketing</a>
                                 </div>
-                            </a>
+                            </div>
                             <a href="/media-offerings" class="mega-menu-item">
                                 <img loading="lazy" decoding="async" src="OOH_banner.webp"
                                     alt="Offline Marketing (OOH/DOOH)" width="120" height="90" srcset="OOH_banner-480w.webp 480w, OOH_banner-800w.webp 800w, OOH_banner.webp 1170w" sizes="120px">
@@ -1088,9 +1097,6 @@
                                 class="dropdown-arrow">▾</span></a>
                         <div class="nav-dropdown-menu">
                             <a href="/media-offerings">Media Offerings (OOH &amp; DOOH)</a>
-                            <a href="/performance-marketing">Performance Marketing</a>
-                            <a href="/social-media-marketing">Social Media Marketing</a>
-                            <a href="/influencer-marketing">Influencer Marketing</a>
                         </div>
                     </div>
                     <a href="/portfolio">Portfolio</a>
@@ -1105,157 +1111,799 @@
     </nav>
     <div class="mobile-nav-backdrop" aria-hidden="true"></div>
 
-    <!-- Page Header -->
-    <section class="page-hero">
-        <div class="container">
-            <nav class="ps-breadcrumb" aria-label="Breadcrumb"
-                style="margin-bottom:20px;font-size:14px;color:var(--text-secondary,#9ca3af);display:flex;justify-content:center;align-items:center;">
-                <ol
-                    style="list-style:none;list-style-type:none;padding:0;margin:0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;">
-                    <li><a href="/" style="color:var(--text-secondary,#9ca3af);text-decoration:none;">Home</a></li>
-                    <li aria-current="page" style="color:var(--accent-color,#ffbf00);font-weight:600;">Get Started</li>
+    <!-- Page Styles: Apple Pro Studio Get Started Redesign -->
+    <style id="apple-get-started-css">
+        body.apple-gs-page {
+            background: #050507 !important;
+            color: #ffffff !important;
+        }
+
+        .apple-gs-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .apple-gs-accent {
+            background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 58%, #e5a900 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .apple-gs-eyebrow {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 20px;
+        }
+
+        .apple-gs-eyebrow::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffbf00;
+            box-shadow: 0 0 10px rgba(255, 191, 0, 0.85);
+            flex-shrink: 0;
+        }
+
+        .apple-gs-eyebrow ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: none;
+            letter-spacing: 0.02em;
+        }
+
+        .apple-gs-eyebrow a {
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .apple-gs-eyebrow a:hover {
+            color: #ffffff;
+        }
+
+        .apple-gs-eyebrow .sep {
+            opacity: 0.35;
+        }
+
+        .apple-gs-eyebrow .curr {
+            color: #ffbf00;
+        }
+
+        /* 1. Apple Centered Compact Hero */
+        .page-hero.apple-gs-hero {
+            padding: 142px 0 64px !important;
+            background: radial-gradient(ellipse 68% 58% at 50% 10%, rgba(255, 191, 0, 0.13) 0%, transparent 72%), #050507 !important;
+            text-align: center !important;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .page-hero.apple-gs-hero::before,
+        .page-hero.apple-gs-hero::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        .page-hero.apple-gs-hero .page-title {
+            font-size: clamp(36px, 5vw, 60px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.036em !important;
+            line-height: 1.07 !important;
+            color: #ffffff !important;
+            margin: 0 auto 16px !important;
+            max-width: 880px;
+            text-transform: none !important;
+        }
+
+        .page-hero.apple-gs-hero .page-title::after {
+            display: none !important;
+        }
+
+        .page-hero.apple-gs-hero .page-subtitle {
+            font-size: clamp(16px, 1.45vw, 19px) !important;
+            color: rgba(255, 255, 255, 0.74) !important;
+            max-width: 640px !important;
+            margin: 0 auto 28px !important;
+            line-height: 1.6 !important;
+        }
+
+        .apple-gs-spec-strip {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding: 13px 26px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            backdrop-filter: blur(16px);
+        }
+
+        .apple-gs-spec-item {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .apple-gs-spec-item strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .apple-gs-spec-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* 2. Get Started Split Grid */
+        .apple-gs-section {
+            padding: 84px 0 96px;
+            background: #050507;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .apple-gs-section--alt {
+            background: #08080b;
+        }
+
+        .apple-gs-section--glow {
+            background: radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 191, 0, 0.08), transparent 65%), #050507;
+        }
+
+        .apple-gs-split {
+            display: grid;
+            grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+            gap: 44px;
+            align-items: start;
+        }
+
+        .apple-gs-info h2 {
+            font-size: clamp(28px, 3.2vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.028em;
+            color: #ffffff;
+            margin: 0 0 14px;
+            line-height: 1.14;
+        }
+
+        .apple-gs-info > p {
+            font-size: 16px;
+            line-height: 1.68;
+            color: rgba(255, 255, 255, 0.74);
+            margin: 0 0 28px;
+        }
+
+        .apple-gs-value-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .apple-gs-value-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.095);
+            border-radius: 22px;
+            padding: 24px 22px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 38px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+        }
+
+        .apple-gs-value-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 191, 0, 0.42);
+        }
+
+        .apple-gs-value-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .apple-gs-value-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255, 191, 0, 0.12);
+            border: 1px solid rgba(255, 191, 0, 0.28);
+            color: #ffbf00;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .apple-gs-value-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .apple-gs-value-num {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.38);
+        }
+
+        .apple-gs-value-card h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .apple-gs-value-card p {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .apple-gs-direct-box {
+            padding: 20px 24px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .apple-gs-direct-box span {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .apple-gs-direct-box strong {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .apple-gs-direct-box a {
+            color: #ffbf00;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: rgba(255, 191, 0, 0.12);
+            border: 1px solid rgba(255, 191, 0, 0.3);
+        }
+
+        /* 3. Apple Dark Liquid Glass Inquiry Form Card */
+        .apple-gs-form-card {
+            background: rgba(14, 14, 18, 0.84) !important;
+            backdrop-filter: blur(28px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-radius: 28px !important;
+            padding: 36px 34px !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 32px 80px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        .apple-gs-form-card h3 {
+            margin: 0 0 6px !important;
+            font-size: 24px !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.025em !important;
+            color: #ffffff !important;
+        }
+
+        .apple-gs-form-sub {
+            margin: 0 0 22px;
+            font-size: 13.5px;
+            color: #ffbf00;
+            font-weight: 500;
+        }
+
+        .apple-gs-form-card .project-form {
+            background: transparent !important;
+            padding: 0 !important;
+        }
+
+        .apple-gs-form-card .project-form h4 {
+            margin: 18px 0 10px !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.1em !important;
+            text-transform: uppercase !important;
+            color: rgba(255, 255, 255, 0.56) !important;
+        }
+
+        .apple-gs-form-card .project-form h4:first-of-type {
+            margin-top: 0 !important;
+        }
+
+        .apple-gs-form-card .project-form .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .apple-gs-form-card .project-form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .apple-gs-form-card .project-form input:not([type="checkbox"]),
+        .apple-gs-form-card .project-form select,
+        .apple-gs-form-card .project-form textarea,
+        .apple-gs-form-card .project-form input:-webkit-autofill,
+        .apple-gs-form-card .project-form select:-webkit-autofill,
+        .apple-gs-form-card .project-form textarea:-webkit-autofill {
+            width: 100% !important;
+            padding: 12px 14px !important;
+            border-radius: 12px !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            font-size: 14px !important;
+            box-sizing: border-box !important;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+        }
+
+        .apple-gs-form-card .project-form input::placeholder,
+        .apple-gs-form-card .project-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.5) !important;
+            opacity: 1;
+        }
+
+        .apple-gs-form-card .project-form select option {
+            background: #141418 !important;
+            color: #ffffff !important;
+        }
+
+        .apple-gs-form-card .project-form input:not([type="checkbox"]):focus,
+        .apple-gs-form-card .project-form select:focus,
+        .apple-gs-form-card .project-form textarea:focus {
+            outline: none !important;
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 191, 0, 0.8) !important;
+            box-shadow: 0 0 0 3px rgba(255, 191, 0, 0.16) !important;
+        }
+
+        .apple-gs-form-card .project-form textarea {
+            min-height: 104px !important;
+            resize: vertical;
+        }
+
+        .apple-gs-form-card .checkbox-group {
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .apple-gs-form-card .checkbox-group label {
+            display: flex !important;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .apple-gs-form-card .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #ffbf00;
+            flex-shrink: 0;
+        }
+
+        .apple-gs-form-card .tnc-links {
+            margin-top: 6px;
+            padding-left: 26px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .apple-gs-form-card .tnc-links a {
+            color: #ffbf00;
+            text-decoration: none;
+        }
+
+        .apple-gs-form-card .tnc-links a:hover {
+            text-decoration: underline;
+        }
+
+        .apple-gs-form-card .project-form .cta-btn {
+            width: 100% !important;
+            padding: 14px 22px !important;
+            border-radius: 999px !important;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%) !important;
+            color: #09090b !important;
+            -webkit-text-fill-color: #09090b !important;
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.01em !important;
+            border: none !important;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28) !important;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
+        }
+
+        .apple-gs-form-card .project-form .cta-btn:hover {
+            transform: translateY(-2px) !important;
+            filter: brightness(1.04);
+            box-shadow: 0 14px 36px rgba(255, 191, 0, 0.38) !important;
+        }
+
+        /* 4. Headers, What Happens Next Steps & FAQ */
+        .apple-gs-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 48px;
+        }
+
+        .apple-gs-title {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: #ffffff;
+            margin: 0 0 14px;
+        }
+
+        .apple-gs-sub {
+            font-size: clamp(15.5px, 1.35vw, 18px);
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.72);
+            margin: 0 auto;
+        }
+
+        .apple-gs-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .apple-gs-step-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.095);
+            border-radius: 24px;
+            padding: 30px 24px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 44px rgba(0, 0, 0, 0.42);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+        }
+
+        .apple-gs-step-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 191, 0, 0.42);
+        }
+
+        .apple-gs-step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(255, 191, 0, 0.14);
+            border: 1px solid rgba(255, 191, 0, 0.32);
+            color: #ffbf00;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .apple-gs-step-card h3 {
+            margin: 0 0 10px;
+            font-size: 18.5px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .apple-gs-step-card p {
+            margin: 0;
+            font-size: 14.5px;
+            line-height: 1.62;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .apple-gs-faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .apple-gs-faq-item {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.018) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+
+        .apple-gs-faq-item[open],
+        .apple-gs-faq-item:hover {
+            border-color: rgba(255, 191, 0, 0.38);
+        }
+
+        .apple-gs-faq-trigger {
+            list-style: none;
+            cursor: pointer;
+            padding: 22px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 650;
+            letter-spacing: -0.015em;
+            line-height: 1.4;
+        }
+
+        .apple-gs-faq-trigger::-webkit-details-marker {
+            display: none;
+        }
+
+        .apple-gs-faq-plus {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffbf00;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .apple-gs-faq-item[open] .apple-gs-faq-plus {
+            transform: rotate(45deg);
+            background: rgba(255, 191, 0, 0.18);
+            border-color: rgba(255, 191, 0, 0.45);
+        }
+
+        .apple-gs-faq-body {
+            padding: 16px 26px 22px;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 15px;
+            line-height: 1.68;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .apple-gs-blog-band {
+            padding: 48px 24px;
+            background: #08080b;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .apple-gs-blog-callout {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 36px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .apple-gs-blog-copy {
+            max-width: 540px;
+        }
+
+        .apple-gs-blog-copy span {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #ffbf00;
+            margin-bottom: 8px;
+        }
+
+        .apple-gs-blog-copy h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+            font-weight: 750;
+            color: #ffffff;
+        }
+
+        .apple-gs-blog-copy p {
+            margin: 0;
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.68);
+            line-height: 1.6;
+        }
+
+        .apple-gs-btn-glass {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 26px;
+            border-radius: 999px;
+            background: rgba(255, 191, 0, 0.12);
+            border: 1px solid rgba(255, 191, 0, 0.34);
+            color: #ffbf00;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .apple-gs-btn-glass:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 191, 0, 0.2);
+        }
+
+        @media (max-width: 1024px) {
+            .apple-gs-split {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .apple-gs-steps-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-hero.apple-gs-hero {
+                padding: 112px 0 48px !important;
+            }
+            .apple-gs-section {
+                padding: 60px 0 72px;
+            }
+            .apple-gs-value-grid,
+            .apple-gs-steps-grid,
+            .apple-gs-form-card .project-form .grid {
+                grid-template-columns: 1fr;
+            }
+            .apple-gs-form-card {
+                padding: 24px 18px !important;
+                border-radius: 22px !important;
+            }
+            .apple-gs-blog-callout {
+                padding: 24px 20px;
+            }
+            .apple-gs-faq-trigger {
+                padding: 18px 20px;
+                font-size: 15.5px;
+            }
+            .apple-gs-faq-body {
+                padding: 14px 20px 18px;
+            }
+        }
+    </style>
+
+    <!-- Apple Compact Master Hero -->
+    <section class="page-hero apple-gs-hero">
+        <div class="apple-gs-container">
+            <nav class="apple-gs-eyebrow" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li class="sep" aria-hidden="true">/</li>
+                    <li class="curr" aria-current="page">Get Started</li>
                 </ol>
             </nav>
-            <h1 class="page-title">Start Your Project with <span class="gradient-text">Paaru Studio-Media</span></h1>
-            <p class="page-subtitle">Let's bring your creative vision to life</p>
+            <h1 class="page-title">Start Your Project with <span class="apple-gs-accent">Paaru Studio-Media</span></h1>
+            <p class="page-subtitle">Let's bring your creative vision to life — from broadcast films and ecommerce shoots to full-funnel campaigns.</p>
+            <div class="apple-gs-spec-strip">
+                <span class="apple-gs-spec-item"><strong>24-Hour</strong> Custom Proposal</span>
+                <span class="apple-gs-spec-dot" aria-hidden="true"></span>
+                <span class="apple-gs-spec-item"><strong>11+ Years</strong> Bengaluru Studio</span>
+                <span class="apple-gs-spec-dot" aria-hidden="true"></span>
+                <span class="apple-gs-spec-item"><strong>NDA Ready</strong> On Request</span>
+            </div>
         </div>
     </section>
 
-    <!-- Project Form -->
-    <section class="get-started-section">
-        <div class="container">
-            <div class="get-started-grid">
-                <div class="get-started-info">
+    <!-- Project Brief Split Grid -->
+    <section class="apple-gs-section">
+        <div class="apple-gs-container">
+            <div class="apple-gs-split">
+                <div class="apple-gs-info">
+                    <span class="apple-gs-eyebrow">Project Onboarding</span>
                     <h2>Start Your Project Today</h2>
-                    <p>Fill out the form and our team will get back to you within 24 hours with a customized proposal
-                        and quote for your project.</p>
+                    <p>Fill out the brief and our team will get back to you within 24 hours with a customized scope, timeline, and itemized quote for your project.</p>
 
-                    <div class="info-cards">
-                        <div class="info-card step-gradient-1">
-                            <div class="step-content">
-                                <div class="step-number">01</div>
-                                <div class="info-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                    </svg>
+                    <div class="apple-gs-value-grid">
+                        <article class="apple-gs-value-card">
+                            <div class="apple-gs-value-top">
+                                <div class="apple-gs-value-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                                 </div>
-                                <h3>Quick Response</h3>
-                                <p>Get a response within 24 hours</p>
+                                <span class="apple-gs-value-num">01</span>
                             </div>
-                        </div>
-                        <div class="info-card step-gradient-2">
-                            <div class="step-content">
-                                <div class="step-number">02</div>
-                                <div class="info-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                                    </svg>
+                            <h3>Quick Response</h3>
+                            <p>Get a response within 24 hours</p>
+                        </article>
+
+                        <article class="apple-gs-value-card">
+                            <div class="apple-gs-value-top">
+                                <div class="apple-gs-value-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
                                 </div>
-                                <h3>Professional Team</h3>
-                                <p>Work with experienced professionals</p>
+                                <span class="apple-gs-value-num">02</span>
                             </div>
-                        </div>
-                        <div class="info-card step-gradient-3">
-                            <div class="step-content">
-                                <div class="step-number">03</div>
-                                <div class="info-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <circle cx="12" cy="12" r="6"></circle>
-                                        <circle cx="12" cy="12" r="2"></circle>
-                                    </svg>
+                            <h3>Professional Team</h3>
+                            <p>Work with experienced specialists</p>
+                        </article>
+
+                        <article class="apple-gs-value-card">
+                            <div class="apple-gs-value-top">
+                                <div class="apple-gs-value-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
                                 </div>
-                                <h3>Custom Solutions</h3>
-                                <p>Tailored to your specific needs</p>
+                                <span class="apple-gs-value-num">03</span>
                             </div>
-                        </div>
-                        <div class="info-card step-gradient-4">
-                            <div class="step-content">
-                                <div class="step-number">04</div>
-                                <div class="info-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                                    </svg>
+                            <h3>Custom Solutions</h3>
+                            <p>Tailored to your specific goals</p>
+                        </article>
+
+                        <article class="apple-gs-value-card">
+                            <div class="apple-gs-value-top">
+                                <div class="apple-gs-value-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                                 </div>
-                                <h3>Competitive Pricing</h3>
-                                <p>Best value for your investment</p>
+                                <span class="apple-gs-value-num">04</span>
                             </div>
-                        </div>
+                            <h3>Competitive Pricing</h3>
+                            <p>Transparent, itemized investment</p>
+                        </article>
                     </div>
 
+                    <div class="apple-gs-direct-box">
+                        <div>
+                            <span>Prefer to speak directly with our producers?</span>
+                            <strong>+91 761 941 3241 · Bengaluru</strong>
+                        </div>
+                        <a href="tel:+917619413241">Call Studio →</a>
+                    </div>
                 </div>
 
-                <div class="project-form-card">
+                <div class="project-form-card apple-gs-form-card">
                     <h3>Project Inquiry Form</h3>
+                    <p class="apple-gs-form-sub">Share your requirements — itemized quote in 24 hours</p>
                     <form id="form" class="project-form" action="https://formspree.io/f/mblzqbjr" method="POST">
-                        <style>
-                            /* Compact project form - scoped to project-form */
-                            .project-form {
-                                background: transparent;
-                                padding: 8px;
-                                font-family: inherit;
-                            }
-
-                            .project-form h4 {
-                                margin: 6px 0 8px;
-                                font-size: 15px;
-                            }
-
-                            .project-form .grid {
-                                display: grid;
-                                grid-template-columns: 1fr 1fr;
-                                gap: 8px 12px;
-                            }
-
-                            .project-form .full-width {
-                                grid-column: 1 / -1;
-                            }
-
-                            .project-form input,
-                            .project-form select,
-                            .project-form textarea {
-                                width: 100%;
-                                padding: 8px 10px;
-                                border-radius: 6px;
-                                border: 1px solid rgba(0, 0, 0, 0.08);
-                                box-sizing: border-box;
-                                font-size: 14px;
-                            }
-
-                            .project-form textarea {
-                                min-height: 100px;
-                            }
-
-                            .project-form .checkbox-group {
-                                font-size: 13px;
-                            }
-
-                            .project-form .actions {
-                                margin-top: 8px;
-                            }
-
-                            .project-form .cta-btn {
-                                width: 100%;
-                                padding: 10px 12px;
-                                font-size: 14px;
-                            }
-
-                            @media (max-width:720px) {
-                                .project-form .grid {
-                                    grid-template-columns: 1fr;
-                                }
-                            }
-                        </style>
-
                         <h4>Personal Information</h4>
                         <div class="grid">
                             <div><input type="text" name="name" placeholder="Full Name *" required autocomplete="name"></div>
@@ -1267,7 +1915,8 @@
 
                         <h4>Project Details</h4>
                         <div class="grid">
-                            <div><select name="service_type" required>
+                            <div>
+                                <select name="service_type" required aria-label="Service Type">
                                     <option value="">Select Service Type *</option>
                                     <option value="video">Video Production</option>
                                     <option value="photography">Photography</option>
@@ -1278,9 +1927,11 @@
                                     <option value="podcast">Podcast Production</option>
                                     <option value="design">Design Services</option>
                                     <option value="multiple">Multiple Services</option>
-                                </select></div>
+                                </select>
+                            </div>
 
-                            <div><select name="budget" required>
+                            <div>
+                                <select name="budget" required aria-label="Project Budget">
                                     <option value="">Project Budget *</option>
                                     <option value="under-1l">Under ₹1 Lakh</option>
                                     <option value="1-5l">₹1-5 Lakhs</option>
@@ -1288,37 +1939,40 @@
                                     <option value="10-25l">₹10-25 Lakhs</option>
                                     <option value="25l-plus">₹25 Lakhs+</option>
                                     <option value="flexible">Flexible</option>
-                                </select></div>
+                                </select>
+                            </div>
 
-                            <div><select name="timeline" required>
+                            <div>
+                                <select name="timeline" required aria-label="Timeline">
                                     <option value="">Timeline *</option>
                                     <option value="urgent">Urgent (Within 1 week)</option>
                                     <option value="fast">Fast (1-2 weeks)</option>
                                     <option value="normal">Normal (2-4 weeks)</option>
                                     <option value="flexible">Flexible (1-2 months)</option>
                                     <option value="long">Long-term (2+ months)</option>
-                                </select></div>
-
-                            <div class="full-width"><textarea name="description"
-                                    placeholder="Project Description & Requirements *" rows="4" required></textarea>
+                                </select>
                             </div>
 
-
-                            <div><select name="source">
-                                    <option value="">Select Source</option>
+                            <div>
+                                <select name="source" aria-label="How did you find us">
+                                    <option value="">How did you find us?</option>
                                     <option value="google">Google Search</option>
                                     <option value="social">Social Media</option>
                                     <option value="referral">Referral</option>
                                     <option value="client">Previous Client</option>
                                     <option value="ads">Advertisement</option>
                                     <option value="other">Other</option>
-                                </select></div>
+                                </select>
+                            </div>
+
+                            <div class="full-width">
+                                <textarea name="description" placeholder="Project Description &amp; Requirements *" rows="4" required></textarea>
+                            </div>
 
                             <div class="full-width">
                                 <div class="checkbox-group">
-                                    <label style="display:block;"><input type="checkbox" name="agree" value="yes"
-                                            required> I agree to the Terms & Conditions and Privacy Policy</label>
-                                    <div class="tnc-links" style="margin-top:6px;font-size:13px">
+                                    <label><input type="checkbox" name="agree" value="yes" required> I agree to the Terms &amp; Conditions and Privacy Policy</label>
+                                    <div class="tnc-links">
                                         <a href="/privacy-policy">Terms &amp; Conditions</a>
                                         &nbsp;|&nbsp;
                                         <a href="/privacy-policy">Privacy Policy</a>
@@ -1326,8 +1980,9 @@
                                 </div>
                             </div>
 
-                            <div class="full-width actions"><button type="submit" class="cta-btn">SUBMIT PROJECT
-                                    INQUIRY</button></div>
+                            <div class="full-width actions">
+                                <button type="submit" class="cta-btn">Submit Project Inquiry →</button>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -1336,96 +1991,119 @@
     </section>
 
     <!-- What Happens Next -->
-    <section class="next-steps-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>WHAT HAPPENS NEXT?</h2>
-                <div class="underline"></div>
+    <section class="apple-gs-section apple-gs-section--alt">
+        <div class="apple-gs-container">
+            <div class="apple-gs-header">
+                <span class="apple-gs-eyebrow">Onboarding Process</span>
+                <h2 class="apple-gs-title">What Happens <span class="apple-gs-accent">Next?</span></h2>
+                <p class="apple-gs-sub">A clear, transparent workflow from initial brief submission to production kickoff.</p>
             </div>
-            <div class="steps-container">
-                <div class="step-item step-gradient-1">
-                    <div class="step-content">
-                        <div class="step-number">01</div>
-                        <h3>We Review Your Request</h3>
-                        <p>Our team reviews your project details and requirements within 24 hours.</p>
-                    </div>
-                </div>
-                <div class="step-item step-gradient-2">
-                    <div class="step-content">
-                        <div class="step-number">02</div>
-                        <h3>Initial Consultation</h3>
-                        <p>We schedule a call to discuss your project in detail and understand your goals.</p>
-                    </div>
-                </div>
-                <div class="step-item step-gradient-3">
-                    <div class="step-content">
-                        <div class="step-number">03</div>
-                        <h3>Proposal & Quote</h3>
-                        <p>Receive a detailed proposal with timeline, deliverables, and pricing.</p>
-                    </div>
-                </div>
-                <div class="step-item step-gradient-4">
-                    <div class="step-content">
-                        <div class="step-number">04</div>
-                        <h3>Project Kickoff</h3>
-                        <p>Once approved, we kick off the project and keep you updated throughout.</p>
-                    </div>
-                </div>
+            <div class="apple-gs-steps-grid">
+                <article class="apple-gs-step-card">
+                    <span class="apple-gs-step-badge">01</span>
+                    <h3>We Review Your Request</h3>
+                    <p>Our team reviews your project details and requirements within 24 hours.</p>
+                </article>
+                <article class="apple-gs-step-card">
+                    <span class="apple-gs-step-badge">02</span>
+                    <h3>Initial Consultation</h3>
+                    <p>We schedule a call to discuss your project in detail and align on goals.</p>
+                </article>
+                <article class="apple-gs-step-card">
+                    <span class="apple-gs-step-badge">03</span>
+                    <h3>Proposal &amp; Quote</h3>
+                    <p>Receive a detailed proposal with timeline, deliverables, and pricing.</p>
+                </article>
+                <article class="apple-gs-step-card">
+                    <span class="apple-gs-step-badge">04</span>
+                    <h3>Project Kickoff</h3>
+                    <p>Once approved, we kick off the project and keep you updated throughout.</p>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- FAQ Section -->
-    <section class="faq-section" id="faq">
-        <div class="container">
-            <div class="section-header">
-                <h2>FREQUENTLY ASKED QUESTIONS</h2>
-                <div class="underline"></div>
+    <section class="apple-gs-section apple-gs-section--glow" id="faq">
+        <div class="apple-gs-container">
+            <div class="apple-gs-header">
+                <span class="apple-gs-eyebrow">Questions &amp; Answers</span>
+                <h2 class="apple-gs-title">Frequently Asked <span class="apple-gs-accent">Questions</span></h2>
+                <p class="apple-gs-sub">Answers on timelines, milestone billing, revisions, NDAs, and expedited delivery.</p>
             </div>
-            <div class="faq-grid">
-                <div class="faq-item">
-                    <h3>How long does a typical project take?</h3>
-                    <p>Project timelines vary based on scope and complexity. Video production typically takes 2-4 weeks,
-                        while e-commerce photography can be completed in 1-2 weeks. We'll provide a detailed timeline in
-                        our proposal.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>What is your payment structure?</h3>
-                    <p>We typically work with a 50% advance payment and 50% upon project completion. For larger
-                        projects, we can discuss milestone-based payments.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Do you provide revisions?</h3>
-                    <p>Yes, we include a specified number of revisions in our proposals to ensure you're completely
-                        satisfied with the final deliverables.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Can you work with our existing brand guidelines?</h3>
-                    <p>Absolutely! We can work with your existing brand guidelines and assets to ensure consistency
-                        across all deliverables.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Do you sign NDAs?</h3>
-                    <p>Yes, we're happy to sign Non-Disclosure Agreements to protect your confidential information and
-                        intellectual property.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>What if I need rush delivery?</h3>
-                    <p>We can accommodate rush projects based on our current workload. Rush delivery may involve
-                        additional fees, which we'll discuss upfront.</p>
-                </div>
+            <div class="apple-gs-faq-list">
+                <details class="apple-gs-faq-item" open>
+                    <summary class="apple-gs-faq-trigger">
+                        <span>How long does a typical project take?</span>
+                        <span class="apple-gs-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-gs-faq-body">
+                        Project timelines vary based on scope and complexity. Video production typically takes 2–4 weeks, while e-commerce photography can be completed in 1–2 weeks. We'll provide a detailed timeline in our proposal.
+                    </div>
+                </details>
+
+                <details class="apple-gs-faq-item">
+                    <summary class="apple-gs-faq-trigger">
+                        <span>What is your payment structure?</span>
+                        <span class="apple-gs-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-gs-faq-body">
+                        We typically work with a 50% advance payment and 50% upon project completion. For larger projects, we can discuss milestone-based payments.
+                    </div>
+                </details>
+
+                <details class="apple-gs-faq-item">
+                    <summary class="apple-gs-faq-trigger">
+                        <span>Do you provide revisions?</span>
+                        <span class="apple-gs-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-gs-faq-body">
+                        Yes, we include a specified number of revisions in our proposals to ensure you're completely satisfied with the final deliverables.
+                    </div>
+                </details>
+
+                <details class="apple-gs-faq-item">
+                    <summary class="apple-gs-faq-trigger">
+                        <span>Can you work with our existing brand guidelines?</span>
+                        <span class="apple-gs-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-gs-faq-body">
+                        Absolutely! We can work with your existing brand guidelines and assets to ensure consistency across all deliverables.
+                    </div>
+                </details>
+
+                <details class="apple-gs-faq-item">
+                    <summary class="apple-gs-faq-trigger">
+                        <span>Do you sign NDAs?</span>
+                        <span class="apple-gs-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-gs-faq-body">
+                        Yes, we're happy to sign Non-Disclosure Agreements to protect your confidential information and intellectual property.
+                    </div>
+                </details>
+
+                <details class="apple-gs-faq-item">
+                    <summary class="apple-gs-faq-trigger">
+                        <span>What if I need rush delivery?</span>
+                        <span class="apple-gs-faq-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="apple-gs-faq-body">
+                        We can accommodate rush projects based on our current workload. Rush delivery may involve additional fees, which we'll discuss upfront.
+                    </div>
+                </details>
             </div>
         </div>
     </section>
 
-
     <!-- Related Blog Reading -->
-    <section style="padding: 40px 16px; background: #0a0a0a; border-top: 1px solid rgba(255,255,255,0.06);">
-        <div class="container" style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <span style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--accent-color, #ffbf00); text-transform: uppercase;">From Our Blog</span>
-            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin: 10px 0 12px;">Creative Agency vs Ad Agency: What's Right for Your Brand?</h3>
-            <p style="color: rgba(255,255,255,0.6); font-size: 15px; margin-bottom: 20px;">Understand the strategic differences and discover why brands in 2026 are choosing integrated creative partners.</p>
-            <a href="/blog-creative-agency-vs-ad-agency-trends" style="display: inline-block; padding: 12px 28px; border-radius: 999px; background: rgba(255,191,0,0.12); color: var(--accent-color, #ffbf00); text-decoration: none; font-weight: 700; font-size: 14px; border: 1px solid rgba(255,191,0,0.25);">Read: Creative Agency vs Ad Agency →</a>
+    <section class="apple-gs-blog-band">
+        <div class="apple-gs-blog-callout">
+            <div class="apple-gs-blog-copy">
+                <span>From Our Blog</span>
+                <h3>Creative Agency vs Ad Agency: What's Right for Your Brand?</h3>
+                <p>Understand the strategic differences and discover why brands in 2026 are choosing integrated creative partners.</p>
+            </div>
+            <a href="/blog-creative-agency-vs-ad-agency-trends" class="apple-gs-btn-glass">Read: Creative Agency vs Ad Agency →</a>
         </div>
     </section>
 
