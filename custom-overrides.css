@@ -4987,3 +4987,327 @@ select {
         border-radius: 22px;
     }
 }
+
+/* Customer Spotlight: @auram_jewellery (Shared by Home & Social Media Page) */
+.apple-smm-container {
+    width: 100%;
+    max-width: 1240px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+.apple-smm-accent {
+    background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 58%, #e5a900 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.apple-smm-eyebrow {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 20px;
+}
+
+.apple-smm-eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffbf00;
+    box-shadow: 0 0 10px rgba(255, 191, 0, 0.85);
+    flex-shrink: 0;
+}
+
+.apple-smm-section {
+    padding: 96px 0;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background: #050507;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.apple-smm-section--glow {
+    background: radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 191, 0, 0.08), transparent 65%), #050507;
+}
+
+.apple-smm-header {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 48px;
+}
+
+.apple-smm-title {
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #ffffff;
+    margin: 0 0 16px;
+}
+
+.apple-smm-sub {
+    font-size: clamp(15.5px, 1.35vw, 18px);
+    line-height: 1.66;
+    color: rgba(255, 255, 255, 0.72);
+    margin: 0 auto;
+}
+
+.apple-smm-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%);
+    color: #09090b;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 10px 28px rgba(255, 191, 0, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.apple-smm-btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 14px 36px rgba(255, 191, 0, 0.38);
+    color: #09090b;
+}
+
+.apple-smm-btn-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(12px);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.apple-smm-btn-glass:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 191, 0, 0.45);
+    color: #ffffff;
+}
+
+.apple-ig-profile-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 36px;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 28px 64px rgba(0, 0, 0, 0.5);
+    border-radius: 28px;
+    padding: 36px 40px;
+    margin-bottom: 36px;
+}
+
+.apple-ig-identity {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.apple-ig-avatar-ring {
+    width: 88px;
+    height: 88px;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd44d 0%, #f59e0b 50%, #ec4899 100%);
+    flex-shrink: 0;
+}
+
+.apple-ig-avatar-ring img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #0a0a0d;
+    border: 3px solid #08080b;
+    display: block;
+}
+
+.apple-ig-meta h3 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.apple-ig-handle-link {
+    color: #ffbf00;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 191, 0, 0.12);
+    border: 1px solid rgba(255, 191, 0, 0.3);
+    transition: background 0.2s ease;
+}
+
+.apple-ig-handle-link:hover {
+    background: rgba(255, 191, 0, 0.22);
+}
+
+.apple-ig-meta p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.74);
+}
+
+.apple-ig-scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.apple-ig-scope-chip {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.apple-ig-scope-chip strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.apple-ig-scope-chip span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.apple-smm-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.apple-creative-slot {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 42px rgba(0, 0, 0, 0.45);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.apple-creative-slot:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 191, 0, 0.45);
+}
+
+.apple-creative-embed {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0d0d11;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.apple-creative-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.apple-creative-slot-footer {
+    padding: 14px 6px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.apple-creative-slot-footer strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+@media (max-width: 1120px) {
+    .apple-smm-upload-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .apple-ig-profile-card {
+        grid-template-columns: 1fr;
+        padding: 32px 26px;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 640px) {
+    .apple-smm-section {
+        padding: 68px 0;
+    }
+    .apple-smm-container {
+        padding: 0 16px;
+    }
+    .apple-smm-title {
+        font-size: clamp(24px, 7vw, 34px);
+    }
+    .apple-ig-profile-card {
+        padding: 22px 18px;
+        border-radius: 22px;
+    }
+    .apple-smm-upload-grid,
+    .apple-ig-scope-grid {
+        grid-template-columns: 1fr;
+    }
+    .apple-ig-identity {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
