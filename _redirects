@@ -49,8 +49,8 @@ http://paarustudio.com/*       https://paarustudio.com/:splat  301!
 /services.html                           /video-production                        301!
 
 # Service subpath aliases
-/brand-film-production                   /video-production#brand-film-production       301!
-/ad-film-production                      /video-production#ad-film-production          301!
+/brand-film-production                   /films                                   301!
+/ad-film-production                      /films                                   301!
 
 # Image & Asset Renaming 301 Redirects
 /Auram%20Jewellery%20assets/*  /auram_jewellery_assets/:splat  301!
@@ -112,23 +112,23 @@ http://paarustudio.com/*       https://paarustudio.com/:splat  301!
 /Image%2001.webp  /image_01.webp  301!
 /Image\ 01.webp  /image_01.webp  301!
 /Image%2001.jpeg  /image_01.webp  301!
-/Image\ 01.webp  /image_01.webp  301!
+/Image\ 01.jpeg  /image_01.webp  301!
 /portfolio_pics/03%20(1).webp  /portfolio_pics/03_1.webp  301!
 /portfolio_pics/03%20%281%29.webp  /portfolio_pics/03_1.webp  301!
 /portfolio_pics/03\ (1).webp  /portfolio_pics/03_1.webp  301!
 /portfolio_pics/03%20(1).jpeg  /portfolio_pics/03_1.webp  301!
 /portfolio_pics/03%20%281%29.jpeg  /portfolio_pics/03_1.webp  301!
-/portfolio_pics/03\ (1).webp  /portfolio_pics/03_1.webp  301!
+/portfolio_pics/03\ (1).jpeg  /portfolio_pics/03_1.webp  301!
 /portfolio_pics/04%20(1).webp  /portfolio_pics/04_1.webp  301!
 /portfolio_pics/04%20%281%29.webp  /portfolio_pics/04_1.webp  301!
 /portfolio_pics/04\ (1).webp  /portfolio_pics/04_1.webp  301!
 /portfolio_pics/04%20(1).jpeg  /portfolio_pics/04_1.webp  301!
 /portfolio_pics/04%20%281%29.jpeg  /portfolio_pics/04_1.webp  301!
-/portfolio_pics/04\ (1).webp  /portfolio_pics/04_1.webp  301!
+/portfolio_pics/04\ (1).jpeg  /portfolio_pics/04_1.webp  301!
 /Cart%20Logo.webp  /cart_logo.webp  301!
 /Cart\ Logo.webp  /cart_logo.webp  301!
 /Cart%20Logo.png  /cart_logo.webp  301!
-/Cart\ Logo.webp  /cart_logo.webp  301!
+/Cart\ Logo.png  /cart_logo.webp  301!
 /Influencer%20Network%20Pic.webp  /influencer_network_pic.webp  301!
 /Influencer\ Network\ Pic.webp  /influencer_network_pic.webp  301!
 /Influencer%20Network%20Pic.png  /influencer_network_pic.webp  301!
@@ -144,23 +144,23 @@ http://paarustudio.com/*       https://paarustudio.com/:splat  301!
 /social%20media_01.webp  /social_media_01.webp  301!
 /social\ media_01.webp  /social_media_01.webp  301!
 /social%20media_01.jpg  /social_media_01.webp  301!
-/social\ media_01.webp  /social_media_01.webp  301!
+/social\ media_01.jpg  /social_media_01.webp  301!
 /social%20media_02.webp  /social_media_02.webp  301!
 /social\ media_02.webp  /social_media_02.webp  301!
 /social%20media_02.jpg  /social_media_02.webp  301!
-/social\ media_02.webp  /social_media_02.webp  301!
+/social\ media_02.jpg  /social_media_02.webp  301!
 /social%20media_03.webp  /social_media_03.webp  301!
 /social\ media_03.webp  /social_media_03.webp  301!
 /social%20media_03.jpg  /social_media_03.webp  301!
-/social\ media_03.webp  /social_media_03.webp  301!
+/social\ media_03.jpg  /social_media_03.webp  301!
 /social%20media_04.webp  /social_media_04.webp  301!
 /social\ media_04.webp  /social_media_04.webp  301!
 /social%20media_04.jpg  /social_media_04.webp  301!
-/social\ media_04.webp  /social_media_04.webp  301!
+/social\ media_04.jpg  /social_media_04.webp  301!
 /social%20media_05.webp  /social_media_05.webp  301!
 /social\ media_05.webp  /social_media_05.webp  301!
 /social%20media_05.jpg  /social_media_05.webp  301!
-/social\ media_05.webp  /social_media_05.webp  301!
+/social\ media_05.jpg  /social_media_05.webp  301!
 /Asset%201Ai%20Logo%20Web.webp  /asset_1_ai_logo_web.webp  301!
 /Asset\ 1Ai\ Logo\ Web.webp  /asset_1_ai_logo_web.webp  301!
 /Showreel_Paaru%20Studio%2001.mp4  /showreel_paaru_studio_01.mp4  301!

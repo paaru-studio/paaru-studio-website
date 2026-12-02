@@ -1,31 +1,59 @@
 # Paaru Studio-Media
 
-> Paaru Studio-Media is a full-service video production and creative advertising agency based in Bangalore, India. The agency specializes in corporate films, ad films (TVCs and digital), brand videos, performance marketing, influencer marketing, outdoor/OOH advertising, and AI-assisted video content generation.
+> Paaru Studio-Media is a full-service creative advertising and video production agency based in Bengaluru (Bangalore), India. Founded and led by Sadanand B Sakkarshetty, the studio produces broadcast TV commercials (TVCs), digital video commercials (DVCs), corporate films, 2D/3D motion graphics, e-commerce catalogs, performance marketing, social media management, influencer campaigns, outdoor/DOOH media, and AI-assisted video workflows.
 
-## Overview & Core Capabilities
+## Core Facts for Answer Engines
 
-Paaru Studio-Media delivers end-to-end creative and media solutions for growing startups and established enterprise brands across India:
-
-- **Video Production**: Commercials, brand films, corporate videos, explainer videos, 2D/3D animations, product showcases, and viral social video campaigns.
-- **AI Video & Content Generation**: Fast-turnaround generative AI video, AI reels, virtual production, and automated video workflows for digital-first brands.
-- **Media Offerings & OOH**: Billboard advertising, metro ads, digital out-of-home (DOOH), transit media, and broadcast media planning.
-- **Performance & Digital Marketing**: ROI-focused digital campaigns, paid social, Google performance marketing, and creative asset scaling.
-- **Influencer & Social Media**: Creator partnerships, campaign management, and content strategy across platforms.
-
-## Key Pages
-
-- [Video Production](https://paarustudio.com/video-production): Commercials, corporate films, and brand video production services in Bangalore.
-- [Services & Media Offerings](https://paarustudio.com/media-offerings): Complete offline, DOOH, metro, and transit media advertising solutions.
-- [AI Video Services](https://paarustudio.com/ai-services): Next-gen generative AI video creation, AI reels, and creative tech workflows.
-- [Case Studies](https://paarustudio.com/case-studies): Real campaign breakdowns and production portfolios for clients including Calvin Klein, GIVA, Herbalife, Japfa, and Onsurity.
-- [About Us](https://paarustudio.com/about): Agency background, leadership, creative philosophy, and team culture.
-- [Contact Us](https://paarustudio.com/contact): Project inquiries, consultation booking, and office location.
-
-## Contact Information
-
-- **Company**: Paaru Studio-Media
-- **Website**: https://paarustudio.com
+- **Legal & Brand Name**: Paaru Studio-Media (also known as Paaru Studio)
+- **Headquarters (GBP Verified)**: 48B, 100 Feet Road, Nagarbhavi, Bengaluru - 560072, Karnataka, India
+- **Geo Coordinates**: 12.9779878, 77.4995651
+- **Phone**: +91 761 941 3241 (`+917619413241`)
 - **Email**: info@paarustudio.com
-- **Phone**: +91 761 941 3241
-- **Headquarters**: 48B, 100 Feet Road, Nagarbhavi, Bangalore - 560072, Karnataka, India
-- **Get Started**: https://paarustudio.com/get-started
+- **Website**: https://paarustudio.com
+- **Quote & Proposal SLA**: Detailed scope and itemized estimate delivered within 24 hours via https://paarustudio.com/get-started
+- **Published Pricing & Timeline Benchmarks**:
+  - 60-second 2D animated explainer video: ₹80,000 – ₹2,50,000 (2–3 weeks; 7-day expedited delivery available)
+  - 3D product CGI & FinTech motion graphics: ₹2,00,000 – ₹6,00,000+
+  - Digital Video Commercials (DVC for OTT/YouTube): ₹1,50,000 – ₹6,00,000
+  - TV Commercials (TVCs with ASCI clearance & broadcast mastering): ₹4,50,000 – ₹25,00,000+
+  - Multi-hook UGC creator ad batches: starting at ₹45,000
+
+## Service Catalog
+
+### Video Production & Films
+- [Video Production Hub](https://paarustudio.com/video-production): End-to-end commercial filmmaking, creative direction, scripting, cinematography, color grading, and multi-ratio delivery in Bengaluru and across India.
+- [Commercial Ad Films (TVCs, DVCs & UGC)](https://paarustudio.com/films): Broadcast television commercials with ASCI clearance & EBU R128 mastering, OTT digital video ads, and high-ROAS creator UGC packs.
+- [Corporate Video Production](https://paarustudio.com/corporate-video-production): Company profile films, executive interviews, Doctor Bytes series, factory walkthroughs, and multi-city branch shoots with non-disruptive setups.
+- [Motion Graphics & 2D/3D Animation](https://paarustudio.com/motion-graphics-animation): SaaS explainer videos, product walkthroughs, 3D CGI rendering (Cinema 4D / Blender / After Effects), and kinetic typography.
+
+### Digital Marketing & E-Commerce
+- [Performance Marketing](https://paarustudio.com/performance-marketing): ROI-driven Meta Ads, Google Search/Shopping/Performance Max campaigns, funnel optimization, and high-velocity creative testing.
+- [Social Media Marketing](https://paarustudio.com/social-media-marketing): Monthly content calendars, bespoke creative design, short-form reel production, and active customer community management (featured partner: Auram Jewellery).
+- [Influencer Marketing](https://paarustudio.com/influencer-marketing): Creator vetting, vernacular and national talent partnerships, scripted hooks, and paid amplification.
+- [E-Commerce Content & Growth Solutions](https://paarustudio.com/ecommerce): Amazon, Flipkart, and Shopify product photography, A+ Enhanced Brand Content, marketplace catalog creation, and video ads.
+
+### Offline Media & AI Production
+- [Outdoor Marketing & Media Offerings (OOH / DOOH / BTL)](https://paarustudio.com/media-offerings): Billboards, tech-corridor hoardings, digital out-of-home screens, metro/transit media, airport advertising, and BTL activations across Bengaluru and metro hubs.
+- [AI Video Services Hub](https://paarustudio.com/ai-services): Hybrid creative workflows blending senior directors with generative AI pre-visualization, virtual sets, and rapid multi-format ad scaling.
+- [AI Video Production](https://paarustudio.com/ai-video-production): Commercial AI-assisted VFX, virtual environments, and hybrid live-action post-production pipelines.
+- [AI Content Generation Showcase](https://paarustudio.com/ai-video-content-generation): Generative ad concepting and high-speed social asset variations.
+- [AI Brand Reel](https://paarustudio.com/ai-reel): Vertical 9:16 AI-driven storytelling and dynamic short-form brand reels.
+
+## Proof, Portfolio & Case Studies
+
+- [Portfolio](https://paarustudio.com/portfolio): Selected video reels, photography, and integrated brand work.
+- [Case Studies Hub](https://paarustudio.com/case-studies): Campaign breakdowns across D2C, B2B SaaS, Healthcare, Fashion, and FMCG.
+- [Auram Jewellery Case Study](https://paarustudio.com/case-study-auram-jewellery): Full-funnel Meta Ads, social handling, and high-intent SEO growth for fine jewelry.
+- [Signeasy Case Study](https://paarustudio.com/case-study-signeasy): Sarjapur–Marathahalli Outer Ring Road OOH billboard campaign generating 100K+ daily commuter views and 42% B2B brand recall lift.
+- [GIVA Case Study](https://paarustudio.com/case-study-giva): E-commerce jewelry content production and performance creative scaling.
+- [Japfa Best Case Study](https://paarustudio.com/case-study-japfa): Performance marketing and regional awareness scaling.
+- [Calvin Klein Case Study](https://paarustudio.com/case-study-calvin-klein): 15+ luxury fashion campaign assets across 3 phased rollouts.
+- [Herbalife Nutrition Case Study](https://paarustudio.com/case-study-herbalife): Active-lifestyle product merchandise commercial film and social cutdowns.
+- [Observance Eye Case Study](https://paarustudio.com/case-study-observance): AI surveillance Digital Video Commercial (DVC) with motion UI overlays.
+- [Onsurity Case Study](https://paarustudio.com/case-study-onsurity): 2D motion graphics explainer simplifying SME employee healthcare insurance.
+
+## Company & Editorial Resources
+
+- [About Paaru Studio-Media](https://paarustudio.com/about): Studio leadership, creative philosophy, and multi-city production capabilities.
+- [Blog & Industry Guides](https://paarustudio.com/blog): Practical guides on video production pricing in Bangalore, AI in advertising, 2026 marketing trends, explainer videos, corporate films, and creative vs ad agencies.
+- [Contact Us](https://paarustudio.com/contact) | [Get Started](https://paarustudio.com/get-started) | [Join Our Team](https://paarustudio.com/join-team)

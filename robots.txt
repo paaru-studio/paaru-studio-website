@@ -1,5 +1,31 @@
 User-agent: *
 Allow: /
+Disallow: /seo-reports/
+Disallow: /scripts/
+Disallow: /paaru-studio-website/
+Disallow: /*.py$
+Disallow: /*.log$
+Disallow: /*.md$
 
+# AI Search & Answer Engines (Explicitly Permitted)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# LLM Summary: https://paarustudio.com/llms.txt
 Sitemap: https://paarustudio.com/sitemap.xml
 Sitemap: https://paarustudio.com/video-sitemap.xml

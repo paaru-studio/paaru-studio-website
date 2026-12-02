@@ -26,7 +26,7 @@
       <video:content_loc>https://www.youtube.com/watch?v=uLb9N7Otl0o</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/uLb9N7Otl0o</video:player_loc>
       <video:duration>46</video:duration>
-      <video:publication_date>2025-11-02T22:38:37+08:00</video:publication_date>
+      <video:publication_date>2025-11-02T20:08:37+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
@@ -41,7 +41,7 @@
       <video:content_loc>https://www.youtube.com/watch?v=5lbewrubBSg</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/5lbewrubBSg</video:player_loc>
       <video:duration>232</video:duration>
-      <video:publication_date>2026-12-02T01:06:19-08:00</video:publication_date>
+      <video:publication_date>2026-12-02T14:36:19+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
@@ -56,7 +56,7 @@
       <video:content_loc>https://www.youtube.com/watch?v=CYNWiC9gYZQ</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/CYNWiC9gYZQ</video:player_loc>
       <video:duration>33</video:duration>
-      <video:publication_date>2026-10-24T01:26:56-07:00</video:publication_date>
+      <video:publication_date>2026-10-24T13:56:56+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
@@ -72,6 +72,7 @@
       <video:player_loc>https://www.youtube.com/embed/sVA07PZR-vc</video:player_loc>
       <video:duration>60</video:duration>
       <video:publication_date>2024-02-10T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
 
@@ -85,19 +86,21 @@
       <video:player_loc>https://www.youtube.com/embed/mredaaNUgUY</video:player_loc>
       <video:duration>45</video:duration>
       <video:publication_date>2024-03-05T09:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
 
   <url>
     <loc>https://paarustudio.com/case-study-onsurity</loc>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/oouUsH0mPv0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/oouUsH0mPv0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Onsurity | Motion Graphics</video:title>
       <video:description>Engaging motion graphics explainer video for Onsurity healthcare solutions.</video:description>
       <video:content_loc>https://www.youtube.com/watch?v=oouUsH0mPv0</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/oouUsH0mPv0</video:player_loc>
       <video:duration>50</video:duration>
       <video:publication_date>2024-04-12T11:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
 
@@ -112,6 +115,7 @@
       <video:player_loc>https://www.youtube.com/embed/0IxUAbQEwJQ</video:player_loc>
       <video:duration>150</video:duration>
       <video:publication_date>2024-05-18T12:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://img.youtube.com/vi/fUcTTeNFn2g/maxresdefault.jpg</video:thumbnail_loc>
@@ -121,6 +125,7 @@
       <video:player_loc>https://www.youtube.com/embed/fUcTTeNFn2g</video:player_loc>
       <video:duration>75</video:duration>
       <video:publication_date>2024-06-22T14:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
 
@@ -202,6 +207,7 @@
       <video:player_loc>https://www.youtube.com/embed/J34Oln5MXAw</video:player_loc>
       <video:duration>45</video:duration>
       <video:publication_date>2024-08-15T12:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
 </urlset>
