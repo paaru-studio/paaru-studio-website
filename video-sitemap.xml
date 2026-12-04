@@ -61,6 +61,21 @@
     </video:video>
   </url>
 
+  <!-- E-Commerce & Product Shoots Service Page -->
+  <url>
+    <loc>https://paarustudio.com/ecommerce</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/oO9ZeIc-aek/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>E-commerce Product Shoot Reel — Paaru Studio-Media Bangalore</video:title>
+      <video:description>A dynamic product shoot reel showcasing Paaru Studio-Media's e-commerce photography, lifestyle shoots, and catalog video services for Amazon, Flipkart, and Myntra sellers in Bangalore.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=oO9ZeIc-aek</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/oO9ZeIc-aek</video:player_loc>
+      <video:duration>70</video:duration>
+      <video:publication_date>2026-02-07T22:04:27-08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+
   <!-- Dedicated Watch Pages (Clean URLs for Maximum Indexing) -->
   <url>
     <loc>https://paarustudio.com/case-study-observance</loc>
@@ -133,23 +148,33 @@
   <url>
     <loc>https://paarustudio.com/ai-services</loc>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/S6vVIqh_sOo/maxresdefault.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/S6vVIqh_sOo/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>AI Content Generation Showcase — Paaru Studio</video:title>
       <video:description>Next-generation generative AI content creation, automated workflows, and cinematic storytelling in Bangalore.</video:description>
       <video:content_loc>https://www.youtube.com/watch?v=S6vVIqh_sOo</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/S6vVIqh_sOo</video:player_loc>
-      <video:duration>40</video:duration>
-      <video:publication_date>2025-01-10T09:00:00+05:30</video:publication_date>
+      <video:duration>33</video:duration>
+      <video:publication_date>2026-02-09T01:19:56-08:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/cCeWcmEX7YY/maxresdefault.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/cCeWcmEX7YY/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>AI Video Production Explained — Paaru Studio</video:title>
       <video:description>How Paaru Studio leverages AI for more efficient video production, character generation, and visual effects.</video:description>
       <video:content_loc>https://www.youtube.com/watch?v=cCeWcmEX7YY</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/cCeWcmEX7YY</video:player_loc>
-      <video:duration>60</video:duration>
-      <video:publication_date>2025-02-15T11:00:00+05:30</video:publication_date>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-02-25T01:18:49-08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/AbnF4rJC4mM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>AI Commercial Ad Film Showcase — Paaru Studio</video:title>
+      <video:description>Cinematic visual storytelling crafted with state-of-the-art generative video pipelines and neural compositing.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=AbnF4rJC4mM</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/AbnF4rJC4mM</video:player_loc>
+      <video:duration>114</video:duration>
+      <video:publication_date>2026-09-11T05:48:31-07:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
@@ -158,13 +183,13 @@
   <url>
     <loc>https://paarustudio.com/ai-video-content-generation</loc>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/S6vVIqh_sOo/maxresdefault.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/S6vVIqh_sOo/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>AI Content Generation Showcase</video:title>
       <video:description>Exploring the power of AI in creating high-quality marketing content. Paaru Studio bridges creative imagination and technical execution using state-of-the-art AI video tools.</video:description>
       <video:content_loc>https://www.youtube.com/watch?v=S6vVIqh_sOo</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/S6vVIqh_sOo</video:player_loc>
-      <video:duration>40</video:duration>
-      <video:publication_date>2025-01-10T09:00:00+05:30</video:publication_date>
+      <video:duration>33</video:duration>
+      <video:publication_date>2026-02-09T01:19:56-08:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
@@ -172,13 +197,13 @@
   <url>
     <loc>https://paarustudio.com/ai-video-production</loc>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/cCeWcmEX7YY/maxresdefault.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/cCeWcmEX7YY/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>AI Video Production Explained</video:title>
       <video:description>How Paaru Studio leverages AI for more efficient video production. AI-assisted editing, character creation, and background generation for modern brands.</video:description>
       <video:content_loc>https://www.youtube.com/watch?v=cCeWcmEX7YY</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/cCeWcmEX7YY</video:player_loc>
-      <video:duration>60</video:duration>
-      <video:publication_date>2025-02-15T11:00:00+05:30</video:publication_date>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-02-25T01:18:49-08:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
@@ -186,13 +211,13 @@
   <url>
     <loc>https://paarustudio.com/ai-reel</loc>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/DAn4fzr0KJs/maxresdefault.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/DAn4fzr0KJs/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>AI Reel — Paaru Studio</video:title>
       <video:description>An AI-generated short reel showcasing the creative possibilities of artificial intelligence in brand storytelling and visual content production.</video:description>
       <video:content_loc>https://www.youtube.com/watch?v=DAn4fzr0KJs</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/DAn4fzr0KJs</video:player_loc>
-      <video:duration>30</video:duration>
-      <video:publication_date>2025-03-01T09:00:00+05:30</video:publication_date>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-03-05T22:07:32-08:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
@@ -200,13 +225,33 @@
   <url>
     <loc>https://paarustudio.com/influencer-marketing</loc>
     <video:video>
-      <video:thumbnail_loc>https://img.youtube.com/vi/J34Oln5MXAw/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Influencer Marketing Agency Showcase</video:title>
-      <video:description>Connecting brands with impactful creators and leading influencers.</video:description>
-      <video:content_loc>https://www.youtube.com/watch?v=J34Oln5MXAw</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/J34Oln5MXAw</video:player_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/04ATXcrh5rc/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Marico - Parachute Advansed Hair Oil Influencer Campaign — Paaru Studio-Media</video:title>
+      <video:description>Creator storytelling and Instagram Reels influencer campaign for Marico Parachute Advansed Gold Hair Oil produced in Bangalore by Paaru Studio-Media.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=04ATXcrh5rc</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/04ATXcrh5rc</video:player_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2026-10-13T01:12:28-07:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Uufeh7aYOGM/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Parachute Advansed Aloe Vera Hair Oil Influencer Campaign — Paaru Studio-Media</video:title>
+      <video:description>Beauty and lifestyle creator reels showcasing Parachute Advansed Aloe Vera Enriched Coconut Hair Oil produced by Paaru Studio-Media.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=Uufeh7aYOGM</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/Uufeh7aYOGM</video:player_loc>
       <video:duration>45</video:duration>
-      <video:publication_date>2024-08-15T12:00:00+05:30</video:publication_date>
+      <video:publication_date>2026-10-13T02:53:05-07:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/0lVvd4SeOUU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Sugarfit New Protein Powder Launch Influencer Campaign — Paaru Studio-Media</video:title>
+      <video:description>Fitness and nutrition creator campaign launching Sugarfit protein powder across Instagram Reels and YouTube Shorts, managed by Paaru Studio-Media Bangalore.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=0lVvd4SeOUU</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/0lVvd4SeOUU</video:player_loc>
+      <video:duration>59</video:duration>
+      <video:publication_date>2026-07-04T02:30:08-07:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>

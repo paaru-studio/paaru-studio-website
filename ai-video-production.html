@@ -22,6 +22,12 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="720">
     <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:video" content="https://www.youtube.com/embed/cCeWcmEX7YY">
+    <meta property="og:video:url" content="https://www.youtube.com/embed/cCeWcmEX7YY">
+    <meta property="og:video:secure_url" content="https://www.youtube.com/embed/cCeWcmEX7YY">
+    <meta property="og:video:type" content="text/html">
+    <meta property="og:video:width" content="1280">
+    <meta property="og:video:height" content="720">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
@@ -43,51 +49,126 @@
     <noscript>
         <link rel="stylesheet" href="styles.min.css?v=20260707">
     </noscript>
-    <link rel="stylesheet" href="custom-overrides.min.css?v=20261203">
-    <link rel="preload" href="popup-form.min.css?v=20261203" as="style" onload="this.rel='stylesheet'">
+    <link rel="stylesheet" href="custom-overrides.min.css?v=20261204">
+    <link rel="preload" href="popup-form.min.css?v=20261204" as="style" onload="this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="popup-form.min.css?v=20261203">
+        <link rel="stylesheet" href="popup-form.min.css?v=20261204">
     </noscript>
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://paarustudio.com/ai-video-production#breadcrumb",
+          "itemListElement": [
             {
-                  "@type": "Question",
-                  "name": "What is AI video production?",
-                  "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "AI video production refers to the use of artificial intelligence algorithms and generative models to assist in scripting, storyboarding, photorealistic background generation, automated editing, and visual effects (VFX) within commercial filmmaking pipelines."
-                  }
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://paarustudio.com/"
             },
             {
-                  "@type": "Question",
-                  "name": "How does Paaru Studio-Media combine AI with traditional filmmaking?",
-                  "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "We employ a hybrid methodology: seasoned directors, cinematographers, and screenwriters guide creative vision and narrative intent, while AI tools accelerate pre-visualization, concept art, virtual set extension, and multi-format adaptations."
-                  }
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI Services",
+              "item": "https://paarustudio.com/ai-services"
             },
             {
-                  "@type": "Question",
-                  "name": "Does AI replace live-action film shoots?",
-                  "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. Genuine human emotion and live-action cinematography remain essential for brand trust and authentic storytelling. AI enhances and augments physical shoots rather than replacing the human element, providing faster post-production turnarounds."
-                  }
-            },
-            {
-                  "@type": "Question",
-                  "name": "How can brands get started with an AI-assisted video campaign?",
-                  "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "You can reach out via our contact page or explore our AI services gallery to discuss your creative brief, timeline, and campaign objectives."
-                  }
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AI Video Production",
+              "item": "https://paarustudio.com/ai-video-production"
             }
+          ]
+        },
+        {
+          "@type": "Service",
+          "@id": "https://paarustudio.com/ai-video-production#service",
+          "name": "AI Video Production & VFX Services in Bangalore",
+          "serviceType": "AI Video Production & Visual Effects",
+          "description": "Hybrid AI video production, pre-visualization storyboarding, virtual set extensions, and broadcast VFX compositing for commercial brands in Bangalore by Paaru Studio-Media.",
+          "provider": {
+            "@type": "Organization",
+            "additionalType": "LocalBusiness",
+            "name": "Paaru Studio-Media",
+            "url": "https://paarustudio.com/",
+            "telephone": "+917619413241",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "48B, 100 Feet Road, Nagarabhavi",
+              "addressLocality": "Bangalore",
+              "addressRegion": "Karnataka",
+              "postalCode": "560072",
+              "addressCountry": "IN"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Bangalore"
+          }
+        },
+        {
+          "@type": "VideoObject",
+          "@id": "https://paarustudio.com/ai-video-production#video",
+          "name": "AI Video Production Explained — Paaru Studio-Media Bangalore",
+          "description": "How Paaru Studio-Media blends director-led commercial filmmaking with generative AI storyboarding, virtual set extension, and VFX compositing in Bangalore.",
+          "thumbnailUrl": "https://i.ytimg.com/vi/cCeWcmEX7YY/maxresdefault.jpg",
+          "uploadDate": "2026-02-25T01:18:49-08:00",
+          "duration": "PT0M26S",
+          "embedUrl": "https://www.youtube.com/embed/cCeWcmEX7YY",
+          "contentUrl": "https://www.youtube.com/watch?v=cCeWcmEX7YY",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Paaru Studio-Media",
+            "url": "https://paarustudio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://paarustudio.com/logo.webp"
+            }
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://paarustudio.com/ai-video-production#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is AI video production?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "AI video production refers to the use of artificial intelligence algorithms and generative models to assist in scripting, storyboarding, photorealistic background generation, automated editing, and visual effects (VFX) within commercial filmmaking pipelines."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does Paaru Studio-Media combine AI with traditional filmmaking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We employ a hybrid methodology: seasoned directors, cinematographers, and screenwriters guide creative vision and narrative intent, while AI tools accelerate pre-visualization, concept art, virtual set extension, and multi-format adaptations."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does AI replace live-action film shoots?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Genuine human emotion and live-action cinematography remain essential for brand trust and authentic storytelling. AI enhances and augments physical shoots rather than replacing the human element, providing faster post-production turnarounds."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can brands get started with an AI-assisted video campaign?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can reach out via our contact page or explore our AI services gallery to discuss your creative brief, timeline, and campaign objectives."
+              }
+            }
+          ]
+        }
       ]
-}
+    }
     </script>
 
     <!-- Performance Resource Hints -->
@@ -177,13 +258,7 @@
                         </div>
                     </div>
 
-                    <div class="nav-dropdown">
-                        <a href="/media-offerings" class="nav-dropdown-toggle">Media <span
-                                class="dropdown-arrow">▾</span></a>
-                        <div class="nav-dropdown-menu">
-                            <a href="/media-offerings">Media Offerings (OOH &amp; DOOH)</a>
-                        </div>
-                    </div>
+                    <a href="/media-offerings">Media</a>
                     <a href="/portfolio">Portfolio</a>
                     <a href="/case-studies">Case Studies</a>
                     <a href="/blog">Blog</a>
@@ -295,12 +370,76 @@
                     <div>
                         <div
                             style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 191, 0, 0.2); border: 2px solid rgba(255, 191, 0, 0.4);">
-                            <div class="yt-lite yt-lite--fill" data-yt-id="cCeWcmEX7YY" data-yt-title="AI Video Production Explained — Paaru Studio-Media"><img src="https://i.ytimg.com/vi/cCeWcmEX7YY/hqdefault.jpg" alt="AI Video Production Explained — Paaru Studio-Media" width="480" height="360" loading="lazy" decoding="async"><button type="button" class="yt-lite-play" aria-label="Play video: AI Video Production Explained — Paaru Studio-Media"></button></div>
+                            <iframe width="560" height="315" src="https://www.youtube.com/embed/cCeWcmEX7YY" title="AI Video Production Explained — Paaru Studio-Media Bangalore" style="position:absolute;inset:0;width:100%;height:100%;border:0;" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         </div>
                         <p
                             style="font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-top: 14px; text-align: center; letter-spacing: 0.5px;">
                             Watch: AI Video Production Showcase — Paaru Studio-Media
                         </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hybrid AI Filmmaking Pipeline & Deliverables -->
+        <section style="padding: 72px 0; background: #0e0e10; border-top: 1px solid rgba(255,255,255,0.08);">
+            <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+                <div style="text-align: center; max-width: 780px; margin: 0 auto 48px;">
+                    <span style="display: inline-block; color: #ffbf00; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px;">Bangalore Studio Workflow</span>
+                    <h2 style="font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; color: #fff; margin: 0 0 16px;">
+                        How Our Hybrid <span style="color: #ffbf00;">AI &amp; Live-Action Pipeline</span> Works
+                    </h2>
+                    <p style="font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.75); margin: 0;">
+                        From concept pre-visualization to final broadcast colour grading, our directors and VFX artists in Nagarabhavi, Bengaluru pair generative speed with physical studio precision so every frame remains brand-safe and commercially sharp.
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-bottom: 52px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 26px;">
+                        <div style="color: #ffbf00; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; margin-bottom: 10px;">01 / PRE-VISUALIZATION</div>
+                        <h3 style="font-size: 19px; color: #fff; margin: 0 0 10px;">Concept Boards &amp; AI Animatics</h3>
+                        <p style="font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,0.72); margin: 0;">
+                            We translate campaign scripts into mood frames, lighting tests, and timed motion animatics within 48 hours, allowing marketing teams to approve pacing before production begins.
+                        </p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 26px;">
+                        <div style="color: #ffbf00; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; margin-bottom: 10px;">02 / HYBRID CAPTURE</div>
+                        <h3 style="font-size: 19px; color: #fff; margin: 0 0 10px;">Real Products &amp; Virtual Sets</h3>
+                        <p style="font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,0.72); margin: 0;">
+                            Physical products, human talent, and genuine expressions are captured on our Bengaluru floor, then extended seamlessly into photorealistic synthetic worlds without expensive set construction.
+                        </p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 26px;">
+                        <div style="color: #ffbf00; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; margin-bottom: 10px;">03 / VFX COMPOSITING</div>
+                        <h3 style="font-size: 19px; color: #fff; margin: 0 0 10px;">Clean Plates &amp; Brand Typography</h3>
+                        <p style="font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,0.72); margin: 0;">
+                            Logos, labels, and legal supers are never left to raw generative models. Our compositors integrate vector typography, packshots, and DaVinci Resolve grades for flicker-free broadcast delivery.
+                        </p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 26px;">
+                        <div style="color: #ffbf00; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; margin-bottom: 10px;">04 / MULTI-MARKET SCALE</div>
+                        <h3 style="font-size: 19px; color: #fff; margin: 0 0 10px;">Regional Cuts &amp; Ad Versioning</h3>
+                        <p style="font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,0.72); margin: 0;">
+                            Deliver 16:9 YouTube masters alongside 9:16 Reels hooks, Meta Advantage+ variants, and multilingual Kannada, Hindi, Tamil, and Telugu voice adaptations from one hero build.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255, 191, 0, 0.06); border: 1px solid rgba(255, 191, 0, 0.24); border-radius: 18px; padding: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+                    <div>
+                        <div style="font-size: 13px; font-weight: 700; color: #ffbf00; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">Turnaround Benchmark</div>
+                        <h3 style="font-size: 18px; color: #fff; margin: 0 0 8px;">5–10 Days Start to Finish</h3>
+                        <p style="font-size: 14px; color: rgba(255,255,255,0.72); margin: 0; line-height: 1.6;">Compress multi-week outdoor shoots into agile Bangalore studio sprints ready for quarterly launches and festive campaigns.</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 13px; font-weight: 700; color: #ffbf00; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">Commercial Licensing</div>
+                        <h3 style="font-size: 18px; color: #fff; margin: 0 0 8px;">100% Brand-Safe Rights</h3>
+                        <p style="font-size: 14px; color: rgba(255,255,255,0.72); margin: 0; line-height: 1.6;">Produced using enterprise commercial tools, licensed soundtracks, and original studio footage cleared for paid media and broadcast.</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 13px; font-weight: 700; color: #ffbf00; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">Ideal Industries</div>
+                        <h3 style="font-size: 18px; color: #fff; margin: 0 0 8px;">D2C, SaaS, Auto &amp; Real Estate</h3>
+                        <p style="font-size: 14px; color: rgba(255,255,255,0.72); margin: 0; line-height: 1.6;">Built for Bengaluru tech launches, skincare and F&amp;B commercials, architectural walkthroughs, and high-velocity performance teams.</p>
                     </div>
                 </div>
             </div>
@@ -530,8 +669,8 @@
         </svg>
     </a>
 
-    <script src="script.min.js?v=20261201" defer></script>
-    <script src="popup-form.min.js?v=20261203" defer></script>
+    <script src="script.min.js?v=20261204" defer></script>
+    <script src="popup-form.min.js?v=20261204" defer></script>
     <script>
         (function () {
             var loaded = false;

@@ -132,9 +132,9 @@ try {
 activePlayer = new YT.Player(playerDiv.id, {
 host: 'https://www.youtube-nocookie.com',
 videoId: videoId,
-playerVars: { rel: 0, autoplay: 1, mute: 1, modestbranding: 1, controls: 1 },
+playerVars: { rel: 0, autoplay: 1, modestbranding: 1, controls: 1 },
 events: {
-onReady: function (evt) { try { evt.target.mute(); evt.target.playVideo(); } catch (e) { } },
+onReady: function (evt) { try { evt.target.playVideo(); } catch (e) { } },
 onError: function () { showEmbedError(videoId, playerDiv); }
 }
 });
@@ -366,5 +366,138 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
         document.addEventListener('DOMContentLoaded', initHeroBgFallback);
     } else {
         initHeroBgFallback();
+    }
+})();
+
+// Global progressive AJAX Formspree submission + URL ?service= / ?ref= onboarding prefill
+(function () {
+    var SERVICE_LABELS = {
+        video: 'Video Production',
+        corporate: 'Corporate Video Production',
+        films: 'Brand Films & TV Commercials',
+        motion: 'Motion Graphics & 3D Animation',
+        photography: 'Photography',
+        ecommerce: 'E-commerce Solutions',
+        digital: 'Performance Marketing',
+        influencer: 'Influencer Marketing',
+        social: 'Social Media Marketing',
+        ai: 'AI Video Services',
+        btl: 'BTL Activations',
+        ooh: 'OOH / DOOH Advertising',
+        podcast: 'Podcast Production',
+        design: 'Design Services',
+        multiple: 'Multiple Services'
+    };
+
+    function applyServicePrefill() {
+        var params;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+        var svc = (params.get('service') || '').toLowerCase().trim();
+        var ref = (params.get('ref') || '').trim();
+        if (!svc && !ref) return;
+
+        var form = document.querySelector('#form') || document.querySelector('form[action*="formspree.io"]');
+        if (!form) return;
+
+        if (svc) {
+            var sel = form.querySelector('select[name="service_type"], select[name="service"], select[name="looking_for"]');
+            if (sel) {
+                var matched = Array.prototype.find.call(sel.options, function (opt) {
+                    return opt.value.toLowerCase() === svc;
+                });
+                if (!matched) {
+                    matched = Array.prototype.find.call(sel.options, function (opt) {
+                        return opt.text.toLowerCase().indexOf(svc) !== -1;
+                    });
+                }
+                if (matched) sel.value = matched.value;
+            }
+        }
+
+        var badgeText = ref ? ('Project Reference: ' + ref) : (SERVICE_LABELS[svc] ? ('Pre-selected Service: ' + SERVICE_LABELS[svc]) : '');
+        if (badgeText && !form.querySelector('.ps-prefill-pill')) {
+            var pill = document.createElement('div');
+            pill.className = 'ps-prefill-pill';
+            pill.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,191,0,0.12);border:1px solid rgba(255,191,0,0.35);color:#ffd44d;font-size:12.5px;font-weight:700;margin:0 0 14px;';
+            pill.textContent = badgeText;
+            form.insertBefore(pill, form.firstChild);
+        }
+
+        if (ref) {
+            var notes = form.querySelector('textarea[name="description"], textarea[name="notes"], textarea[name="message"]');
+            if (notes && !notes.value.trim()) {
+                notes.value = 'Interested in a project similar to: ' + ref + '. ';
+            }
+        }
+    }
+
+    function bindFormspreeAjax() {
+        var forms = document.querySelectorAll('form[action*="formspree.io"]');
+        forms.forEach(function (form) {
+            if (form.getAttribute('data-ps-ajax') === '1') return;
+            form.setAttribute('data-ps-ajax', '1');
+
+            form.addEventListener('submit', function (e) {
+                if (typeof form.checkValidity === 'function' && !form.checkValidity()) return;
+                e.preventDefault();
+
+                var btn = form.querySelector('button[type="submit"], input[type="submit"]');
+                var origText = btn ? (btn.textContent || btn.value) : 'Submit';
+                if (btn) {
+                    btn.disabled = true;
+                    if ('textContent' in btn) btn.textContent = 'Sending brief...';
+                }
+
+                var prevErr = form.querySelector('.ps-form-error');
+                if (prevErr) prevErr.remove();
+
+                fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                }).then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'generate_lead', {
+                            event_category: 'form_submit',
+                            page_location: window.location.pathname
+                        });
+                    }
+                    form.reset();
+                    if (btn) {
+                        btn.disabled = false;
+                        if ('textContent' in btn) btn.textContent = origText;
+                    }
+                    var existing = form.querySelector('.ps-form-success');
+                    if (existing) existing.remove();
+                    var box = document.createElement('div');
+                    box.className = 'ps-form-success';
+                    box.setAttribute('role', 'status');
+                    box.style.cssText = 'margin-top:14px;padding:18px 20px;border-radius:14px;background:rgba(255,191,0,0.1);border:1px solid rgba(255,191,0,0.42);color:#ffffff;font-size:14.5px;line-height:1.6;';
+                    box.innerHTML = '<strong style="color:#ffbf00;display:block;margin-bottom:4px">Brief Received — Thank You!</strong>Our Bengaluru producer team will respond within 24 hours.<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a href="https://api.whatsapp.com/message/YUCOIE6IW45VJ1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:#ffbf00;color:#09090b;font-weight:700;text-decoration:none;font-size:13px">Chat on WhatsApp Now →</a><a href="/portfolio" style="display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.18);text-decoration:none;font-size:13px">Explore Portfolio</a></div>';
+                    form.appendChild(box);
+                }).catch(function () {
+                    if (btn) {
+                        btn.disabled = false;
+                        if ('textContent' in btn) btn.textContent = origText;
+                    }
+                    var err = document.createElement('p');
+                    err.className = 'ps-form-error';
+                    err.style.cssText = 'margin-top:10px;color:#ff8080;font-size:13.5px;font-weight:500;';
+                    err.innerHTML = 'Submission failed temporarily. Please retry or call/WhatsApp <a href="tel:+917619413241" style="color:#ffbf00;text-decoration:underline">+91 761 941 3241</a>.';
+                    form.appendChild(err);
+                });
+            });
+        });
+    }
+
+    function initUXForms() {
+        applyServicePrefill();
+        bindFormspreeAjax();
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initUXForms);
+    } else {
+        initUXForms();
     }
 })();

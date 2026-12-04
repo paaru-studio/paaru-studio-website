@@ -5311,3 +5311,81 @@ select {
         align-items: flex-start;
     }
 }
+
+/* Clean non-overlapping STUDIO/MEDIA logo flip + scrolled width fix */
+@keyframes psCleanFlip {
+    0%, 40% { opacity: 1; transform: translateY(0); }
+    44%, 95% { opacity: 0; transform: translateY(-4px); }
+    96% { opacity: 0; transform: translateY(4px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.navbar .logo-text-flip,
+.logo .logo-text-flip,
+.navbar.scrolled .logo-text-flip {
+    width: 78px !important;
+    height: 1.25em !important;
+    perspective: none !important;
+    overflow: hidden !important;
+}
+
+.navbar .flip-word,
+.logo .flip-word,
+.navbar.scrolled .flip-word {
+    animation: psCleanFlip 6s ease-in-out infinite !important;
+    backface-visibility: visible !important;
+}
+
+.navbar .flip-word:nth-child(2),
+.logo .flip-word:nth-child(2),
+.navbar.scrolled .flip-word:nth-child(2) {
+    animation-delay: -3s !important;
+}
+
+/* Streamlined Get Started optional section + accessible checkbox contrast */
+.apple-gs-optional {
+    grid-column: 1 / -1;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.apple-gs-optional summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.apple-gs-optional summary::-webkit-details-marker {
+    display: none;
+}
+
+.apple-gs-optional summary::after {
+    content: '+';
+    font-size: 17px;
+    color: #ffbf00;
+    font-weight: 700;
+}
+
+.apple-gs-optional[open] summary::after {
+    content: '−';
+}
+
+.apple-gs-optional[open] summary {
+    margin-bottom: 12px;
+    color: #ffbf00;
+}
+
+.apple-gs-form-card .checkbox-group input[type="checkbox"] {
+    appearance: auto !important;
+    border: 2px solid rgba(255, 191, 0, 0.7) !important;
+    outline: 1px solid rgba(255, 255, 255, 0.35);
+    outline-offset: 1px;
+    border-radius: 4px;
+}

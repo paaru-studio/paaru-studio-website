@@ -42,11 +42,11 @@
     <noscript>
         <link rel="stylesheet" href="styles.min.css?v=20260707">
     </noscript>
-    <link rel="stylesheet" href="custom-overrides.min.css?v=20261203">
+    <link rel="stylesheet" href="custom-overrides.min.css?v=20261204">
         <link rel="stylesheet" href="apple-getstarted.min.css?v=20261203">
-<link rel="preload" href="popup-form.min.css?v=20261203" as="style" onload="this.rel='stylesheet'">
+<link rel="preload" href="popup-form.min.css?v=20261204" as="style" onload="this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="popup-form.min.css?v=20261203">
+        <link rel="stylesheet" href="popup-form.min.css?v=20261204">
     </noscript>
 
     <script type="application/ld+json">
@@ -263,13 +263,7 @@
                         </div>
                     </div>
 
-                    <div class="nav-dropdown">
-                        <a href="/media-offerings" class="nav-dropdown-toggle">Media <span
-                                class="dropdown-arrow">▾</span></a>
-                        <div class="nav-dropdown-menu">
-                            <a href="/media-offerings">Media Offerings (OOH &amp; DOOH)</a>
-                        </div>
-                    </div>
+                    <a href="/media-offerings">Media</a>
                     <a href="/portfolio">Portfolio</a>
                     <a href="/case-studies">Case Studies</a>
                     <a href="/blog">Blog</a>
@@ -381,9 +375,7 @@
                         <div class="grid">
                             <div><input type="text" name="name" placeholder="Full Name *" required autocomplete="name"></div>
                             <div><input type="email" name="email" placeholder="Email Address *" required autocomplete="email"></div>
-                            <div><input type="tel" name="phone" placeholder="Phone Number *" required autocomplete="tel"></div>
-                            <div><input type="text" name="company" placeholder="Company Name" autocomplete="organization"></div>
-                            <div class="full-width"><input type="url" name="website" placeholder="Website URL"></div>
+                            <div class="full-width"><input type="tel" name="phone" placeholder="Phone Number *" required autocomplete="tel"></div>
                         </div>
 
                         <h4>Project Details</h4>
@@ -392,9 +384,15 @@
                                 <select name="service_type" required aria-label="Service Type">
                                     <option value="">Select Service Type *</option>
                                     <option value="video">Video Production</option>
+                                    <option value="films">Brand Films &amp; TV Commercials</option>
+                                    <option value="corporate">Corporate Video Production</option>
+                                    <option value="motion">Motion Graphics &amp; 3D Animation</option>
                                     <option value="photography">Photography</option>
                                     <option value="ecommerce">E-commerce Solutions</option>
-                                    <option value="digital">Digital Marketing</option>
+                                    <option value="digital">Performance Marketing</option>
+                                    <option value="social">Social Media Marketing</option>
+                                    <option value="influencer">Influencer Marketing</option>
+                                    <option value="ai">AI Video Services</option>
                                     <option value="btl">BTL Activations</option>
                                     <option value="ooh">OOH/DOOH Advertising</option>
                                     <option value="podcast">Podcast Production</option>
@@ -415,7 +413,7 @@
                                 </select>
                             </div>
 
-                            <div>
+                            <div class="full-width">
                                 <select name="timeline" required aria-label="Timeline">
                                     <option value="">Timeline *</option>
                                     <option value="urgent">Urgent (Within 1 week)</option>
@@ -426,30 +424,32 @@
                                 </select>
                             </div>
 
-                            <div>
-                                <select name="source" aria-label="How did you find us">
-                                    <option value="">How did you find us?</option>
-                                    <option value="google">Google Search</option>
-                                    <option value="social">Social Media</option>
-                                    <option value="referral">Referral</option>
-                                    <option value="client">Previous Client</option>
-                                    <option value="ads">Advertisement</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
+                            <details class="apple-gs-optional">
+                                <summary>Add Company, Website &amp; Referral Details (Optional)</summary>
+                                <div class="grid" style="margin-bottom:0;">
+                                    <div><input type="text" name="company" placeholder="Company Name" autocomplete="organization"></div>
+                                    <div>
+                                        <select name="source" aria-label="How did you find us">
+                                            <option value="">How did you find us?</option>
+                                            <option value="google">Google Search</option>
+                                            <option value="social">Social Media</option>
+                                            <option value="referral">Referral</option>
+                                            <option value="client">Previous Client</option>
+                                            <option value="ads">Advertisement</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="full-width"><input type="url" name="website" placeholder="Website URL"></div>
+                                </div>
+                            </details>
 
                             <div class="full-width">
-                                <textarea name="description" placeholder="Project Description &amp; Requirements *" rows="4" required></textarea>
+                                <textarea name="description" placeholder="Project Description &amp; Requirements *" rows="3" required></textarea>
                             </div>
 
                             <div class="full-width">
                                 <div class="checkbox-group">
-                                    <label><input type="checkbox" name="agree" value="yes" required> I agree to the Terms &amp; Conditions and Privacy Policy</label>
-                                    <div class="tnc-links">
-                                        <a href="/privacy-policy">Terms &amp; Conditions</a>
-                                        &nbsp;|&nbsp;
-                                        <a href="/privacy-policy">Privacy Policy</a>
-                                    </div>
+                                    <label><input type="checkbox" name="agree" value="yes" required> I agree to the <a href="/privacy-policy" style="color:#ffbf00;text-decoration:underline">Privacy Policy</a></label>
                                 </div>
                             </div>
 
@@ -712,8 +712,7 @@
         </svg>
     </a>
 
-    <script src="script.min.js?v=20261201" defer></script>
-    <script src="popup-form.min.js?v=20261203" defer></script>
+    <script src="script.min.js?v=20261204" defer></script>
     <script>
         (function () {
             var loaded = false;
