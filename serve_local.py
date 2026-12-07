@@ -116,6 +116,32 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
 
         return super().do_GET()
 
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        raw = self.rfile.read(length) if length > 0 else b""
+        ct = (self.headers.get("Content-Type") or "").lower()
+        print(f"  [LOCAL FORM TEST] POST {self.path} ({len(raw)} bytes)")
+        if "application/x-www-form-urlencoded" in ct:
+            parsed = urllib.parse.parse_qs(raw.decode("utf-8", errors="replace"))
+            clean = {k: (v[0] if len(v) == 1 else v) for k, v in parsed.items() if k != "bot-field"}
+            print("  [LOCAL FORM DATA]", clean)
+        # Respond 200 OK for Netlify AJAX or redirect/serve /thank-you for native POST
+        if self.path.startswith("/thank-you"):
+            ty = os.path.join(ROOT, "thank-you.html")
+            if os.path.isfile(ty):
+                body = open(ty, "rb").read()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", "2")
+        self.end_headers()
+        self.wfile.write(b"ok")
+
     def log_message(self, fmt, *args):
         # Cleaner log output
         print(f"  {self.address_string()} {fmt % args}")

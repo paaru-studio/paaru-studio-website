@@ -539,26 +539,16 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 
                 fetch('/', fetchOpts).then(function (res) {
                     if (!res.ok) throw new Error('HTTP ' + res.status);
+                    try { sessionStorage.setItem('ps_form_tracked', '1'); } catch (ex) { }
                     if (typeof window.gtag === 'function') {
                         window.gtag('event', 'generate_lead', {
                             event_category: 'form_submit',
                             event_label: formName,
-                            page_location: window.location.pathname
+                            page_location: window.location.pathname,
+                            transport_type: 'beacon'
                         });
                     }
-                    form.reset();
-                    if (btn) {
-                        btn.disabled = false;
-                        if ('textContent' in btn) btn.textContent = origText;
-                    }
-                    var existing = form.querySelector('.ps-form-success');
-                    if (existing) existing.remove();
-                    var box = document.createElement('div');
-                    box.className = 'ps-form-success';
-                    box.setAttribute('role', 'status');
-                    box.style.cssText = 'margin-top:14px;padding:18px 20px;border-radius:14px;background:rgba(255,191,0,0.1);border:1px solid rgba(255,191,0,0.42);color:#ffffff;font-size:14.5px;line-height:1.6;';
-                    box.innerHTML = '<strong style="color:#ffbf00;display:block;margin-bottom:4px">Brief Received — Thank You!</strong>Our Bengaluru producer team will respond within 24 hours.<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a href="https://api.whatsapp.com/message/YUCOIE6IW45VJ1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:#ffbf00;color:#09090b;font-weight:700;text-decoration:none;font-size:13px">Chat on WhatsApp Now →</a><a href="/portfolio" style="display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.18);text-decoration:none;font-size:13px">Explore Portfolio</a></div>';
-                    form.appendChild(box);
+                    window.location.href = '/thank-you?form=' + encodeURIComponent(formName);
                 }).catch(function () {
                     if (btn) {
                         btn.disabled = false;

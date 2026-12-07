@@ -35,7 +35,7 @@
           '<button type="button" class="site-popup-close" aria-label="Close popup">✕</button>' +
           '<h2>Get Your Quote</h2>' +
           '<p class="site-popup-sub">24-hour producer response · No obligation</p>' +
-          '<form class="site-popup-form" name="quote-popup" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">' +
+          '<form class="site-popup-form" name="quote-popup" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">' +
             '<input type="hidden" name="form-name" value="quote-popup">' +
             '<input type="hidden" name="bot-field" value="">' +
             '<input type="hidden" name="source_page" value="' + (path || '/') + '">' +
@@ -77,23 +77,12 @@
         body: body
       }).then(function (res) {
         if (!res.ok) throw new Error('Form submission failed');
+        try { sessionStorage.setItem('ps_form_tracked', '1'); } catch (ex) { }
         if (typeof window.gtag === 'function') {
-          window.gtag('event', 'generate_lead', { event_category: 'popup_quote', page_location: path });
+          window.gtag('event', 'generate_lead', { event_category: 'popup_quote', page_location: path, transport_type: 'beacon' });
         }
         sessionStorage.setItem('site_popup_closed', '1');
-        var rightPane = modal.querySelector('.site-popup-right');
-        rightPane.innerHTML =
-          '<button type="button" class="site-popup-close" aria-label="Close popup">✕</button>' +
-          '<h2 style="color:#ffbf00;margin-top:0">Brief Received</h2>' +
-          '<div class="site-popup-status">' +
-            '<strong>Thank you!</strong> Our Bengaluru producer team has received your brief and will reply within 24 hours.' +
-            '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">' +
-              '<a href="' + WA_URL + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:#ffbf00;color:#09090b;font-weight:700;text-decoration:none;font-size:13px">Chat on WhatsApp →</a>' +
-              '<button type="button" class="popup-done-close" style="padding:10px 18px;border-radius:999px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.2);cursor:pointer;font-size:13px">Close</button>' +
-            '</div>' +
-          '</div>';
-        rightPane.querySelector('.site-popup-close').addEventListener('click', function () { dismiss(modal); });
-        rightPane.querySelector('.popup-done-close').addEventListener('click', function () { dismiss(modal); });
+        window.location.href = '/thank-you?form=quote-popup';
       }).catch(function () {
         btn.textContent = origLabel;
         btn.disabled = false;
