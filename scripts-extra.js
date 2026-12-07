@@ -16,20 +16,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 };
             };
             
-            const interactionEvents = ['scroll', 'mousemove', 'touchstart', 'click'];
+            const interactionEvents = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
             const triggerLoad = () => {
                 loadHeroVideo();
                 interactionEvents.forEach(evt => window.removeEventListener(evt, triggerLoad));
             };
             
             interactionEvents.forEach(evt => window.addEventListener(evt, triggerLoad, { once: true, passive: true }));
-            
-            // Idle fallback load after 12 seconds to avoid blocking main thread during initial Lighthouse audit
-            if ('requestIdleCallback' in window) {
-                requestIdleCallback(() => setTimeout(loadHeroVideo, 12000), { timeout: 15000 });
-            } else {
-                setTimeout(loadHeroVideo, 12000);
-            }
         }
     }
 });
@@ -54,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var rafId = null;
 
     function updateWidth() { cachedTrackWidth = track.getBoundingClientRect().width; }
-    requestAnimationFrame(updateWidth);
     var resizeTimeout;
     window.addEventListener('resize', function () {
         if (resizeTimeout) clearTimeout(resizeTimeout);
@@ -84,6 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
             entries.forEach(function (entry) {
                 isVisible = entry.isIntersecting;
                 if (isVisible) {
+                    if (!cachedTrackWidth) updateWidth();
                     last = performance.now();
                     if (!rafId) rafId = requestAnimationFrame(step);
                 } else if (rafId) {
@@ -238,7 +231,6 @@ function initIndexCircularCarousel(carousel) {
         glideSpeed = halfWidth / 26.6667;
     }
 
-    requestAnimationFrame(computeDimensions);
     var resizeTimer;
     window.addEventListener('resize', function () {
         clearTimeout(resizeTimer);
@@ -410,6 +402,7 @@ function initIndexCircularCarousel(carousel) {
             entries.forEach(function (entry) {
                 isVisible = entry.isIntersecting;
                 if (isVisible) {
+                    if (!halfWidth) computeDimensions();
                     lastTime = performance.now();
                     if (!rafId) rafId = requestAnimationFrame(step);
                 } else if (rafId) {
@@ -417,7 +410,7 @@ function initIndexCircularCarousel(carousel) {
                     rafId = null;
                 }
             });
-        }, { threshold: 0.05 });
+        }, { rootMargin: '300px 0px', threshold: 0.01 });
         obs.observe(carousel);
     } else {
         isVisible = true;
@@ -425,36 +418,4 @@ function initIndexCircularCarousel(carousel) {
     }
 }
 
-// 7. Universal Navbar Scroll Handler
-(function () {
-    function updateNavbar() {
-        var navbar = document.querySelector('.navbar');
-        if (!navbar) return;
-        var scrollY = window.pageYOffset || document.documentElement.scrollTop || window.scrollY || (document.body ? document.body.scrollTop : 0) || 0;
-        if (scrollY > 40) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    }
-    var scrollTicking = false;
-    function onScroll() {
-        updateNavbar();
-        if (!scrollTicking) {
-            window.requestAnimationFrame(function () {
-                updateNavbar();
-                scrollTicking = false;
-            });
-            scrollTicking = true;
-        }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
-    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
-    window.addEventListener('resize', updateNavbar, { passive: true });
-    window.addEventListener('load', updateNavbar);
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updateNavbar);
-    } else {
-        updateNavbar();
-    }
-})();
+// 7. Universal Navbar Scroll Handler (handled in script.js to avoid duplicate scroll reflows)

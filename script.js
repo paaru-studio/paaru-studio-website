@@ -1,33 +1,32 @@
 (function () {
-    function updateNavbar() {
-        var navbar = document.querySelector('.navbar');
-        if (!navbar) return;
-        var scrollY = window.pageYOffset || document.documentElement.scrollTop || window.scrollY || (document.body ? document.body.scrollTop : 0) || 0;
-        if (scrollY > 40) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    }
+    var navbar = document.querySelector('.navbar');
+    if (!navbar) return;
+    var lastScrolled = null;
     var ticking = false;
-    function onScroll() {
-        updateNavbar();
-        if (!ticking) {
-            window.requestAnimationFrame(function () {
-                updateNavbar();
-                ticking = false;
-            });
-            ticking = true;
+
+    function updateNavbar() {
+        ticking = false;
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var isScrolled = scrollY > 40;
+        if (isScrolled !== lastScrolled) {
+            lastScrolled = isScrolled;
+            navbar.classList.toggle('scrolled', isScrolled);
         }
     }
-    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
-    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
-    window.addEventListener('resize', updateNavbar, { passive: true });
-    window.addEventListener('load', updateNavbar);
+
+    function onScroll() {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateNavbar);
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updateNavbar);
+        document.addEventListener('DOMContentLoaded', onScroll, { once: true });
     } else {
-        updateNavbar();
+        onScroll();
     }
 })();
 (function () {
@@ -49,12 +48,61 @@ mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
 mobileMenuBtn.textContent = isOpen ? '✕' : '☰';
 });
 if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', closeMenu);
-document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+document.querySelectorAll('.nav-links a:not(.nav-dropdown-toggle)').forEach(link => link.addEventListener('click', closeMenu));
+document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+let hoverCloseTimer = null;
+dropdown.addEventListener('mouseenter', () => {
+if (window.innerWidth <= 900) return;
+if (hoverCloseTimer) { clearTimeout(hoverCloseTimer); hoverCloseTimer = null; }
+dropdown.classList.add('dropdown-hover');
+});
+dropdown.addEventListener('mouseleave', () => {
+if (window.innerWidth <= 900) return;
+hoverCloseTimer = setTimeout(() => {
+dropdown.classList.remove('dropdown-hover');
+}, 180);
+});
+});
+document.querySelectorAll('.nav-links > a').forEach(sib => {
+sib.addEventListener('mouseenter', () => {
+document.querySelectorAll('.nav-dropdown.dropdown-hover').forEach(dd => dd.classList.remove('dropdown-hover'));
+});
+});
+document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
+toggle.addEventListener('click', (e) => {
+e.preventDefault();
+e.stopPropagation();
+const dropdown = toggle.closest('.nav-dropdown');
+if (!dropdown) return;
+const isOpen = dropdown.classList.toggle('dropdown-open');
+toggle.setAttribute('aria-expanded', String(isOpen));
+});
+});
+document.addEventListener('click', (e) => {
+document.querySelectorAll('.nav-dropdown.dropdown-open').forEach(dd => {
+if (!dd.contains(e.target)) {
+dd.classList.remove('dropdown-open');
+const t = dd.querySelector('.nav-dropdown-toggle');
+if (t) t.setAttribute('aria-expanded', 'false');
+}
+});
+});
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') {
+closeMenu();
+document.querySelectorAll('.nav-dropdown.dropdown-open').forEach(dd => {
+dd.classList.remove('dropdown-open');
+const t = dd.querySelector('.nav-dropdown-toggle');
+if (t) t.setAttribute('aria-expanded', 'false');
+});
+}
+});
 })();
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 anchor.addEventListener('click', function (e) {
-const target = document.querySelector(this.getAttribute('href'));
+const href = this.getAttribute('href');
+if (!href || href === '#') return;
+const target = document.querySelector(href);
 if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 });
 });
@@ -84,9 +132,7 @@ obs.observe(el);
 });
 }
 document.addEventListener('DOMContentLoaded', () => {
-animateOnScroll('.about-section, .advertising-section, .clients-section', false);
 animateOnScroll('.service-item, .ad-solution, .plan-card', true);
-animateOnScroll('.testimonial-card', false);
 });
 })();
 (function () {

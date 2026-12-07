@@ -227,10 +227,63 @@
 .navbar .nav-links > a:not(.cta-btn):not(.ai-explore-btn):hover,
 .navbar .nav-links > li > a:not(.cta-btn):not(.ai-explore-btn):hover,
 .navbar .nav-dropdown:hover > .nav-dropdown-toggle,
+.navbar .nav-dropdown.dropdown-hover > .nav-dropdown-toggle,
+.navbar .nav-dropdown.dropdown-open > .nav-dropdown-toggle,
 .navbar.scrolled .nav-links > a:not(.cta-btn):not(.ai-explore-btn):hover,
-.navbar.scrolled .nav-dropdown:hover > .nav-dropdown-toggle {
+.navbar.scrolled .nav-dropdown:hover > .nav-dropdown-toggle,
+.navbar.scrolled .nav-dropdown.dropdown-hover > .nav-dropdown-toggle,
+.navbar.scrolled .nav-dropdown.dropdown-open > .nav-dropdown-toggle {
     color: #ffffff !important;
     background: rgba(255, 255, 255, 0.09) !important;
+}
+
+.navbar .nav-dropdown.dropdown-open .dropdown-arrow,
+.navbar .nav-dropdown.dropdown-hover .dropdown-arrow,
+.navbar .nav-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 901px) {
+    .navbar .nav-dropdown > .nav-dropdown-menu {
+        margin-top: 8px !important;
+        pointer-events: none !important;
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease !important;
+    }
+
+    .navbar .nav-dropdown > .nav-dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -16px;
+        left: 0;
+        right: 0;
+        height: 18px;
+        background: transparent;
+    }
+
+    .navbar .nav-dropdown:hover > .nav-dropdown-menu,
+    .navbar .nav-dropdown.dropdown-hover > .nav-dropdown-menu,
+    .navbar .nav-dropdown:focus-within > .nav-dropdown-menu,
+    .navbar .nav-dropdown.dropdown-open > .nav-dropdown-menu {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: translateY(0) !important;
+    }
+
+    .navbar .nav-dropdown:hover > .nav-dropdown-menu.mega-menu,
+    .navbar .nav-dropdown.dropdown-hover > .nav-dropdown-menu.mega-menu,
+    .navbar .nav-dropdown:focus-within > .nav-dropdown-menu.mega-menu,
+    .navbar .nav-dropdown.dropdown-open > .nav-dropdown-menu.mega-menu {
+        transform: translateX(-50%) translateY(0) !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .navbar.open .nav-dropdown-menu {
+        pointer-events: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
 }
 
 .navbar .dropdown-arrow,
