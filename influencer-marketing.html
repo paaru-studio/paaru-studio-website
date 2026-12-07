@@ -349,9 +349,12 @@
             </div>
             <div class="hero-visual right-form">
                 <div class="hero-form-card">
-                    <h3>Have a project brief?</h3>
+                    <h2 class="hero-form-title">Have a project brief?</h2>
                     <p class="form-subtitle">Get an estimate within 24 hours</p>
-                    <form class="project-form compact-hero-form" action="https://formspree.io/f/mblzqbjr" method="POST">
+                    <form class="project-form compact-hero-form" name="project-inquiry" action="/" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="project-inquiry">
+                        <input type="hidden" name="source_page" value="/influencer-marketing">
+                        <p hidden aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                         <input type="text" name="name" placeholder="Full Name *" required autocomplete="name">
                         <div class="apple-form-row">
                             <input type="email" name="email" placeholder="Business Email *" required autocomplete="email">
@@ -999,7 +1002,9 @@
                 </div>
 
                 <div class="apple-network-form-card">
-                    <form id="signupForm" action="https://formspree.io/f/mblzqbjr" method="POST" novalidate>
+                    <form id="signupForm" name="creator-signup" action="/" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                        <input type="hidden" name="form-name" value="creator-signup">
+                        <p hidden aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                         <h3>Creator Sign Up</h3>
                         <div class="grid">
                             <div>
@@ -1364,7 +1369,7 @@
         </svg>
     </a>
 
-    <script src="script.min.js?v=20261204" defer></script>
+    <script src="script.min.js?v=20261208" defer></script>
     <script>
         (function () {
             var nav = document.querySelector('.navbar');

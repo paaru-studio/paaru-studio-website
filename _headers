@@ -5,12 +5,33 @@
   X-XSS-Protection: 1; mode=block
   Referrer-Policy: strict-origin-when-cross-origin
 
-# Immutable HTTP Caching for WebP & PNG Images (1 Year Cache)
+# Immutable HTTP Caching for WebP, PNG, JPG & Icon Assets (1 Year Cache)
 /*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/portfolio_pics/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/auram_jewellery_assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/Logos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
 /*.png
   Cache-Control: public, max-age=31536000, immutable
+
+/*.ico
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+/site.webmanifest
+  Cache-Control: public, max-age=604800
 
 # Social sharing preview image (publicly cacheable with revalidation)
 /og-image.jpg

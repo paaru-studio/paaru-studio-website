@@ -4,7 +4,6 @@
   if (/get-started|contact|404/.test(path) || /404/i.test(document.title || '')) return;
   if (sessionStorage.getItem('site_popup_closed')) return;
 
-  var FORMSPREE_URL = 'https://formspree.io/f/mblzqbjr';
   var WA_URL = 'https://api.whatsapp.com/message/YUCOIE6IW45VJ1?autoload=1&app_absent=0';
 
   function dismiss(modal) {
@@ -36,8 +35,10 @@
           '<button type="button" class="site-popup-close" aria-label="Close popup">✕</button>' +
           '<h2>Get Your Quote</h2>' +
           '<p class="site-popup-sub">24-hour producer response · No obligation</p>' +
-          '<form class="site-popup-form" action="' + FORMSPREE_URL + '" method="POST">' +
-            '<input type="hidden" name="source_page" value="' + path + '">' +
+          '<form class="site-popup-form" name="quote-popup" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">' +
+            '<input type="hidden" name="form-name" value="quote-popup">' +
+            '<input type="hidden" name="bot-field" value="">' +
+            '<input type="hidden" name="source_page" value="' + (path || '/') + '">' +
             '<input name="name" placeholder="Name *" autocomplete="name" required>' +
             '<input name="email" type="email" placeholder="Work Email *" autocomplete="email" required>' +
             '<input name="phone" type="tel" placeholder="Phone Number *" autocomplete="tel" required>' +
@@ -66,10 +67,14 @@
       btn.textContent = 'Sending...';
       btn.disabled = true;
 
-      fetch(FORMSPREE_URL, {
+      var formData = new FormData(form);
+      if (!formData.has('form-name')) formData.append('form-name', 'quote-popup');
+      var body = new URLSearchParams(formData).toString();
+
+      fetch('/', {
         method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body
       }).then(function (res) {
         if (!res.ok) throw new Error('Form submission failed');
         if (typeof window.gtag === 'function') {

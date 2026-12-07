@@ -370,7 +370,9 @@
                 <div class="project-form-card apple-gs-form-card">
                     <h3>Project Inquiry Form</h3>
                     <p class="apple-gs-form-sub">Share your requirements — itemized quote in 24 hours</p>
-                    <form id="form" class="project-form" action="https://formspree.io/f/mblzqbjr" method="POST">
+                    <form id="form" class="project-form" name="get-started" action="/" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="get-started">
+                        <p hidden aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                         <h4>Personal Information</h4>
                         <div class="grid">
                             <div><input type="text" name="name" placeholder="Full Name *" required autocomplete="name"></div>
@@ -712,7 +714,7 @@
         </svg>
     </a>
 
-    <script src="script.min.js?v=20261204" defer></script>
+    <script src="script.min.js?v=20261208" defer></script>
     <script>
         (function () {
             var loaded = false;

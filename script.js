@@ -197,7 +197,9 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
         function updateTimelines() {
             var viewHeight = window.innerHeight;
             var triggerY = viewHeight * 0.65;
+            var plans = [];
 
+            // Pass 1: Batch all DOM reads together to avoid forced reflows
             wrappers.forEach(function (wrapper) {
                 var progressBar = wrapper.querySelector('.timeline-line-progress');
                 var bgLine = wrapper.querySelector('.timeline-line-bg');
@@ -218,13 +220,6 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
                 var endOffset = (lastDotRect.top - wrapperRect.top) + (lastDotRect.height / 2);
                 var totalDistance = Math.max(0, endOffset - startOffset);
 
-                if (bgLine) {
-                    bgLine.style.top = startOffset + 'px';
-                    bgLine.style.height = totalDistance + 'px';
-                    bgLine.style.bottom = 'auto';
-                }
-                progressBar.style.top = startOffset + 'px';
-
                 var currentProgress = 0;
                 if (totalDistance > 0) {
                     if (triggerY <= firstDotCenterY) {
@@ -237,20 +232,39 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
                 currentProgress = Math.max(0, Math.min(1, currentProgress));
 
-                progressBar.style.height = (totalDistance * currentProgress) + 'px';
-
+                var dotStates = [];
                 dots.forEach(function (dot) {
                     var dotRect = dot.getBoundingClientRect();
                     var dotCenterY = dotRect.top + dotRect.height / 2;
-                    var row = dot.closest('.timeline-row');
+                    dotStates.push({
+                        dot: dot,
+                        row: dot.closest('.timeline-row'),
+                        active: triggerY >= dotCenterY - 4
+                    });
+                });
 
-                    if (triggerY >= dotCenterY - 4) {
-                        dot.classList.add('active');
-                        if (row) row.classList.add('active');
-                    } else {
-                        dot.classList.remove('active');
-                        if (row) row.classList.remove('active');
-                    }
+                plans.push({
+                    progressBar: progressBar,
+                    bgLine: bgLine,
+                    startOffset: startOffset,
+                    totalDistance: totalDistance,
+                    currentProgress: currentProgress,
+                    dotStates: dotStates
+                });
+            });
+
+            // Pass 2: Batch all DOM writes together
+            plans.forEach(function (plan) {
+                if (plan.bgLine) {
+                    plan.bgLine.style.top = plan.startOffset + 'px';
+                    plan.bgLine.style.height = plan.totalDistance + 'px';
+                    plan.bgLine.style.bottom = 'auto';
+                }
+                plan.progressBar.style.top = plan.startOffset + 'px';
+                plan.progressBar.style.height = (plan.totalDistance * plan.currentProgress) + 'px';
+                plan.dotStates.forEach(function (st) {
+                    st.dot.classList.toggle('active', st.active);
+                    if (st.row) st.row.classList.toggle('active', st.active);
                 });
             });
         }
@@ -270,9 +284,10 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
         window.addEventListener('resize', onScroll, { passive: true });
         window.addEventListener('orientationchange', onScroll, { passive: true });
 
-        updateTimelines();
-        setTimeout(updateTimelines, 150);
-        setTimeout(updateTimelines, 600);
+        requestAnimationFrame(updateTimelines);
+        window.addEventListener('load', function () {
+            requestAnimationFrame(updateTimelines);
+        }, { once: true });
     }
 
     if (document.readyState === 'loading') {
@@ -396,7 +411,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
         var ref = (params.get('ref') || '').trim();
         if (!svc && !ref) return;
 
-        var form = document.querySelector('#form') || document.querySelector('form[action*="formspree.io"]');
+        var form = document.querySelector('#form') || document.querySelector('form[data-netlify="true"]:not([hidden])');
         if (!form) return;
 
         if (svc) {
@@ -431,13 +446,14 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     }
 
-    function bindFormspreeAjax() {
-        var forms = document.querySelectorAll('form[action*="formspree.io"]');
+    function bindNetlifyAjax() {
+        var forms = document.querySelectorAll('form[data-netlify="true"]:not([hidden])');
         forms.forEach(function (form) {
             if (form.getAttribute('data-ps-ajax') === '1') return;
             form.setAttribute('data-ps-ajax', '1');
 
             form.addEventListener('submit', function (e) {
+                if (e.defaultPrevented) return;
                 if (typeof form.checkValidity === 'function' && !form.checkValidity()) return;
                 e.preventDefault();
 
@@ -451,15 +467,36 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
                 var prevErr = form.querySelector('.ps-form-error');
                 if (prevErr) prevErr.remove();
 
-                fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    headers: { 'Accept': 'application/json' }
-                }).then(function (res) {
+                var formData = new FormData(form);
+                var formName = form.getAttribute('name') || 'project-inquiry';
+                if (!formData.has('form-name')) formData.append('form-name', formName);
+
+                var fileInputs = form.querySelectorAll('input[type="file"]');
+                var hasFile = Array.prototype.some.call(fileInputs, function (inp) {
+                    return inp.files && inp.files.length > 0;
+                });
+
+                var fetchOpts;
+                if (hasFile) {
+                    fetchOpts = { method: 'POST', body: formData };
+                } else {
+                    var params = new URLSearchParams();
+                    formData.forEach(function (value, key) {
+                        if (typeof value === 'string') params.append(key, value);
+                    });
+                    fetchOpts = {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: params.toString()
+                    };
+                }
+
+                fetch('/', fetchOpts).then(function (res) {
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     if (typeof window.gtag === 'function') {
                         window.gtag('event', 'generate_lead', {
                             event_category: 'form_submit',
+                            event_label: formName,
                             page_location: window.location.pathname
                         });
                     }
@@ -493,11 +530,62 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 
     function initUXForms() {
         applyServicePrefill();
-        bindFormspreeAjax();
+        bindNetlifyAjax();
     }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initUXForms);
     } else {
         initUXForms();
+    }
+})();
+
+// Lazy load offscreen background thumbnails ([data-bg]) and embeds (iframe[data-src]:not(.hero-bg-iframe))
+(function () {
+    function revealElement(el) {
+        var bg = el.getAttribute('data-bg');
+        if (bg) {
+            el.style.backgroundImage = "url('" + bg + "')";
+            el.removeAttribute('data-bg');
+        }
+        var src = el.getAttribute('data-src');
+        if (src && el.tagName === 'IFRAME' && !el.getAttribute('src')) {
+            el.setAttribute('src', src);
+            el.removeAttribute('data-src');
+        }
+    }
+
+    function initLazyMedia() {
+        var targets = document.querySelectorAll('[data-bg], iframe[data-src]:not(.hero-bg-iframe)');
+        if (!targets.length) return;
+        if (!('IntersectionObserver' in window)) {
+            targets.forEach(revealElement);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                if (entry.target.classList.contains('carousel-viewport') || entry.target.classList.contains('portfolio-carousel')) {
+                    entry.target.querySelectorAll('[data-bg]').forEach(revealElement);
+                } else {
+                    revealElement(entry.target);
+                }
+                io.unobserve(entry.target);
+            });
+        }, { rootMargin: '600px 0px', threshold: 0.01 });
+
+        document.querySelectorAll('.portfolio-carousel').forEach(function (car) {
+            io.observe(car);
+        });
+        targets.forEach(function (el) {
+            if (!el.closest('.portfolio-carousel')) {
+                io.observe(el);
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLazyMedia);
+    } else {
+        initLazyMedia();
     }
 })();

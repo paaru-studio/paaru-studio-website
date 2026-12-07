@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var rafId = null;
 
     function updateWidth() { cachedTrackWidth = track.getBoundingClientRect().width; }
-    updateWidth();
+    requestAnimationFrame(updateWidth);
     var resizeTimeout;
     window.addEventListener('resize', function () {
         if (resizeTimeout) clearTimeout(resizeTimeout);
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function () {
         cachedWidth = its[0].getBoundingClientRect().width + cachedGap;
         return cachedWidth;
     }
-    computeWidth();
+    requestAnimationFrame(computeWidth);
     var resizeTimeout;
     window.addEventListener('resize', function () {
         if (resizeTimeout) clearTimeout(resizeTimeout);
@@ -238,7 +238,7 @@ function initIndexCircularCarousel(carousel) {
         glideSpeed = halfWidth / 26.6667;
     }
 
-    computeDimensions();
+    requestAnimationFrame(computeDimensions);
     var resizeTimer;
     window.addEventListener('resize', function () {
         clearTimeout(resizeTimer);

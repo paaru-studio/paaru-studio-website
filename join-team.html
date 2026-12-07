@@ -621,7 +621,9 @@
                 </div>
 
                 <div class="application-form-card">
-                    <form class="career-form" action="https://formspree.io/f/mnnwjjqk" method="POST">
+                    <form class="career-form" name="join-team" action="/" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="join-team">
+                        <p hidden aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                         <h4>Personal Information</h4>
                         <div class="form-row">
                             <input type="text" name="name" placeholder="Full Name *" required autocomplete="name">
@@ -634,7 +636,7 @@
 
                         <h4>Professional Details</h4>
                         <div class="form-row">
-                            <select name="position" required>
+                            <select name="position" aria-label="Select Position" required>
                                 <option value="">Select Position *</option>
                                 <option value="video-editor">Video Editor</option>
                                 <option value="photographer">Photographer</option>
@@ -647,7 +649,7 @@
                                 <option value="other">Other Position</option>
                             </select>
 
-                            <select name="experience" required>
+                            <select name="experience" aria-label="Years of Experience" required>
                                 <option value="">Years of Experience *</option>
                                 <option value="0-1">0-1 Years</option>
                                 <option value="1-2">1-2 Years</option>
@@ -674,7 +676,7 @@
 
                         <h4>Additional Information</h4>
                         <div class="form-row">
-                            <select name="salary_range" required>
+                            <select name="salary_range" aria-label="Expected Salary Range" required>
                                 <option value="">Expected Salary Range (Annual) *</option>
                                 <option value="3-5l">₹3-5 Lakhs</option>
                                 <option value="5-8l">₹5-8 Lakhs</option>
@@ -683,7 +685,7 @@
                                 <option value="15l+">₹15 Lakhs+</option>
                             </select>
 
-                            <select name="notice_period" required>
+                            <select name="notice_period" aria-label="Notice Period" required>
                                 <option value="">Notice Period *</option>
                                 <option value="immediate">Immediate</option>
                                 <option value="15-days">15 Days</option>
@@ -1014,8 +1016,8 @@
         </svg>
     </a>
 
-    <script src="script.min.js?v=20261204" defer></script>
-    <script src="popup-form.min.js?v=20261204" defer></script>
+    <script src="script.min.js?v=20261208" defer></script>
+    <script src="popup-form.min.js?v=20261208" defer></script>
     <script>
         (function () {
             var loaded = false;

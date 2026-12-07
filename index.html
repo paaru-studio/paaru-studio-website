@@ -46,37 +46,79 @@
     <link rel="manifest" href="site.webmanifest">
     <link rel="preconnect" href="https://www.youtube.com" crossorigin>
     <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
-    <link rel="preconnect" href="https://formspree.io" crossorigin>
     <link rel="dns-prefetch" href="https://api.whatsapp.com">
     <link rel="dns-prefetch" href="https://maps.google.com">
 
     <!-- Critical Assets Preload -->
-    <link rel="preload" href="hero_poster.webp" as="image" fetchpriority="high" type="image/webp">
+    <link rel="preload" as="image" fetchpriority="high" imagesrcset="hero_poster-480w.webp 480w, hero_poster-800w.webp 800w, hero_poster.webp 1280w" imagesizes="100vw" type="image/webp">
     <link rel="preload" href="fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="fonts.min.css?v=20261203" media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="fonts.min.css?v=20261203">
     </noscript>
-    <link rel="stylesheet" href="styles.min.css?v=20260707">
-    <link rel="stylesheet" href="custom-overrides.min.css?v=20261205">
+    <link rel="stylesheet" href="styles.min.css?v=20260707" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="styles.min.css?v=20260707">
+    </noscript>
+    <link rel="stylesheet" href="custom-overrides.min.css?v=20261206" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="custom-overrides.min.css?v=20261206">
+    </noscript>
 
     <link rel="preload" href="popup-form.min.css?v=20261204" as="style" onload="this.rel='stylesheet'">
     <noscript>
         <link rel="stylesheet" href="popup-form.min.css?v=20261204">
     </noscript>
 
-    <style>
+    <style id="critical-css">
         :root {
             --accent-color: #ffbf00;
-            --primary-bg: #000;
+            --gradient-start: #ffd033;
+            --gradient-end: #ffbf00;
+            --primary-bg: #050507;
+            --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0
         }
 
         @media (max-width:768px) {
             #ps-intro {
                 display: none !important
             }
+        }
+
+        body {
+            margin: 0;
+            background: #050507;
+            color: #fff;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px
         }
 
         .navbar {
@@ -86,6 +128,8 @@
             right: 0;
             height: 64px;
             background: rgba(10, 10, 14, 0.72);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
             z-index: 999998;
             display: flex;
             justify-content: center;
@@ -93,40 +137,198 @@
             box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08)
         }
 
-        body {
-            margin: 0;
-            background: #000;
-            color: #fff;
-            font-family: var(--font-body);
-            overflow-x: hidden
+        .navbar .container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0
         }
 
-        .hero {
-            padding-top: 130px;
-            position: relative;
-            min-height: 100vh
-        }
-
-        .top-banner {
-            background: #111;
-            color: #fff;
-            height: 40px;
+        .nav-content {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 14px
+            justify-content: space-between;
+            height: 64px;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            gap: 20px
         }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0
+        }
+
+        .logo-image {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            line-height: 1.2
+        }
+
+        .logo-text-flip {
+            display: inline-grid;
+            align-items: center;
+            min-width: 68px;
+            overflow: hidden
+        }
+
+        .flip-word {
+            grid-area: 1 / 1;
+            white-space: nowrap;
+            animation: psCleanFlip 5.2s ease-in-out infinite
+        }
+
+        .flip-word:nth-child(2) {
+            color: #ffbf00;
+            animation-delay: 2.6s;
+            opacity: 0
+        }
+
+        @keyframes psCleanFlip {
+            0%, 40% { opacity: 1; transform: translateY(0) }
+            48%, 92% { opacity: 0; transform: translateY(-6px) }
+            100% { opacity: 1; transform: translateY(0) }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+            flex-shrink: 0
+        }
+
+        .nav-links > a, .nav-dropdown-toggle {
+            color: rgba(255, 255, 255, 0.86);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            padding: 7px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .nav-links .cta-btn {
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffd44d 0%, #ffbf00 55%, #e5a900 100%);
+            color: #09090b;
+            font-weight: 700
+        }
+
+        .ai-explore-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.065);
+            border: 1px solid rgba(255, 191, 0, 0.42);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap
+        }
+
+        .nav-dropdown {
+            position: relative;
+            display: inline-block
+        }
+
+        .nav-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .mobile-menu-btn, .mobile-nav-backdrop {
+            display: none
+        }
+
+        @media (max-width:900px) {
+            .navbar { height: 60px; padding: 0 16px }
+            .nav-content { height: 60px; padding: 0; gap: 0 }
+            .nav-links { display: none !important }
+            .mobile-menu-btn {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                color: #fff;
+                margin-left: auto;
+                flex-shrink: 0
+            }
+            .mobile-menu-btn span {
+                display: block;
+                width: 18px;
+                height: 2px;
+                background: #fff
+            }
+        }
+
+        a { color: inherit }
+        .contact-email a { color: rgba(255, 255, 255, 0.85) }
+        .ps-preload *, .ps-preload *::before, .ps-preload *::after { transition: none !important }
     </style>
+    <script>
+        document.documentElement.className += ' ps-preload';
+        window.addEventListener('load', function () {
+            requestAnimationFrame(function () {
+                document.documentElement.classList.remove('ps-preload');
+            });
+        }, { once: true });
+    </script>
 
     <!-- Performance Resource Hints -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WWKHCDP14H"></script>
+    <!-- Deferred Google tag (gtag.js) for 0 TBT while preserving full GA4 tracking -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
         gtag('config', 'G-WWKHCDP14H');
+        (function () {
+            var gtLoaded = false;
+            function loadGtag() {
+                if (gtLoaded) return;
+                gtLoaded = true;
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WWKHCDP14H';
+                document.head.appendChild(s);
+            }
+            ['pointerdown', 'keydown', 'scroll', 'mousemove', 'touchstart'].forEach(function (ev) {
+                window.addEventListener(ev, loadGtag, { once: true, passive: true });
+            });
+            window.addEventListener('load', function () {
+                setTimeout(loadGtag, 6000);
+            }, { once: true });
+        })();
     </script>
     <script type="application/ld+json">
     {
@@ -527,7 +729,7 @@
         <div class="container">
             <div class="nav-content">
                 <a href="/" class="logo">
-                    <img loading="eager" decoding="async" src="logo.webp" alt="Paaru Studio Logo" class="logo-image"
+                    <img loading="eager" decoding="async" src="logo-160w.webp" alt="Paaru Studio Logo" class="logo-image"
                         width="53" height="53" srcset="logo-160w.webp 160w, logo.webp 955w" sizes="53px">
                     <span class="logo-text">
                         <span class="logo-text-static">PAARU</span>
@@ -796,7 +998,8 @@
                 margin-bottom: 18px
             }
 
-            .index-page .hero-form-card h3 {
+            .index-page .hero-form-card h3,
+            .index-page .hero-form-card .hero-form-title {
                 color: #ffffff !important;
                 font-size: 22px !important;
                 font-weight: 800 !important;
@@ -967,11 +1170,14 @@
                 <div class="hero-visual right-form">
                     <div class="hero-form-card">
                         <div class="apple-form-head">
-                            <h3>Have a project brief?</h3>
+                            <h2 class="hero-form-title">Have a project brief?</h2>
                             <p class="form-subtitle">Get an estimate within 24 hours</p>
                         </div>
-                        <form class="project-form compact-hero-form" action="https://formspree.io/f/mblzqbjr"
-                            method="POST">
+                        <form class="project-form compact-hero-form" name="project-inquiry" action="/" method="POST"
+                            data-netlify="true" netlify-honeypot="bot-field">
+                            <input type="hidden" name="form-name" value="project-inquiry">
+                            <input type="hidden" name="source_page" value="/">
+                            <p hidden aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                             <input type="text" name="name" placeholder="Full Name *" required autocomplete="name">
                             <div class="apple-form-row">
                                 <input type="email" name="email" placeholder="Business Email *" required
@@ -979,7 +1185,8 @@
                                 <input type="tel" name="phone" placeholder="Phone *" required autocomplete="tel">
                             </div>
                             <div class="apple-form-row">
-                                <select name="service_type" required onchange="this.classList.add('has-value')">
+                                <label for="hero-service-type" class="sr-only">Looking for</label>
+                                <select id="hero-service-type" name="service_type" aria-label="Looking for" required onchange="this.classList.add('has-value')">
                                     <option value="" disabled selected hidden>Looking for? *</option>
                                     <option value="video">Video Production</option>
                                     <option value="photography">Photography</option>
@@ -988,7 +1195,8 @@
                                     <option value="ooh">OOH / DOOH Media</option>
                                     <option value="other">Other</option>
                                 </select>
-                                <select name="budget" onchange="this.classList.add('has-value')">
+                                <label for="hero-budget" class="sr-only">Budget Range</label>
+                                <select id="hero-budget" name="budget" aria-label="Budget Range" onchange="this.classList.add('has-value')">
                                     <option value="">Budget Range</option>
                                     <option value="under-1l">Under ₹1 Lakh</option>
                                     <option value="1-3l">₹1.00L - ₹3.00L</option>
@@ -998,7 +1206,6 @@
                                 </select>
                             </div>
                             <textarea name="notes" placeholder="Notes"></textarea>
-                            <!-- Added standard reCAPTCHA mock text below or let formspree handle it -->
                             <button type="submit" class="cta-btn submit-btn">Get An Estimate</button>
                         </form>
                     </div>
@@ -1898,7 +2105,7 @@
                 left: 12px;
                 z-index: 2;
                 background: #ffbf00;
-                color: #fff;
+                color: #0a0a0a;
                 font-size: 11px;
                 font-weight: 700;
                 letter-spacing: 0.08em;
@@ -2009,7 +2216,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="sVA07PZR-vc">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/sVA07PZR-vc/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/sVA07PZR-vc/maxresdefault.jpg"></button>
                                         <div class="video-title"><a href="/case-study-observance"
                                                 style="color: inherit; text-decoration: none;">Observance Eye | DVC</a>
                                         </div>
@@ -2022,7 +2229,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="mredaaNUgUY">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/mredaaNUgUY/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/mredaaNUgUY/maxresdefault.jpg"></button>
                                         <div class="video-title"><a href="/case-study-herbalife"
                                                 style="color: inherit; text-decoration: none;">Herbalife</a></div>
                                     </div>
@@ -2034,7 +2241,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="oouUsH0mPv0">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/oouUsH0mPv0/hqdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/oouUsH0mPv0/hqdefault.jpg"></button>
                                         <div class="video-title"><a href="/motion-graphics-animation"
                                                 style="color: inherit; text-decoration: none;">Onsurity | Motion
                                                 Graphics</a></div>
@@ -2047,7 +2254,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="0IxUAbQEwJQ">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/0IxUAbQEwJQ/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/0IxUAbQEwJQ/maxresdefault.jpg"></button>
                                         <div class="video-title">Walkthrough Video</div>
                                     </div>
                                 </div>
@@ -2058,7 +2265,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="H6IR6awX2-I">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/H6IR6awX2-I/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/H6IR6awX2-I/maxresdefault.jpg"></button>
                                         <div class="video-title">Simpli Axis</div>
                                     </div>
                                 </div>
@@ -2069,7 +2276,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="fUcTTeNFn2g">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/fUcTTeNFn2g/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/fUcTTeNFn2g/maxresdefault.jpg"></button>
                                         <div class="video-title">Windowfab</div>
                                     </div>
                                 </div>
@@ -2080,7 +2287,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="2s8JIqOEipQ">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/2s8JIqOEipQ/sddefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/2s8JIqOEipQ/sddefault.jpg"></button>
                                         <div class="video-title">Never Forget Past</div>
                                     </div>
                                 </div>
@@ -2091,7 +2298,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="J34Oln5MXAw">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/J34Oln5MXAw/sddefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/J34Oln5MXAw/sddefault.jpg"></button>
                                         <div class="video-title">Speak Up</div>
                                     </div>
                                 </div>
@@ -2102,7 +2309,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="W7s6AYQir_4">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/W7s6AYQir_4/sddefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/W7s6AYQir_4/sddefault.jpg"></button>
                                         <div class="video-title">Who is My Customer?</div>
                                     </div>
                                 </div>
@@ -2111,7 +2318,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="dGMX2N6Ee7c">
                                         <button class="video-poster" aria-label="Play video"
-                                            style="background-image: url('https://i.ytimg.com/vi/dGMX2N6Ee7c/sddefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/dGMX2N6Ee7c/sddefault.jpg"></button>
                                         <div class="video-title">Cyseck Event</div>
                                     </div>
                                 </div>
@@ -2122,7 +2329,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="sVA07PZR-vc">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/sVA07PZR-vc/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/sVA07PZR-vc/maxresdefault.jpg"></button>
                                         <div class="video-title"><a href="/case-study-observance"
                                                 style="color: inherit; text-decoration: none;" tabindex="-1">Observance
                                                 Eye
@@ -2134,7 +2341,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="mredaaNUgUY">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/mredaaNUgUY/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/mredaaNUgUY/maxresdefault.jpg"></button>
                                         <div class="video-title"><a href="/case-study-herbalife"
                                                 style="color: inherit; text-decoration: none;"
                                                 tabindex="-1">Herbalife</a>
@@ -2146,7 +2353,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="oouUsH0mPv0">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/oouUsH0mPv0/hqdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/oouUsH0mPv0/hqdefault.jpg"></button>
                                         <div class="video-title"><a href="/motion-graphics-animation"
                                                 style="color: inherit; text-decoration: none;" tabindex="-1">Onsurity |
                                                 Motion Graphics</a></div>
@@ -2157,7 +2364,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="0IxUAbQEwJQ">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/0IxUAbQEwJQ/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/0IxUAbQEwJQ/maxresdefault.jpg"></button>
                                         <div class="video-title">Walkthrough Video</div>
                                     </div>
                                 </div>
@@ -2166,7 +2373,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="H6IR6awX2-I">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/H6IR6awX2-I/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/H6IR6awX2-I/maxresdefault.jpg"></button>
                                         <div class="video-title">Simpli Axis</div>
                                     </div>
                                 </div>
@@ -2175,7 +2382,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="fUcTTeNFn2g">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/fUcTTeNFn2g/maxresdefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/fUcTTeNFn2g/maxresdefault.jpg"></button>
                                         <div class="video-title">Windowfab</div>
                                     </div>
                                 </div>
@@ -2184,7 +2391,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="2s8JIqOEipQ">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/2s8JIqOEipQ/sddefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/2s8JIqOEipQ/sddefault.jpg"></button>
                                         <div class="video-title">Never Forget Past</div>
                                     </div>
                                 </div>
@@ -2193,7 +2400,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="J34Oln5MXAw">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/J34Oln5MXAw/sddefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/J34Oln5MXAw/sddefault.jpg"></button>
                                         <div class="video-title">Speak Up</div>
                                     </div>
                                 </div>
@@ -2202,7 +2409,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="W7s6AYQir_4">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/W7s6AYQir_4/sddefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/W7s6AYQir_4/sddefault.jpg"></button>
                                         <div class="video-title">Who is My Customer?</div>
                                     </div>
                                 </div>
@@ -2211,7 +2418,7 @@
                                 <div class="portfolio-image">
                                     <div class="video-embed drift" data-video-id="dGMX2N6Ee7c">
                                         <button class="video-poster" aria-label="Play video" tabindex="-1"
-                                            style="background-image: url('https://i.ytimg.com/vi/dGMX2N6Ee7c/sddefault.jpg')"></button>
+                                            data-bg="https://i.ytimg.com/vi/dGMX2N6Ee7c/sddefault.jpg"></button>
                                         <div class="video-title">Cyseck Event</div>
                                     </div>
                                 </div>
@@ -2364,7 +2571,7 @@
                         <!-- Short 1 -->
                         <div class="featuring-card video-embed" data-video-id="_nXASlZC_ao">
                             <button class="video-poster" aria-label="Play featuring short 1"
-                                style="background-image: url('https://i.ytimg.com/vi/_nXASlZC_ao/maxresdefault.jpg');">
+                                data-bg="https://i.ytimg.com/vi/_nXASlZC_ao/maxresdefault.jpg">
                                 <div class="feat-overlay"></div>
                                 <span class="feat-badge">&#9654; Short</span>
                                 <span class="feat-play-btn">
@@ -2377,7 +2584,7 @@
                         <!-- Short 2 -->
                         <div class="featuring-card video-embed" data-video-id="077yokCutpU">
                             <button class="video-poster" aria-label="Play featuring short 2"
-                                style="background-image: url('https://i.ytimg.com/vi/077yokCutpU/maxresdefault.jpg');">
+                                data-bg="https://i.ytimg.com/vi/077yokCutpU/maxresdefault.jpg">
                                 <div class="feat-overlay"></div>
                                 <span class="feat-badge">&#9654; Short</span>
                                 <span class="feat-play-btn">
@@ -2390,7 +2597,7 @@
                         <!-- Short 3 -->
                         <div class="featuring-card video-embed" data-video-id="Dt-RoKB0s40">
                             <button class="video-poster" aria-label="Play featuring short 3"
-                                style="background-image: url('https://i.ytimg.com/vi/Dt-RoKB0s40/maxresdefault.jpg');">
+                                data-bg="https://i.ytimg.com/vi/Dt-RoKB0s40/maxresdefault.jpg">
                                 <div class="feat-overlay"></div>
                                 <span class="feat-badge">&#9654; Short</span>
                                 <span class="feat-play-btn">
@@ -2403,7 +2610,7 @@
                         <!-- Short 4 -->
                         <div class="featuring-card video-embed" data-video-id="j2Bir3qKFQo">
                             <button class="video-poster" aria-label="Play featuring short 4"
-                                style="background-image: url('https://i.ytimg.com/vi/j2Bir3qKFQo/maxresdefault.jpg');">
+                                data-bg="https://i.ytimg.com/vi/j2Bir3qKFQo/maxresdefault.jpg">
                                 <div class="feat-overlay"></div>
                                 <span class="feat-badge">&#9654; Short</span>
                                 <span class="feat-play-btn">
@@ -2892,7 +3099,7 @@
                 <div class="apple-smm-upload-grid">
                     <article class="apple-creative-slot">
                         <div class="apple-creative-embed">
-                            <iframe src="https://www.instagram.com/p/Df_vqR_vTKo/embed/"
+                            <iframe data-src="https://www.instagram.com/p/Df_vqR_vTKo/embed/"
                                 title="@auram_jewellery Instagram Creative 01" loading="lazy" scrolling="no"
                                 allowtransparency="true" allowfullscreen></iframe>
                         </div>
@@ -2906,7 +3113,7 @@
 
                     <article class="apple-creative-slot">
                         <div class="apple-creative-embed">
-                            <iframe src="https://www.instagram.com/reel/Df6O_nUPTup/embed/"
+                            <iframe data-src="https://www.instagram.com/reel/Df6O_nUPTup/embed/"
                                 title="@auram_jewellery Instagram Creative 02" loading="lazy" scrolling="no"
                                 allowtransparency="true" allowfullscreen></iframe>
                         </div>
@@ -2921,7 +3128,7 @@
 
                     <article class="apple-creative-slot">
                         <div class="apple-creative-embed">
-                            <iframe src="https://www.instagram.com/p/DfrnhRYv79G/embed/"
+                            <iframe data-src="https://www.instagram.com/p/DfrnhRYv79G/embed/"
                                 title="@auram_jewellery Instagram Creative 03" loading="lazy" scrolling="no"
                                 allowtransparency="true" allowfullscreen></iframe>
                         </div>
@@ -2935,7 +3142,7 @@
 
                     <article class="apple-creative-slot">
                         <div class="apple-creative-embed">
-                            <iframe src="https://www.instagram.com/p/DgEsuOUvxZI/embed/"
+                            <iframe data-src="https://www.instagram.com/p/DgEsuOUvxZI/embed/"
                                 title="@auram_jewellery Instagram Creative 04" loading="lazy" scrolling="no"
                                 allowtransparency="true" allowfullscreen></iframe>
                         </div>
@@ -3547,8 +3754,13 @@
                 font-weight: 200;
                 line-height: 1;
                 transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                color: #ffbf00 !important;
+                color: #7a5200 !important;
                 margin-left: 30px
+            }
+
+            .faq-answer a {
+                color: #7a5200 !important;
+                font-weight: 600
             }
 
             .faq-answer {
@@ -3901,7 +4113,7 @@
         <section class="testimonials-section">
             <div class="container">
                 <div class="section-header">
-                    <h2>What Clients Say About <span style="color: #ffbf00;">Paaru Studio-Media</span></h2>
+                    <h2>What Clients Say About <span style="color: #7a5200;">Paaru Studio-Media</span></h2>
                     <div class="underline"></div>
                 </div>
                 <div class="testimonial-card">
@@ -4347,7 +4559,7 @@
                 <div class="container">
                     <div class="callout-inner">
                         <div class="callout-text">
-                            <h2>New to <span style="color: #ffbf00;">Paaru Studio-Media</span>? Put us to the test for
+                            <h2>New to <span style="color: #4a3000; text-decoration: underline; text-underline-offset: 4px;">Paaru Studio-Media</span>? Put us to the test for
                                 free</h2>
                             <p>Get a free ad redesign in 48 hours and see the difference we can make. No catch.
                             </p>
@@ -4363,7 +4575,7 @@
             <div class="contact-band full-bleed">
                 <div class="container contact-band-inner">
                     <div class="contact-col contact-left">
-                        <h4>Contact</h4>
+                        <h3>Contact</h3>
                         <p class="contact-phone"><a href="tel:+917619413241"
                                 style="color: inherit; text-decoration: none;">+91 761 941 3241</a></p>
                         <p class="contact-email"><a href="/contact" class="js-email-link" data-u="info"
@@ -4399,6 +4611,16 @@
                 </div>
             </div>
         </section>
+        <!-- Hidden static shadow form for JS-injected Netlify popup form registration -->
+        <form name="quote-popup" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+            <input type="hidden" name="form-name" value="quote-popup">
+            <input type="text" name="bot-field">
+            <input type="hidden" name="source_page" value="">
+            <input type="text" name="name">
+            <input type="email" name="email">
+            <input type="tel" name="phone">
+            <textarea name="requirement"></textarea>
+        </form>
     </main>
 
 
@@ -4523,9 +4745,9 @@
         </div>
     </footer>
 
-    <script src="script.min.js?v=20261204" defer></script>
-    <script src="popup-form.min.js?v=20261204" defer></script>
-    <script src="scripts-extra.min.js?v=20261201" defer></script>
+    <script src="script.min.js?v=20261208" defer></script>
+    <script src="popup-form.min.js?v=20261208" defer></script>
+    <script src="scripts-extra.min.js?v=20261206" defer></script>
 
     <!-- WhatsApp Floating Button -->
     <a href="https://api.whatsapp.com/message/YUCOIE6IW45VJ1?autoload=1&app_absent=0" class="whatsapp-float"
