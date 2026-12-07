@@ -478,35 +478,43 @@
     color: rgba(255, 255, 255, 0.85) !important;
 }
 
-/* Homepage Light FAQ Section Accessibility Override */
+/* Homepage Apple Obsidian FAQ Section Override */
 .index-page .faq-section {
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: #050507 !important;
+    color: #ffffff !important;
     flex-shrink: 0 !important;
     position: relative !important;
     z-index: 10 !important;
 }
 
 .index-page .faq-list {
-    border-top: 1px solid #f0f0f0 !important;
+    border-top: none !important;
 }
 
 .index-page .faq-item {
-    border-bottom: 1px solid #f0f0f0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 .index-page .faq-question,
 .index-page .faq-question h3 {
-    color: #000000 !important;
+    color: #ffffff !important;
 }
 
 .index-page .faq-icon,
 .index-page .faq-answer a {
-    color: #7a5200 !important;
+    color: #ffbf00 !important;
 }
 
 .index-page .faq-answer {
-    color: #333333 !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.index-page .review-brand {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.index-page .review-rating {
+    color: #ffbf00 !important;
 }
 
 .sr-only {

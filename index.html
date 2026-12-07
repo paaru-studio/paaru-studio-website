@@ -2109,8 +2109,8 @@
                 font-size: 11px;
                 font-weight: 700;
                 letter-spacing: 0.08em;
-                padding: 4px 9px;
-                border-radius: 4px;
+                padding: 4px 10px;
+                border-radius: 999px;
                 text-transform: uppercase;
                 pointer-events: none
             }
@@ -2124,22 +2124,149 @@
             }
 
             .portfolio-section.yellow-strip {
-                background: linear-gradient(125deg, #000000 75%, #ffaa01 100%) !important;
-                padding: 80px 0;
+                background: radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 191, 0, 0.11), transparent 65%), #050507 !important;
+                padding: 96px 0 !important;
                 width: 100vw;
                 margin-left: calc(50% - 50vw);
                 position: relative;
-                border-top: 1px solid rgba(255, 255, 255, 0.05);
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05)
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+            }
+
+            .index-page .underline {
+                display: none !important
+            }
+
+            .portfolio-carousel .video-embed {
+                border-radius: 20px !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                overflow: hidden !important;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55)
+            }
+
+            .portfolio-carousel .carousel-nav {
+                background: rgba(16, 16, 20, 0.78) !important;
+                border: 1px solid rgba(255, 255, 255, 0.16) !important;
+                backdrop-filter: blur(14px) !important;
+                -webkit-backdrop-filter: blur(14px) !important;
+                color: #ffffff !important
+            }
+
+            .portfolio-carousel .carousel-nav:hover {
+                background: #ffbf00 !important;
+                border-color: #ffbf00 !important;
+                color: #09090b !important
+            }
+
+            .featured-case-studies-section .case-card,
+            #blog-preview .blog-card {
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 24px !important;
+                backdrop-filter: blur(18px) !important;
+                -webkit-backdrop-filter: blur(18px) !important;
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 60px rgba(0, 0, 0, 0.45) !important
+            }
+
+            .featured-case-studies-section .case-card:hover,
+            #blog-preview .blog-card:hover {
+                border-color: rgba(255, 191, 0, 0.42) !important
+            }
+
+            .featuring-card {
+                border-radius: 20px !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                overflow: hidden !important
+            }
+
+            .index-page .gallery-section {
+                background: #050507 !important;
+                padding: 84px 0 !important
+            }
+
+            .index-page .gallery-section .gallery-image {
+                border-radius: 18px !important;
+                border: 1px solid rgba(255, 255, 255, 0.08) !important;
+                overflow: hidden !important
+            }
+
+            .index-page #campaign-reels.campaign-reels-section {
+                background: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 191, 0, 0.07), transparent 65%), #050507 !important
+            }
+
+            .index-page .campaign-reel-card {
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 24px !important;
+                backdrop-filter: blur(18px) !important;
+                -webkit-backdrop-filter: blur(18px) !important
+            }
+
+            .index-page .gold-banner.full-bleed {
+                background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(255, 191, 0, 0.1) 0%, transparent 70%), #050507 !important;
+                padding: 72px 0 !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+            }
+
+            .index-page .gold-blocks {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 20px !important;
+                max-width: 1000px !important;
+                margin: 0 auto !important
+            }
+
+            .index-page .gold-block {
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%) !important;
+                border: 1px solid rgba(255, 191, 0, 0.24) !important;
+                border-radius: 24px !important;
+                padding: 32px 24px !important;
+                backdrop-filter: blur(18px) !important;
+                -webkit-backdrop-filter: blur(18px) !important;
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+                text-align: center !important
+            }
+
+            .index-page .gold-number {
+                font-size: clamp(38px, 4.5vw, 56px) !important;
+                font-weight: 800 !important;
+                letter-spacing: -0.04em !important;
+                background: linear-gradient(135deg, #fff6d8 0%, #ffbf00 58%, #e5a900 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                line-height: 1.05 !important
+            }
+
+            .index-page .gold-plus {
+                -webkit-text-fill-color: #ffbf00 !important
+            }
+
+            .index-page .gold-label {
+                color: rgba(255, 255, 255, 0.78) !important;
+                font-size: 14px !important;
+                font-weight: 600 !important;
+                letter-spacing: 0.08em !important;
+                text-transform: uppercase !important;
+                margin-top: 8px !important
+            }
+
+            @media (max-width:720px) {
+                .index-page .gold-blocks {
+                    grid-template-columns: 1fr !important;
+                    gap: 14px !important
+                }
             }
 
             .clients-section {
-                padding: 100px 0 80px !important
+                background: #050507 !important;
+                padding: 96px 0 84px !important
             }
 
             .trusted-by-text-custom {
                 font-size: 12px;
-                color: rgba(0, 0, 0, 0.5);
+                color: rgba(255, 255, 255, 0.68) !important;
                 letter-spacing: 2px;
                 text-transform: uppercase;
                 margin-bottom: 40px;
@@ -2154,42 +2281,58 @@
                 content: "";
                 height: 1px;
                 width: 150px;
-                background: rgba(0, 0, 0, 0.1);
+                background: rgba(255, 255, 255, 0.16) !important;
                 margin: 0 15px
             }
 
+            .index-page .clients-section .client-logo--img {
+                background: #ffffff !important;
+                border-radius: 16px !important;
+                padding: 12px 18px !important;
+                border: 1px solid rgba(255, 255, 255, 0.14) !important;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important
+            }
+
+            .index-page .trust-strip {
+                background: rgba(255, 255, 255, 0.03) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 24px !important;
+                backdrop-filter: blur(18px) !important;
+                -webkit-backdrop-filter: blur(18px) !important
+            }
+
             .portfolio-section.yellow-strip h2 {
-                color: #ffbf00 !important
+                color: #ffffff !important;
+                font-size: clamp(32px, 4vw, 48px) !important;
+                letter-spacing: -0.034em !important
             }
 
             .portfolio-section.yellow-strip p {
-                color: #e0e0e0 !important
+                color: rgba(255, 255, 255, 0.78) !important
             }
 
             .portfolio-section.yellow-strip .underline {
-                background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)) !important;
-                display: block;
-                margin: 15px auto 25px auto
+                display: none !important
             }
 
             .portfolio-section.yellow-strip p.portfolio-tagline {
-                font-size: 24px;
-                font-weight: 600;
+                font-size: clamp(16px, 1.5vw, 20px) !important;
+                font-weight: 400 !important;
                 font-family: 'Inter', sans-serif;
                 text-transform: none;
                 margin: 0 auto;
-                max-width: 900px;
-                line-height: 1.4;
-                color: #e0e0e0 !important
+                max-width: 720px;
+                line-height: 1.5;
+                color: rgba(255, 255, 255, 0.72) !important
             }
 
             @media (max-width:768px) {
                 .portfolio-section.yellow-strip {
-                    padding: 60px 0
+                    padding: 64px 0 !important
                 }
 
                 .portfolio-section.yellow-strip p.portfolio-tagline {
-                    font-size: 18px;
+                    font-size: 16px !important;
                     padding: 0 20px
                 }
             }
@@ -2199,7 +2342,7 @@
             <div class="container">
                 <div class="section-header"
                     style="height: auto; margin-bottom: 50px; overflow: visible; z-index: 10; position: relative; text-align: center;">
-                    <h2>PORTFOLIO</h2>
+                    <h2><span class="apple-eyebrow" style="margin-bottom: 14px;">Selected Work</span><br>PORTFOLIO</h2>
                     <div class="underline"></div>
                     <p class="portfolio-tagline">
                         Videos created by Paaru Studio-Media in Bengaluru for India.
@@ -3679,104 +3822,169 @@
             .testimonials-section,
             .reviews-section,
             .faq-section {
-                background: #fff !important;
-                color: #000 !important;
-                padding: 100px 0;
+                background: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 191, 0, 0.06), transparent 65%), #050507 !important;
+                color: #ffffff !important;
+                padding: 88px 0 !important;
                 position: relative;
                 z-index: 10
             }
 
             .testimonials-section .container,
-            .reviews-section .container,
-            .faq-container {
-                max-width: 1400px;
+            .reviews-section .container {
+                max-width: 1200px;
                 margin: 0 auto;
-                padding: 0 40px
+                padding: 0 24px
+            }
+
+            .faq-container {
+                max-width: 960px;
+                margin: 0 auto;
+                padding: 0 24px
             }
 
             .testimonials-section h2,
             .reviews-section h2,
             .faq-header h2 {
-                font-size: 56px;
-                font-weight: 700;
-                margin-bottom: 80px;
-                color: #000 !important;
-                text-align: left;
-                letter-spacing: -1.5px
+                font-size: clamp(30px, 3.8vw, 48px) !important;
+                font-weight: 800 !important;
+                margin-bottom: 42px !important;
+                color: #ffffff !important;
+                text-align: center !important;
+                letter-spacing: -0.034em !important;
+                line-height: 1.08 !important
             }
 
-            .testimonials-section .underline {
-                background-color: #000 !important;
-                margin: 20px 0 40px 0
+            .testimonial-card {
+                max-width: 900px !important;
+                margin: 0 auto !important;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                border-radius: 28px !important;
+                padding: 44px 40px !important;
+                backdrop-filter: blur(20px) !important;
+                -webkit-backdrop-filter: blur(20px) !important;
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.5) !important;
+                text-align: center !important
             }
 
             .testimonial-text {
-                color: #000 !important;
-                font-size: 24px !important;
-                font-weight: 500;
-                line-height: 1.5;
-                font-style: italic
+                color: rgba(255, 255, 255, 0.92) !important;
+                font-size: clamp(19px, 2vw, 24px) !important;
+                font-weight: 500 !important;
+                line-height: 1.55 !important;
+                font-style: normal !important;
+                margin-bottom: 24px !important
             }
 
-            .author-name,
+            .author-name {
+                color: #ffbf00 !important;
+                font-size: 16px !important;
+                font-weight: 700 !important;
+                margin-bottom: 4px !important
+            }
+
             .author-position {
-                color: #444 !important
+                color: rgba(255, 255, 255, 0.68) !important;
+                font-size: 14px !important
+            }
+
+            .reviews-section .reviews-grid {
+                gap: 20px !important
+            }
+
+            .reviews-section .review-card {
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 24px !important;
+                padding: 28px !important;
+                backdrop-filter: blur(18px) !important;
+                -webkit-backdrop-filter: blur(18px) !important;
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 20px 50px rgba(0, 0, 0, 0.45) !important
+            }
+
+            .reviews-section .review-name {
+                color: #ffffff !important
+            }
+
+            .reviews-section .review-brand {
+                color: rgba(255, 255, 255, 0.7) !important
+            }
+
+            .reviews-section .review-text {
+                color: rgba(255, 255, 255, 0.82) !important
+            }
+
+            .reviews-section .review-rating {
+                color: #ffbf00 !important
             }
 
             .faq-list {
-                border-top: 1px solid #f0f0f0
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                border-top: none !important
             }
 
             .faq-item {
-                background: transparent !important;
-                border: none !important;
-                border-bottom: 1px solid #f0f0f0 !important;
-                padding: 40px 0 !important;
-                border-radius: 0 !important;
+                background: rgba(255, 255, 255, 0.03) !important;
+                border: 1px solid rgba(255, 255, 255, 0.09) !important;
+                padding: 22px 26px !important;
+                border-radius: 18px !important;
                 cursor: pointer;
-                transition: all 0.3s ease;
+                transition: border-color 0.25s ease, background 0.25s ease !important;
                 margin: 0 !important;
-                box-shadow: none !important
+                box-shadow: none !important;
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px)
+            }
+
+            .faq-item:hover,
+            .faq-item.active {
+                border-color: rgba(255, 191, 0, 0.38) !important;
+                background: rgba(255, 255, 255, 0.055) !important
             }
 
             .faq-question {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                font-size: 26px;
-                font-weight: 600;
-                color: #000 !important;
-                line-height: 1.25
+                font-size: clamp(17px, 1.45vw, 20px) !important;
+                font-weight: 600 !important;
+                color: #ffffff !important;
+                line-height: 1.3
             }
 
             .faq-icon {
-                font-size: 36px;
-                font-weight: 200;
+                font-size: 26px !important;
+                font-weight: 300 !important;
                 line-height: 1;
-                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                color: #7a5200 !important;
-                margin-left: 30px
+                transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                color: #ffbf00 !important;
+                margin-left: 20px;
+                flex-shrink: 0
             }
 
             .faq-answer a {
-                color: #7a5200 !important;
-                font-weight: 600
+                color: #ffbf00 !important;
+                font-weight: 600;
+                text-decoration: underline;
+                text-underline-offset: 3px
             }
 
             .faq-answer {
                 max-height: 0;
                 overflow: hidden;
-                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                font-size: 20px;
-                line-height: 1.6;
-                color: #333 !important;
+                transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease, margin-top 0.35s ease;
+                font-size: 15.5px !important;
+                line-height: 1.68 !important;
+                color: rgba(255, 255, 255, 0.8) !important;
                 opacity: 0
             }
 
             .faq-item.active .faq-answer {
-                max-height: 400px;
+                max-height: 460px;
                 opacity: 1;
-                margin-top: 30px
+                margin-top: 16px
             }
 
             .faq-item.active .faq-icon {
@@ -3784,20 +3992,18 @@
             }
 
             @media (max-width:768px) {
-                .faq-header h2 {
-                    font-size: 32px
+                .testimonials-section,
+                .reviews-section,
+                .faq-section {
+                    padding: 64px 0 !important
                 }
 
-                .faq-question {
-                    font-size: 18px
+                .testimonial-card {
+                    padding: 28px 22px !important
                 }
 
-                .faq-answer {
-                    font-size: 16px
-                }
-
-                .faq-container {
-                    padding: 0 25px
+                .faq-item {
+                    padding: 18px 18px !important
                 }
             }
         </style>
@@ -4113,7 +4319,7 @@
         <section class="testimonials-section">
             <div class="container">
                 <div class="section-header">
-                    <h2>What Clients Say About <span style="color: #7a5200;">Paaru Studio-Media</span></h2>
+                    <h2>What Clients Say About <span style="color: #ffbf00;">Paaru Studio-Media</span></h2>
                     <div class="underline"></div>
                 </div>
                 <div class="testimonial-card">
