@@ -209,6 +209,7 @@ if (vid) { openModal(vid); e.preventDefault(); e.stopPropagation(); }
 if (!document.querySelector('.hero-content')) return;
 let heroTicking = false;
 window.addEventListener('scroll', () => {
+if (window.innerWidth <= 900) return;
 const scrolled = window.pageYOffset;
 if (scrolled > window.innerHeight) return;
 if (!heroTicking) {

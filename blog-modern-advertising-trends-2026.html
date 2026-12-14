@@ -38,14 +38,12 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="preload" href="fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="fonts.min.css?v=20261203" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="fonts.min.css?v=20261203"></noscript>
+    <link rel="stylesheet" href="fonts.min.css?v=20261214">
     <link rel="preconnect" href="https://www.youtube.com">
     <link rel="preconnect" href="https://i.ytimg.com">
 
-    <link rel="stylesheet" href="styles.min.css?v=20260707" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="styles.min.css?v=20260707"></noscript>
-    <link rel="stylesheet" href="custom-overrides.min.css?v=20261211">
+    <link rel="stylesheet" href="styles.min.css?v=20260707">
+    <link rel="stylesheet" href="custom-overrides.min.css?v=20261214">
     <link rel="preload" href="popup-form.min.css?v=20261204" as="style" onload="this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="popup-form.min.css?v=20261204"></noscript>
 
@@ -106,13 +104,40 @@
       ]
     }
     </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WWKHCDP14H"></script>
+    <!-- INP-safe Deferred Google tag (gtag.js) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-WWKHCDP14H');
+      (function () {
+        var gtLoaded = false, scheduled = false;
+        function injectGtag() {
+          if (gtLoaded) return;
+          gtLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WWKHCDP14H';
+          document.head.appendChild(s);
+        }
+        function scheduleIdle() {
+          if (scheduled || gtLoaded) return;
+          scheduled = true;
+          setTimeout(function () {
+            if ('requestIdleCallback' in window) requestIdleCallback(injectGtag, { timeout: 2500 });
+            else injectGtag();
+          }, 1200);
+        }
+        ['scroll', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, scheduleIdle, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            if ('requestIdleCallback' in window) requestIdleCallback(injectGtag, { timeout: 2500 });
+            else injectGtag();
+          }, 4500);
+        }, { once: true });
+      })();
     </script>
 </head>
 
@@ -501,7 +526,7 @@
         </svg>
     </a>
 
-    <script src="script.min.js?v=20261212" defer></script>
+    <script src="script.min.js?v=20261214" defer></script>
     <script src="popup-form.min.js?v=20261212" defer></script>
 </body>
 </html>

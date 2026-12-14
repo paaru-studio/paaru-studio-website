@@ -106,7 +106,7 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 0 !important;
     z-index: 999998 !important;
-    transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
     margin: 0 auto !important;
 }
 
@@ -124,9 +124,16 @@
     height: 64px !important;
     width: 100% !important;
     max-width: 100% !important;
-    transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: none !important;
     padding: 0 !important;
     gap: 18px !important;
+}
+
+.navbar .logo,
+.navbar .logo-image,
+.navbar .logo-text,
+.navbar .nav-links {
+    transition: color 0.2s ease, opacity 0.2s ease !important;
 }
 
 @media (max-width: 900px) {
@@ -151,16 +158,17 @@
 
 .navbar.scrolled {
     position: fixed !important;
-    top: 12px !important;
+    top: 0 !important;
     left: 24px !important;
     right: 24px !important;
     width: calc(100% - 48px) !important;
     max-width: 1240px !important;
     margin: 0 auto !important;
-    height: 54px !important;
-    background: rgba(18, 18, 22, 0.82) !important;
-    backdrop-filter: blur(28px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    height: 64px !important;
+    transform: translateY(10px) !important;
+    background: rgba(18, 18, 22, 0.86) !important;
+    backdrop-filter: blur(22px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 48px rgba(0, 0, 0, 0.65) !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 999px !important;
@@ -172,9 +180,9 @@
 }
 
 .navbar.scrolled .nav-content {
-    height: 54px !important;
+    height: 64px !important;
     padding: 0 !important;
-    gap: 16px !important;
+    gap: 18px !important;
 }
 
 @media (max-width: 900px) {
@@ -279,11 +287,28 @@
 }
 
 @media (max-width: 900px) {
+    .navbar,
+    .navbar.scrolled,
+    [style*="backdrop-filter"] {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
     .navbar.open .nav-dropdown-menu {
         pointer-events: auto !important;
         opacity: 1 !important;
         visibility: visible !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
     }
+}
+
+a, button, input, select, textarea, summary, [role="button"], .apple-vp-faq-item {
+    touch-action: manipulation;
+}
+
+.clutch-widget {
+    min-height: 45px;
 }
 
 .navbar .dropdown-arrow,
@@ -353,9 +378,9 @@
         max-height: calc(100dvh - 84px) !important;
         overflow-y: auto !important;
         padding: 16px !important;
-        background: rgba(14, 14, 18, 0.96) !important;
-        backdrop-filter: blur(24px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        background: rgba(14, 14, 18, 0.98) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         border: 1px solid rgba(255, 255, 255, 0.14) !important;
         border-radius: 24px !important;
         box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85) !important;
@@ -2415,7 +2440,7 @@ body.ps-intro-done #ps-intro {
     font-family: 'Inter';
     font-style: normal;
     font-weight: 300 900;
-    font-display: swap;
+    font-display: optional;
     src: local('Inter');
 }
 
