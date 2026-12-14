@@ -1227,7 +1227,7 @@ body {
         font-size: 19px !important;
         margin-bottom: 2px !important;
         text-align: center !important;
-        color: #111111 !important;
+        color: #ffffff !important;
     }
 
     .hero-form-card p.form-subtitle {
@@ -1620,7 +1620,7 @@ body {
 .hero-form-card .hero-form-title {
     font-size: 22px !important;
     font-weight: 800 !important;
-    color: #0a0a0a !important;
+    color: #ffffff !important;
     margin-bottom: 6px !important;
     letter-spacing: -0.5px;
 }
