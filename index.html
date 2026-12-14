@@ -44,8 +44,8 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="preconnect" href="https://www.youtube.com" crossorigin>
-    <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.youtube.com">
+    <link rel="dns-prefetch" href="https://i.ytimg.com">
     <link rel="dns-prefetch" href="https://api.whatsapp.com">
     <link rel="dns-prefetch" href="https://maps.google.com">
 
@@ -53,16 +53,22 @@
     <link rel="preload" as="image" fetchpriority="high" imagesrcset="hero_poster-480w.webp 480w, hero_poster-800w.webp 800w, hero_poster.webp 1280w" imagesizes="100vw" type="image/webp">
     <link rel="preload" href="fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="fonts.min.css?v=20261214">
-    <link rel="stylesheet" href="styles.min.css?v=20260707">
-    <link rel="stylesheet" href="custom-overrides.min.css?v=20261215">
+    <link rel="preload" href="styles.min.css?v=20260707" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="styles.min.css?v=20260707">
+    </noscript>
+    <link rel="preload" href="custom-overrides.min.css?v=20261215" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="custom-overrides.min.css?v=20261215">
+    </noscript>
 
-    <link rel="preload" href="popup-form.min.css?v=20261204" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="popup-form.min.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
         <link rel="stylesheet" href="popup-form.min.css?v=20261204">
     </noscript>
 
     <style id="critical-css">
+        @font-face{font-family:'Inter';font-style:normal;font-weight:300 900;font-display:optional;src:url(fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
         :root {
             --accent-color: #ffbf00;
             --gradient-start: #ffd033;
@@ -102,9 +108,12 @@
             background: #050507;
             color: #fff;
             font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.6;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased
         }
+        button, input, select, textarea { font-family: inherit }
 
         .container {
             max-width: 1400px;
@@ -199,7 +208,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             margin-left: auto;
             flex-shrink: 0
         }
@@ -209,6 +218,7 @@
             text-decoration: none;
             font-size: 13.5px;
             font-weight: 500;
+            letter-spacing: -0.01em;
             padding: 7px 12px;
             border-radius: 999px;
             white-space: nowrap;
