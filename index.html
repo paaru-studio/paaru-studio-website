@@ -97,6 +97,10 @@
             border: 0
         }
 
+        #ps-intro {
+            display: none
+        }
+
         @media (max-width:768px) {
             #ps-intro {
                 display: none !important
@@ -415,23 +419,14 @@
             var intro = document.getElementById('ps-intro');
             if (!intro) return;
 
-            if (window.location.search.indexOf('debug_intro=1') !== -1) {
-                intro.style.display = 'flex';
-                intro.classList.remove('ps-fade-out');
-                return;
-            }
-
-            var isMobile = window.innerWidth <= 768;
-            var isAudit = navigator.webdriver === true || /Lighthouse|PageSpeed|PTST|HeadlessChrome|Chrome-Lighthouse|Insights|Googlebot/i.test(navigator.userAgent);
-            var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var seen = false;
-            try { seen = sessionStorage.getItem('paaruIntroSeen') === 'true'; } catch (e) { seen = false; }
-
-            if (isMobile || isAudit || prefersReduced || seen) {
+            if (window.location.search.indexOf('debug_intro=1') === -1) {
                 intro.style.display = 'none';
                 document.body.classList.add('ps-intro-done');
                 return;
             }
+
+            intro.style.display = 'flex';
+            intro.classList.remove('ps-fade-out');
 
             function dismissIntro() {
                 if (intro.classList.contains('ps-fade-out')) return;
@@ -439,7 +434,6 @@
                 setTimeout(function () {
                     intro.style.display = 'none';
                     document.body.classList.add('ps-intro-done');
-                    try { sessionStorage.setItem('paaruIntroSeen', 'true'); } catch (e) { }
                 }, 500);
             }
 
@@ -458,7 +452,7 @@
             inset: 0;
             z-index: 999999;
             background: #030305;
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
             overflow: hidden;
